@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тортенятко — кондитерська та пекарня у Стрию</title>
-<meta name="description" content="Сімейна кондитерська «Тортенятко» у Стрию: корпусні десерти у формі фруктів, макарони та свіжий хліб власного виробництва. Замовлення онлайн.">
+<meta name="description" content="Сімейна кондитерська «Тортенятко» у Стрию: корпусні десерти у формі фруктів, макарони та бездріжджовий хліб власного виробництва. Замовлення онлайн.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Тортенятко — кондитерська та пекарня у Стрию">
 <meta property="og:description" content="Корпусні десерти, макарони й хліб власного виробництва. Замовляйте онлайн.">
@@ -202,11 +202,14 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border
 #fab svg{width:26px;height:26px}
 #fab .cnt{top:2px;right:2px}
 #ai{position:fixed;right:20px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;flex-direction:column;align-items:flex-end}
-#aib{box-shadow:0 8px 26px rgba(60,40,25,.25);border-radius:30px;padding:15px 20px}
+#aib{box-shadow:0 10px 30px rgba(60,40,25,.32);border-radius:44px;padding:8px 22px 8px 8px;gap:12px;text-transform:none;letter-spacing:0;font-family:var(--sans);text-align:left;animation:pulse 3s ease-in-out 2s 3}
+#aib .av{width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:32px;line-height:1;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+#aib .t{display:flex;flex-direction:column;line-height:1.15}#aib .t b{font:800 17px var(--head);letter-spacing:.01em}#aib .t small{font:600 13px var(--sans);opacity:.85}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 #aib::after{content:none}
-#aip{display:none;position:absolute;right:0;bottom:62px;width:min(360px,calc(100vw - 40px));height:min(480px,62vh);background:var(--bg);border:1px solid var(--line);flex-direction:column;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.25)}
+#aip{display:none;position:absolute;right:0;bottom:86px;width:min(370px,calc(100vw - 40px));height:min(440px,56vh);background:var(--bg);border:1px solid var(--line);flex-direction:column;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.25)}
 #aip.on{display:flex}
-#aip .hd{padding:14px 16px;background:var(--acc);color:var(--accink);font:800 13px var(--head);letter-spacing:.06em;text-transform:uppercase}
+#aip .hd{padding:12px 16px;background:var(--acc);color:var(--accink);display:flex;gap:12px;align-items:center}#aip .hd .av{width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:22px}#aip .hd b{display:block;font:800 15px var(--head)}#aip .hd small{font-size:13px;opacity:.85}
 #log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
 .m{padding:9px 13px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:15px}.m.u{align-self:flex-end;background:var(--acc);color:var(--accink)}.m.a{background:var(--cream)}
 #aif{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
@@ -260,7 +263,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  .info{grid-template-columns:1fr}
  .banner{aspect-ratio:2/1}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:span 2}
- #aib .t{display:none}#aib{width:52px;height:52px;padding:0;justify-content:center;font-size:18px}
+ #aib{padding:6px 16px 6px 6px;gap:10px}#aib .av{width:50px;height:50px;font-size:27px}#aib .t b{font-size:15px}#aib .t small{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -305,7 +308,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
     <div class="slide s-dark"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони й хліб <span class="acc">власного</span> виробництва</h1><p>Сімейна кондитерська «Тортенятко» зі Стрия: усе готуємо самі, з любов’ю до кожної деталі.</p><a class="btn" href="#order">Зробити замовлення</a></div><div class="ph"><img src="img/desserts.jpg" alt="Корпусні десерти Тортенятко" style="object-position:center 80%"></div></div>
     <div class="slide s-pink"><div class="tx"><span class="label">Корпусні десерти</span><p class="h">Фрукти, які <span class="acc">тануть</span> у роті</p><p>Груша, малина, манго, лайм та інші: мус у формі справжніх фруктів. Від 90 грн.</p><a class="btn" href="#desserts">Обрати десерт</a></div><div class="ph"><img src="img/malyna.jpg" alt="Десерт малина"></div></div>
     <div class="slide s-gold"><div class="tx"><span class="label">Макарони</span><p class="h">7 смаків <span class="acc">по 79 грн</span></p><p>Апельсин, Ферреро Роше, Орео, Кока-кола, кокос, Снікерс, малина.</p><a class="btn" href="#macarons">Дивитися смаки</a></div><div class="ph"><img src="img/rasp.jpg" alt="Макарон малина"></div></div>
-    <div class="slide s-dark"><div class="tx"><span class="label">Пекарня</span><p class="h">Свіжий <span class="acc">хліб</span> щодня</p><p>8 сортів: від традиційного білого до житнього з журавлиною. Від 34 грн.</p><a class="btn" href="#bread">Обрати хліб</a></div><div class="ph"><img src="img/bread.jpg" alt="Свіжий хліб"></div></div>
+    <div class="slide s-dark"><div class="tx"><span class="label">Пекарня</span><p class="h">Бездріжджовий <span class="acc">хліб</span> щодня</p><p>8 сортів бездріжджового хліба: від традиційного білого до житнього з журавлиною. Від 34 грн.</p><a class="btn" href="#bread">Обрати хліб</a></div><div class="ph"><img src="img/bread.jpg" alt="Свіжий хліб"></div></div>
    </div>
    <button class="arr l" id="prev" type="button" aria-label="Попередній слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
    <button class="arr r" id="next" type="button" aria-label="Наступний слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -324,13 +327,13 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <a class="cat" href="#desserts"><img src="img/desserts.jpg" alt="" style="object-position:center 85%"><div class="c"><h3>Корпусні десерти</h3><span>8 смаків · від 90 грн</span></div></a>
    <a class="cat" href="#macarons"><img src="img/orange.jpg" alt=""><div class="c"><h3>Макарони</h3><span>7 смаків · 79 грн</span></div></a>
    <a class="cat" href="#macarons"><img src="img/ferrero.jpg" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · 79 грн</span></div></a>
-   <a class="cat wide" href="#bread"><img src="img/bread.jpg" alt=""><div class="c"><h3>Хліб</h3><span>8 сортів · від 34 грн</span></div></a>
+   <a class="cat wide" href="#bread"><img src="img/bread.jpg" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · 8 сортів · від 34 грн</span></div></a>
   </div>
  </div></section>
 
  <section class="band"><div class="wrap split rev">
   <div class="pics3"><img src="img/b6.jpg" alt="Хліб Фромаж" loading="lazy"><img src="img/b3.jpg" alt="Гарбузовий хліб" loading="lazy"><img src="img/b7.jpg" alt="Хліб з журавлиною" loading="lazy"></div>
-  <div class="intro"><span class="label">Пекарня</span><h2>Хліб, що пахне <span class="acc">домом</span></h2><p>Фромаж із сиром і цибулею, гарбузовий з медом, житній з журавлиною. Випікаємо щодня.</p><a class="btn" href="#bread">Обрати хліб</a></div>
+  <div class="intro"><span class="label">Пекарня</span><h2>Хліб, що пахне <span class="acc">домом</span></h2><p>Увесь наш хліб бездріжджовий. Фромаж із сиром і цибулею, гарбузовий з медом, житній з журавлиною. Випікаємо щодня.</p><a class="btn" href="#bread">Обрати хліб</a></div>
  </div></section>
 
  <section class="sec"><div class="wrap">
@@ -360,7 +363,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <div class="tabs" data-tabs></div><div class="grid" id="g-m"></div>
 </div></div>
 <div class="view" id="v-bread"><div class="wrap">
- <div class="ph-head"><span class="label">Пекарня</span><h1><span class="acc">Хліб</span></h1><p>Випікаємо різні сорти: від білого до житнього з журавлиною.</p></div>
+ <div class="ph-head"><span class="label">Пекарня</span><h1><span class="acc">Хліб</span></h1><p>Увесь наш хліб бездріжджовий. Випікаємо різні сорти: від білого до житнього з журавлиною.</p></div>
  <div class="tabs" data-tabs></div><img class="banner" src="img/bread.jpg" alt="Свіжий хліб різних сортів" loading="lazy"><div class="grid" id="g-b"></div>
 </div></div>
 
@@ -435,9 +438,9 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Фото"><img alt=""><p></p></div>
 
-<div id="ai"><div id="aip"><div class="hd">Помічник Тортенятка</div><div id="log"></div>
+<div id="ai"><div id="aip"><div class="hd"><span class="av" aria-hidden="true">🧁</span><div><b>Доктор Тортик</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
 <form id="aif"><input type="text" id="q" placeholder="Запитайте про смаки чи замовлення" aria-label="Ваше питання"><button class="btn nox" type="submit" aria-label="Надіслати">→</button></form></div>
-<button class="btn" id="aib" type="button" aria-label="Запитати AI">✦<span class="t"> Запитати AI</span></button></div>
+<button class="btn" id="aib" type="button" aria-label="Відкрити чат із Доктором Тортиком"><span class="av" aria-hidden="true">🧁</span><span class="t"><b>Доктор Тортик</b><small>пропише смаколик</small></span></button></div>
 
 <script>
 var ORDER_URL="https://tortenyatko.netlify.app/.netlify/functions/order",AI_URL="https://tortenyatko.netlify.app/.netlify/functions/ask";
@@ -445,7 +448,7 @@ var IMG=function(k,e){return "img/"+k+"."+(e||"jpg")};
 var D=[["kava","Карамельна кава",90],["grusha","Груша",180],["malyna","Малина",160],["smorodyna","Смородина",170],["kokos","Кокос",190],["laym","Лайм",160],["mango","Манго",170],["fistashka","Фісташка",140]];
 var M=[["m1","Апельсин","orange","З сушеною часточкою апельсина."],["m2","Ферреро Роше","ferrero","Шоколадний крем із золотистим акцентом."],["m3","Орео","oreo","З шматочком печива орео."],["m4","Кока-кола","cola","З желейною пляшечкою кока-коли."],["m5","Кокос","coconut","У кокосовій стружці."],["m6","Снікерс","snickers","У шоколаді із золотими цятками."],["m7","Малина","rasp","З білим шоколадом і малиною."]];
 var BP={b1:47,b2:34,b3:47,b4:47,b5:47,b6:47,b7:47,b8:43};
-var B=[["b1","Серіалє","Більше злаків, ніж самого хліба. Ви побачите це, щойно розрізаєте."],["b2","Традиційний","Традиційний корисний білий хліб без додатків."],["b3","Гарбузовий","Ароматні нотки меду, а насіння й пюре гарбуза надають хлібу особливого характеру."],["b4","Норд-лендер","З додаванням насіння соняшника."],["b5","Фітнес","З насінням і сушеною морквою."],["b6","Фромаж","Шматочки твердого сиру й цибулі. Ще теплий, він просто не відпускає."],["b7","З журавлиною","Житній хліб, де журавлина дає солодкий післясмак."],["b8","Житній","З додаванням солоду, без інших компонентів."]];
+var B=[["b1","Серіалє","Бездріжджовий. Більше злаків, ніж самого хліба: ви побачите це, щойно розрізаєте."],["b2","Традиційний","Бездріжджовий білий хліб без додатків."],["b3","Гарбузовий","Бездріжджовий. Нотки меду, а насіння й пюре гарбуза надають хлібу особливого характеру."],["b4","Норд-лендер","Бездріжджовий, з насінням соняшника."],["b5","Фітнес","Бездріжджовий, з насінням і сушеною морквою."],["b6","Фромаж","Бездріжджовий, зі шматочками твердого сиру й цибулі. Ще теплий, він просто не відпускає."],["b7","З журавлиною","Бездріжджовий житній хліб, де журавлина дає солодкий післясмак."],["b8","Житній","Бездріжджовий, із солодом, без інших компонентів."]];
 var Q={},ITEMS={};
 function $(s){return document.querySelector(s)}
 function qtyUI(id){return '<div class="qty"><button type="button" data-id="'+id+'" data-d="-1" aria-label="Менше">−</button><output data-q="'+id+'">0</output><button type="button" data-id="'+id+'" data-d="1" aria-label="Більше">+</button></div>'}
@@ -532,8 +535,10 @@ addEventListener("hashchange",route);route();
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
 function faq(q){q=q.toLowerCase();
-if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Ми працюємо щодня, Пн–Нд, з 9:00 до 21:00.";
-if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Наша адреса: вул. Б. Хмельницького, 68, м. Стрий.";
+if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Прийом щодня, Пн–Нд, з 9:00 до 21:00. Без запису і без черг до лікаря 😉";
+if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Рецепт від Доктора Тортика: скибочка зранку, а ввечері, для балансу, макарон 😄";
+if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Мій професійний висновок: організму бракує вітамінів. Тож прописую Грушу, Манго чи Лайм: технічно це фрукти 🍐🥭 А для настрою, по одному макарону після кожного прийому їжі. До речі, на сніданок раджу бездріжджовий хліб Фітнес, він із морквою.";
+if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Мій кабінет: вул. Б. Хмельницького, 68, м. Стрий. Ліки видаємо без рецепта 🧁";
 if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Через сайт можна замовити лише до 1000 грн. Для більших замовлень напишіть нам у дірект.";
 if(/як замов|замовит|оформит/.test(q))return "Додайте позиції в кошик кнопкою «+», відкрийте кошик і натисніть «Оформити замовлення». Вкажіть ім’я, телефон, дату й час. Через сайт можна замовити лише до 1000 грн.";
 if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return "Макарони по 79 грн. Корпусні десерти: карамельна кава 90, фісташка 140, лайм і малина 160, манго і смородина 170, груша 180, кокос 190 грн. Хліб: серіалє, гарбузовий, норд-лендер, фітнес, фромаж і з журавлиною по 47 грн, житній 43 грн, традиційний 34 грн.";
@@ -542,7 +547,7 @@ return null}
  function ask(p){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
  function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
  function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, у дірект: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
- $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Відповім про графік, адресу, ціни й замовлення.","a");var cp=document.createElement("div");cp.className="chips";["Графік роботи","Адреса","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
+ $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Вітаю на прийомі! Я Доктор Тортик, солодкий нутриціолог 🧁 Розкажіть, що вас турбує, і я пропишу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
  $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push("Клієнт: "+q);var w=add("…","a"),f=faq(q);
   (f!==null?Promise.resolve(f):ask("Діалог:\n"+hist.slice(-8).join("\n")+"\nПомічник:")).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push("Помічник: "+x)}).catch(function(){direct(w)})}})();
 </script>
