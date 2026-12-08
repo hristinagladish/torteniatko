@@ -203,15 +203,21 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border
 #fab .cnt{top:2px;right:2px}
 #ai{position:fixed;right:20px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;flex-direction:column;align-items:flex-end}
 #aib{box-shadow:0 10px 30px rgba(60,40,25,.32);border-radius:44px;padding:8px 22px 8px 8px;gap:12px;text-transform:none;letter-spacing:0;font-family:var(--sans);text-align:left;animation:pulse 3s ease-in-out 2s 3}
-#aib .av{width:58px;height:58px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:400 38px/1 var(--script);padding-top:2px;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+#aib .av{width:62px;height:62px;border-radius:50%;background:#FBF3E8;display:block;overflow:hidden;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
 #aib .t{display:flex;flex-direction:column;line-height:1.15}#aib .t b{font:800 17px var(--head);letter-spacing:.01em}#aib .t small{font:600 13px var(--sans);opacity:.85}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 #aib::after{content:none}
-#aip{display:none;position:absolute;right:0;bottom:86px;width:min(370px,calc(100vw - 40px));height:min(440px,56vh);background:var(--bg);border:1px solid var(--line);flex-direction:column;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.25)}
+#aip{display:none;position:absolute;right:0;bottom:86px;width:min(370px,calc(100vw - 40px));height:min(480px,60vh);background:var(--bg);border:1px solid var(--line);flex-direction:column;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.25)}
 #aip.on{display:flex}
-#aip .hd{padding:12px 16px;background:var(--acc);color:var(--accink);display:flex;gap:12px;align-items:center}#aip .hd .av{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:400 27px/1 var(--script)}#aip .hd b{display:block;font:800 15px var(--head)}#aip .hd small{font-size:13px;opacity:.85}
-#log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+#aip .hd{padding:12px 16px;background:var(--acc);color:var(--accink);display:flex;gap:12px;align-items:center}#aip .hd .av{width:46px;height:46px;border-radius:50%;background:#FBF3E8;overflow:hidden;flex:none}.av svg{width:100%;height:100%;display:block}#aip .hd b{display:block;font:800 15px var(--head)}#aip .hd small{font-size:13px;opacity:.85}
+#log{flex:1;overflow:auto;position:relative;padding:14px;display:flex;flex-direction:column;gap:8px}
 .m{padding:9px 13px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:15px}.m.u{align-self:flex-end;background:var(--acc);color:var(--accink)}.m.a{background:var(--cream)}
+.ar{display:flex;align-items:flex-start;gap:2px;max-width:100%}.ar .m{max-width:calc(100% - 66px)}
+.mz{width:64px;flex:none;margin-left:-8px;margin-top:-10px;visibility:hidden}.mz svg{width:64px;height:64px;display:block}
+.ar.cur .mz{visibility:visible;animation:hop .5s ease-out}.ar.cur .fing{animation:poke 1s ease-in-out .4s infinite}
+@keyframes hop{0%{transform:translateY(14px) scale(.7);opacity:0}70%{transform:translateY(-4px) scale(1.05);opacity:1}100%{transform:none}}
+@keyframes poke{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.wav{transform-origin:96px 74px;animation:wave 1.6s ease-in-out infinite}@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
 #aif{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 #aif input{flex:1;padding:10px 12px}
 #aif button{padding:0 16px}
@@ -263,7 +269,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  .info{grid-template-columns:1fr}
  .banner{aspect-ratio:2/1}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:span 2}
- #aib{padding:6px 16px 6px 6px;gap:10px}#aib .av{width:50px;height:50px;font-size:33px}#aib .t b{font-size:15px}#aib .t small{font-size:12px}
+ #aib{padding:6px 16px 6px 6px;gap:10px}#aib .av{width:54px;height:54px}#aib .t b{font-size:15px}#aib .t small{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -438,9 +444,9 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Фото"><img alt=""><p></p></div>
 
-<div id="ai"><div id="aip"><div class="hd"><span class="av" aria-hidden="true">Т</span><div><b>Доктор Тортик</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
+<div id="ai"><div id="aip"><div class="hd"><span class="av" data-m="wave"></span><div><b>Тортеня</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
 <form id="aif"><input type="text" id="q" placeholder="Запитайте про смаки чи замовлення" aria-label="Ваше питання"><button class="btn nox" type="submit" aria-label="Надіслати">→</button></form></div>
-<button class="btn" id="aib" type="button" aria-label="Відкрити чат із Доктором Тортиком"><span class="av" aria-hidden="true">Т</span><span class="t"><b>Доктор Тортик</b><small>пропише смаколик</small></span></button></div>
+<button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>пропише смаколик</small></span></button></div>
 
 <script>
 var ORDER_URL="https://tortenyatko.netlify.app/.netlify/functions/order",AI_URL="https://tortenyatko.netlify.app/.netlify/functions/ask";
@@ -532,11 +538,41 @@ function route(){var h=(location.hash||"#home").slice(1);if(!document.getElement
  document.title=(TT[h]?TT[h]+" — ":"")+"Тортенятко — кондитерська та пекарня у Стрию";scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 
+/* mascot Тортеня */
+function mascot(mode,vb){ // mode: 'wave' | 'point'
+ var arms = mode==='point'
+  ? '<path d="M96 76 Q108 74 114 70" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round" fill="none"/><g class="fing"><circle cx="115" cy="69" r="5.5" fill="#F6E2C4" stroke="#7A4E2D" stroke-width="2.5"/><path d="M119 68 L127 66" stroke="#7A4E2D" stroke-width="4.5" stroke-linecap="round"/></g>'
+  : '<g class="wav"><path d="M96 74 Q108 64 110 52" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="110" cy="49" r="6" fill="#F6E2C4" stroke="#7A4E2D" stroke-width="2.5"/></g>';
+ return '<svg viewBox="'+(vb||"0 0 132 132")+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+ +'<ellipse cx="60" cy="121" rx="40" ry="6" fill="#000" opacity=".12"/>'
+ // legs
+ +'<path d="M46 104 v10 M74 104 v10" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="116" rx="7" ry="4" fill="#7A4E2D"/><ellipse cx="76" cy="116" rx="7" ry="4" fill="#7A4E2D"/>'
+ // left arm
+ +'<path d="M24 78 Q14 84 12 94" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="12" cy="96" r="5.5" fill="#F6E2C4" stroke="#7A4E2D" stroke-width="2.5"/>'
+ + arms
+ // body sponge
+ +'<rect x="20" y="50" width="80" height="56" rx="18" fill="#F3D3A3" stroke="#7A4E2D" stroke-width="3"/>'
+ // chocolate layer
+ +'<path d="M21 99 H99" stroke="#A0673E" stroke-width="6"/>'
+  // cream top with drips
+ +'<path d="M20 64 V58 Q20 44 36 44 H84 Q100 44 100 58 V64 Q96 72 92 64 Q88 56 84 66 Q80 76 76 64 Q72 56 66 64 Q60 72 56 64 Q52 56 46 66 Q42 74 38 64 Q34 56 28 66 Q24 72 20 64 Z" fill="#FFF8EE" stroke="#7A4E2D" stroke-width="3" stroke-linejoin="round"/>'
+ // sprinkles
+ +'<path d="M38 52 l5 -2 M58 49 l4 3 M76 52 l5 -1 M48 56 l3 3" stroke="#E07A8B" stroke-width="2.6" stroke-linecap="round"/><path d="M68 54 l4 -2 M30 55 l3 2" stroke="#7CC1B5" stroke-width="2.6" stroke-linecap="round"/>'
+ // cherry
+ +'<path d="M62 30 Q66 18 76 14" stroke="#5B7B3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 16 q8 -6 12 2 q-8 4 -12 -2z" fill="#7BA84A"/>'
+ +'<circle cx="60" cy="36" r="10" fill="#D93E4C" stroke="#7A4E2D" stroke-width="3"/><circle cx="56" cy="32" r="3" fill="#fff" opacity=".75"/>'
+ // face
+ +'<g class="eyes"><ellipse cx="47" cy="77" rx="5" ry="6" fill="#3B2A20"/><ellipse cx="73" cy="77" rx="5" ry="6" fill="#3B2A20"/><circle cx="49" cy="75" r="1.8" fill="#fff"/><circle cx="75" cy="75" r="1.8" fill="#fff"/></g>'
+ +'<ellipse cx="38" cy="90" rx="6" ry="3.5" fill="#F28C9B" opacity=".7"/><ellipse cx="82" cy="90" rx="6" ry="3.5" fill="#F28C9B" opacity=".7"/>'
+ +'<path d="M53 88 Q60 96 67 88" stroke="#3B2A20" stroke-width="3" fill="#C9505E" stroke-linecap="round" stroke-linejoin="round"/>'
+ +'</svg>';
+}
+document.querySelectorAll(".av[data-m]").forEach(function(e){e.innerHTML=mascot(e.dataset.m,"6 2 124 124")});
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
 function faq(q){q=q.toLowerCase();
 if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Прийом щодня, Пн–Нд, з 9:00 до 21:00. Без запису і без черг до лікаря 😉";
-if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Рецепт від Доктора Тортика: скибочка зранку, а ввечері, для балансу, макарон 😄";
+if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Рецепт від Тортеняти: скибочка зранку, а ввечері, для балансу, макарон 😄";
 if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Мій професійний висновок: організму бракує вітамінів. Тож прописую Грушу, Манго чи Лайм: технічно це фрукти 🍐🥭 А для настрою, по одному макарону після кожного прийому їжі. До речі, на сніданок раджу бездріжджовий хліб Фітнес, він із морквою.";
 if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Мій кабінет: вул. Б. Хмельницького, 68, м. Стрий. Ліки видаємо без рецепта 🧁";
 if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Через сайт можна замовити лише до 1000 грн. Для більших замовлень напишіть нам у дірект.";
@@ -545,11 +581,11 @@ if(/ціна|ціни|скільки кошт|вартість|прайс/.test(
 return null}
 (function(){var pn=$("#aip"),log=$("#log"),hist=[];
  function ask(p){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
- function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+ function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;if(c==="a"){log.querySelectorAll(".ar.cur").forEach(function(r){r.classList.remove("cur")});var r=document.createElement("div");r.className="ar cur";var z=document.createElement("span");z.className="mz";z.innerHTML=mascot("point");r.appendChild(z);r.appendChild(d);log.appendChild(r)}else log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
  function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, у дірект: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
- $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Вітаю на прийомі! Я Доктор Тортик, солодкий нутриціолог 🧁 Розкажіть, що вас турбує, і я пропишу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
+ $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, що вас турбує, і я пропишу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
  $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push("Клієнт: "+q);var w=add("…","a"),f=faq(q);
-  (f!==null?Promise.resolve(f):ask("Діалог:\n"+hist.slice(-8).join("\n")+"\nПомічник:")).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push("Помічник: "+x)}).catch(function(){direct(w)})}})();
+  (f!==null?Promise.resolve(f):ask("Діалог:\n"+hist.slice(-8).join("\n")+"\nПомічник:")).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push("Помічник: "+x);log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
 </script>
 </body>
 </html>
