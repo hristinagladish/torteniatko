@@ -172,6 +172,9 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border
 .times input:focus-visible+label{outline:3px solid var(--gold)}
 .sumbox{background:var(--cream);padding:26px;position:sticky;top:140px}
 .sumbox h3{font-size:16px;letter-spacing:.06em;margin-bottom:14px}
+.pick{display:flex;gap:16px;align-items:flex-start;background:var(--acc);color:var(--accink);padding:20px 22px;margin:0 0 16px}.pick .pi{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center}.pick .pi svg{width:22px;height:22px}.pick b{display:block;font:800 18px var(--head);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}.pick p{margin:0;font-size:15px;opacity:.95}.pick a{color:var(--gold);font-weight:700}
+.agree{display:flex;gap:10px;align-items:flex-start;font:600 15px var(--sans);text-transform:none;letter-spacing:0;background:var(--cream);padding:14px 16px;cursor:pointer}.agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.pnote{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mut)}.pnote svg{width:18px;height:18px;flex:none;color:var(--gold)}.pnote b{color:var(--ink)}
 .warn{border-left:3px solid var(--gold);background:var(--cream);padding:14px 18px;font-weight:700;margin:0 0 26px}
 .hint{margin:0;color:var(--mut);font-size:15px}
 #err{font-weight:700;color:var(--ink)}
@@ -348,7 +351,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <li><b>Оберіть</b>Додайте десерти, макарони чи хліб у кошик.</li>
    <li><b>Перевірте</b>Відкрийте кошик і натисніть «Оформити».</li>
    <li><b>Заповніть</b>Ім’я, телефон, дата й зручний час.</li>
-   <li><b>Надішліть</b>Ми зв’яжемося з вами. До 1000 грн через сайт.</li>
+   <li><b>Заберіть</b>Лише самовивіз: вул. Б. Хмельницького, 68. До 1000 грн через сайт.</li>
   </ol>
  </div></section>
 
@@ -408,13 +411,15 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <div class="ph-head"><span class="label">Оформлення</span><h1><span class="acc">Замовлення</span></h1><p id="ol"></p></div>
  <div class="order sec" style="padding-top:34px">
   <div>
+   <div class="pick"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Лише самовивіз</b><p>Доставки немає. Забрати замовлення можна в нашій кондитерській за адресою <strong>вул. Б. Хмельницького, 68, м. Стрий</strong>, щодня з 9:00 до 21:00. <a href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.%20%D0%91.%20%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2068%2C%20%D0%A1%D1%82%D1%80%D0%B8%D0%B9" target="_blank" rel="noopener">Показати на карті</a></p></div></div>
    <div class="warn">Через сайт можна замовити лише на суму до 1000 грн. Для більших замовлень напишіть нам у дірект.</div>
    <form id="f" novalidate>
     <div><label for="n">Ім’я *</label><input id="n" type="text" autocomplete="name" required></div>
     <div><label for="p">Телефон *</label><input id="p" type="tel" autocomplete="tel" placeholder="+380" required></div>
-    <div><label for="d">Дата отримання *</label><input id="d" type="date" required></div>
-    <div><span class="lab" id="tl">Час отримання *</span><div class="times" id="times" role="radiogroup" aria-labelledby="tl"></div></div>
+    <div><label for="d">Дата самовивозу *</label><input id="d" type="date" required></div>
+    <div><span class="lab" id="tl">Час самовивозу *</span><div class="times" id="times" role="radiogroup" aria-labelledby="tl"></div></div>
     <div><label for="c">Коментар</label><textarea id="c" rows="3" placeholder="Побажання, зручний спосіб зв’язку"></textarea></div>
+    <label class="agree"><input type="checkbox" id="pk"> <span>Я заберу замовлення сам(а) за адресою вул. Б. Хмельницького, 68, м. Стрий</span></label>
     <div><button class="btn" type="submit">Оформити замовлення</button></div>
     <p class="hint" id="err" role="alert"></p><pre id="msg" hidden></pre>
    </form>
@@ -438,7 +443,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <aside id="cart" aria-label="Кошик" aria-hidden="true">
  <div class="hd"><h3>Кошик</h3><button class="ib" id="cartx" type="button" aria-label="Закрити кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="bd" id="cartbd"></div>
- <div class="ft"><a class="btn" href="#order" id="go">Оформити замовлення</a></div>
+ <div class="ft"><p class="pnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Лише самовивіз:</b> вул. Б. Хмельницького, 68, м. Стрий</span></p><a class="btn" href="#order" id="go">Оформити замовлення</a></div>
 </aside>
 <button id="fab" type="button" aria-label="Відкрити кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" hidden>0</b></button>
 
@@ -501,10 +506,10 @@ var hw=$("header .wrap"),mq=matchMedia("(max-width:1000px)");function place(){if
 var tm=$("#times"),th="";for(var h=10;h<=19;h++)["00","30"].forEach(function(m){var v=h+":"+m;th+='<input type="radio" name="t" id="t'+h+m+'" value="'+v+'"><label for="t'+h+m+'">'+v+'</label>'});tm.innerHTML=th;
 var di=$("#d"),now=new Date(),z=function(n){return String(n).padStart(2,"0")};di.min=now.getFullYear()+"-"+z(now.getMonth()+1)+"-"+z(now.getDate());
 $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=$("#p").value.trim(),d=di.value,t=document.querySelector('input[name=t]:checked');
- if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";if(!t)return er.textContent="Оберіть час отримання.";er.textContent="";
+ if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";if(!t)return er.textContent="Оберіть час самовивозу.";if(!$("#pk").checked)return er.textContent="Підтвердьте, що заберете замовлення самі: доставки немає.";er.textContent="";
  var tot=total();if(tot>1000)return er.textContent="Через сайт можна замовити лише до 1000 грн. Зменште замовлення або напишіть нам у дірект.";
  var cm=$("#c").value.trim();
- var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
+ var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n📍 САМОВИВІЗ\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s)}catch(x){}
  er.textContent="Надсилаємо…";
  fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:s})}).then(function(r){if(!r.ok)throw 0;o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset()}).catch(function(){er.textContent="Не вдалося надіслати. Скопіюйте текст нижче й напишіть нам у дірект."})});
@@ -575,6 +580,7 @@ if(/графік|годин|працю|відкрит|до котрої|з ко�
 if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Рецепт від Тортеняти: скибочка зранку, а ввечері, для балансу, макарон 😄";
 if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Мій професійний висновок: організму бракує вітамінів. Тож прописую Грушу, Манго чи Лайм: технічно це фрукти 🍐🥭 А для настрою, по одному макарону після кожного прийому їжі. До речі, на сніданок раджу бездріжджовий хліб Фітнес, він із морквою.";
 if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Мій кабінет: вул. Б. Хмельницького, 68, м. Стрий. Ліки видаємо без рецепта 🧁";
+if(/достав|привез|кур.єр|самовив|забрат/.test(q))return "Лише самовивіз: доставки немає. Забрати замовлення можна на вул. Б. Хмельницького, 68, м. Стрий, щодня з 9:00 до 21:00. Прогулянка до нас теж корисна, а потім заслужений десерт 😉";
 if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Через сайт можна замовити лише до 1000 грн. Для більших замовлень напишіть нам у дірект.";
 if(/як замов|замовит|оформит/.test(q))return "Додайте позиції в кошик кнопкою «+», відкрийте кошик і натисніть «Оформити замовлення». Вкажіть ім’я, телефон, дату й час. Через сайт можна замовити лише до 1000 грн.";
 if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return "Макарони по 79 грн. Корпусні десерти: карамельна кава 90, фісташка 140, лайм і малина 160, манго і смородина 170, груша 180, кокос 190 грн. Хліб: серіалє, гарбузовий, норд-лендер, фітнес, фромаж і з журавлиною по 47 грн, житній 43 грн, традиційний 34 грн.";
