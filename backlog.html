@@ -42,6 +42,16 @@ a{color:var(--choc)}
 .tools input[type=search]{flex:1 1 220px;font:16px "Nunito",sans-serif;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
 .tog{display:inline-flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
 .tog input{width:20px;height:20px;accent-color:var(--choc)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding:22px 0 4px}
+.tab{border:2px solid var(--choc);background:var(--card);color:var(--choc);border-radius:16px;padding:12px 18px;min-height:52px;font:800 17px "Nunito",sans-serif;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.tab b{font:700 22px "Playfair Display",serif}
+.tab[aria-selected=true]{background:var(--choc);color:var(--onchoc)}
+.tab.t-done[aria-selected=true]{background:#3F8F55;border-color:#3F8F55;color:#fff}.tab.t-done{border-color:#3F8F55;color:light-dark(#2F6E41,#8FD3A2)}
+.tab.t-doing[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#fff}.tab.t-doing{border-color:var(--gold)}
+.day{margin:8px 0 26px}.day h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}.day h2 small{font:700 14px "Nunito",sans-serif;color:var(--mut)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card.dn{border-left:5px solid #3F8F55}
+.cheer{font-size:17px;font-weight:700;margin:6px 0 0}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;padding-bottom:40px}
 .col h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--choc);padding-bottom:8px;margin-bottom:14px}
 .col h2 small{font:700 14px "Nunito",sans-serif;color:var(--mut)}
@@ -81,18 +91,19 @@ a{color:var(--choc)}
  </div>
  <div>
   <div class="big" id="pct">0%</div>
-  <div id="cnt" class="meta"></div>
+  <div id="cnt" class="meta"></div><p class="cheer" id="cheer"></p>
   <div class="cake" id="cake" role="img" aria-label="Торт прогресу: кожен шар це тема"></div>
  </div>
 </div></header>
 <main class="wrap">
- <div class="bar" id="cats" aria-label="Теми"></div>
- <div class="tools">
-  <input type="search" id="q" placeholder="Пошук у задачах" aria-label="Пошук у задачах">
-  <label class="tog"><input type="checkbox" id="showDone"> Показати виконані на дошці</label>
+ <div class="tabs" role="tablist" aria-label="Стан задач">
+  <button class="tab t-done" role="tab" data-tab="done">Зроблено <b id="n-done">0</b></button>
+  <button class="tab t-doing" role="tab" data-tab="doing">У роботі <b id="n-doing">0</b></button>
+  <button class="tab t-todo" role="tab" data-tab="todo">Очікує <b id="n-todo">0</b></button>
  </div>
- <div class="cols" id="cols"></div>
- <details class="donebox" id="doneBox"><summary id="doneSum">Виконані</summary><ul class="dl" id="doneList"></ul></details>
+ <div class="bar" id="cats" aria-label="Теми"></div>
+ <div class="tools"><input type="search" id="q" placeholder="Пошук у задачах" aria-label="Пошук у задачах"></div>
+ <div id="panel"></div>
  <section class="how">
   <h2 style="font-size:22px;margin-bottom:8px;color:var(--ink)">Як оновлювати беклог</h2>
   <p>Усі задачі лежать у файлі <code>backlog.json</code>. Коли починаєш задачу, постав їй <code>"status": "doing"</code>. Коли закінчила, постав <code>"status": "done"</code>, дату <code>"doneDate"</code> і коротко в <code>"doneNote"</code>, що саме зроблено. Нова ідея: додай нову картку з наступним номером. Сторінка оновиться сама.</p>
@@ -125,7 +136,7 @@ function cake(items){
 }
 function cardHTML(i){
  const c=CATS[i.cat]||[i.cat,"#999"];
- return '<details class="card"><summary><div class="tags"><span class="tag id">'+esc(i.id)+'</span><span class="tag" style="border-left:4px solid '+c[1]+'">'+esc(c[0])+'</span><span class="tag">'+esc(i.effort)+'</span>'+(i.status!=="todo"?'<span class="tag '+esc(i.status)+'">'+esc(STAT[i.status]||i.status)+'</span>':'')+'</div><h3>'+esc(i.title)+'</h3></summary><div class="body">'
+ return '<details class="card'+(i.status==="done"?" dn":"")+'"><summary><div class="tags"><span class="tag id">'+esc(i.id)+'</span><span class="tag" style="border-left:4px solid '+c[1]+'">'+esc(c[0])+'</span>'+(i.effort?'<span class="tag">'+esc(i.effort)+'</span>':'')+(i.status!=="todo"?'<span class="tag '+esc(i.status)+'">'+esc(STAT[i.status]||i.status)+'</span>':'')+'</div><h3>'+esc(i.title)+'</h3></summary><div class="body">'
  +'<h4>Навіщо</h4><p>'+esc(i.why)+'</p>'
  +(i.steps&&i.steps.length?'<h4>Як зробити</h4><ol>'+i.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>':'')
  +(i.check?'<h4>Як перевірити, що вийшло</h4><p>'+esc(i.check)+'</p>':'')
@@ -133,30 +144,46 @@ function cardHTML(i){
  +(i.ai?'<h4>Підказка для ШІ-помічника</h4><div class="ai">'+esc(i.ai)+'</div><button class="copy" type="button" data-ai="'+esc(i.id)+'">Скопіювати підказку</button>':'')
  +'</div></details>';
 }
+const TABS=["done","doing","todo"];let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"done";
+const MON=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+function dayName(s){const t=new Date(),k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");const y=new Date(t);y.setDate(t.getDate()-1);const[Y,M,D]=String(s||"").split("-");const nice=D?Number(D)+" "+MON[Number(M)-1]:"Без дати";return s===k(t)?"Сьогодні, "+nice:s===k(y)?"Вчора, "+nice:nice}
 function render(){
- const items=DATA.items||[],q=$("#q").value.trim().toLowerCase(),sd=$("#showDone").checked;
- const done=items.filter(i=>i.status==="done"),pct=items.length?Math.round(done.length/items.length*100):0;
- $("#pct").textContent=pct+"% готово";
- $("#cnt").textContent="Виконано "+done.length+" з "+items.length+", в роботі "+items.filter(i=>i.status==="doing").length;
+ const items=DATA.items||[],q=$("#q").value.trim().toLowerCase();
+ const by=st=>items.filter(i=>(i.status||"todo")===st);
+ const done=by("done"),doing=by("doing"),todo=by("todo"),pct=items.length?Math.round(done.length/items.length*100):0;
+ $("#n-done").textContent=done.length;$("#n-doing").textContent=doing.length;$("#n-todo").textContent=todo.length;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+ $("#pct").textContent=done.length+" вже зроблено";
+ $("#cnt").textContent="Це "+pct+"% усього плану. У роботі "+doing.length+", чекають "+todo.length+".";
+ $("#cheer").textContent=pct>=75?"Фінішна пряма! Залишилось зовсім трохи.":pct>=50?"Більше половини позаду. Так тримати!":pct>=25?"Чудовий старт: за кілька днів зроблено справжній сайт для справжнього бізнесу. Далі буде ще краще!":"Кожна виконана задача робить сайт кращим. Вперед!";
  $("#cake").innerHTML=cake(items);
- const open=items.filter(i=>sd||i.status!=="done");
- $("#cats").innerHTML=[["all","Усі теми",open.length]].concat(Object.keys(CATS).filter(k=>items.some(i=>i.cat===k)).map(k=>[k,CATS[k][0],open.filter(i=>i.cat===k).length]))
+ const pool=tab==="done"?done:tab==="doing"?doing:todo;
+ $("#cats").innerHTML=[["all","Усі теми",pool.length]].concat(Object.keys(CATS).filter(k=>pool.some(i=>i.cat===k)).map(k=>[k,CATS[k][0],pool.filter(i=>i.cat===k).length]))
   .map(c=>'<button class="chip" type="button" data-cat="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+esc(c[1])+' <i>'+c[2]+'</i></button>').join("");
- const vis=open.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
- $("#cols").innerHTML=[1,2,3].map(p=>{const L=vis.filter(i=>Number(i.prio)===p).sort((a,b)=>(a.status==="doing"?-1:0)-(b.status==="doing"?-1:0));
-  return '<section class="col"><h2>'+PRIO[p][0]+' <small>'+L.length+'</small></h2><p class="hint">'+PRIO[p][1]+'</p>'+(L.length?L.map(cardHTML).join(""):'<p class="empty">Тут поки порожньо. Чудово!</p>')+'</section>'}).join("");
- $("#doneSum").textContent="Виконані ("+done.length+")";
- $("#doneList").innerHTML=done.length?done.map(i=>'<li><b>'+esc(i.id)+'. '+esc(i.title)+(i.doneDate?', '+fmt(i.doneDate):'')+'</b><span>'+esc(i.doneNote||"")+'</span></li>').join(""):'<li><span>Поки нічого. Перша закрита задача з\'явиться тут.</span></li>';
+ if(cat!=="all"&&!pool.some(i=>i.cat===cat)){cat="all";return render()}
+ const vis=pool.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,i.doneNote,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+ let out="";
+ if(tab==="done"){
+  const days=[...new Set(vis.map(i=>i.doneDate||""))].sort().reverse();
+  out=days.length?days.map(dd=>{const L=vis.filter(i=>(i.doneDate||"")===dd);return '<section class="day"><h2>'+esc(dayName(dd))+' <small>'+L.length+' '+(L.length===1?"задача":L.length<5?"задачі":"задач")+'</small></h2><div class="dgrid">'+L.map(cardHTML).join("")+'</div></section>'}).join(""):'<p class="empty">Тут з\'являться виконані задачі.</p>';
+ } else if(tab==="doing"){
+  out=vis.length?'<div class="dgrid">'+vis.map(cardHTML).join("")+'</div>':'<p class="empty">Зараз нічого не в роботі. Обери задачу у вкладці «Очікує» і постав їй у backlog.json статус doing.</p>';
+ } else {
+  out='<div class="cols">'+[1,2,3].map(p=>{const L=vis.filter(i=>Number(i.prio)===p);
+  return '<section class="col"><h2>'+PRIO[p][0]+' <small>'+L.length+'</small></h2><p class="hint">'+PRIO[p][1]+'</p>'+(L.length?L.map(cardHTML).join(""):'<p class="empty">Тут поки порожньо. Чудово!</p>')+'</section>'}).join("")+'</div>';
+ }
+ $("#panel").innerHTML=out;
 }
 function start(d){DATA=d;$("#ttl").textContent=d.title||"Беклог";$("#intro").textContent=d.intro||"";$("#upd").textContent=d.updated?"Оновлено: "+fmt(d.updated):"";render()}
 document.addEventListener("click",e=>{
  const c=e.target.closest(".chip");if(c){cat=c.dataset.cat;render();return}
+ const t=e.target.closest(".tab");if(t){tab=t.dataset.tab;cat="all";history.replaceState(null,"","#"+tab);render();return}
  const b=e.target.closest(".copy");if(b){const it=DATA.items.find(i=>i.id===b.dataset.ai);try{navigator.clipboard.writeText(it.ai).then(()=>{b.textContent="Скопійовано"},()=>{b.textContent="Виділи текст вище і скопіюй"})}catch(x){b.textContent="Виділи текст вище і скопіюй"}}
 });
-$("#q").addEventListener("input",render);$("#showDone").addEventListener("change",render);
+$("#q").addEventListener("input",render);addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(TABS.includes(v)){tab=v;render()}});
 const seed=$("#seed").textContent.trim();
 if(seed){start(JSON.parse(seed))}
-else fetch("backlog.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$("#cols").innerHTML='<p class="empty">Не вдалося завантажити backlog.json. Перевір, що файл лежить поруч і в ньому немає помилки (наприклад, зайвої коми).</p>'});
+else fetch("backlog.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$("#panel").innerHTML='<p class="empty">Не вдалося завантажити backlog.json. Перевір, що файл лежить поруч і в ньому немає помилки (наприклад, зайвої коми).</p>'});
 }
 </script>
 </body>
