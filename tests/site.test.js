@@ -151,3 +151,26 @@ test("Тортеня відповідає про ціни з menu.js без се
   await page.waitForFunction((g) => document.querySelector("#log").textContent.includes("Груша " + g + " грн"), g);
   await ctx.close();
 });
+
+test("сайт зручний на телефоні, планшеті й комп'ютері: нічого не вилазить за край", async () => {
+  const sizes = [[360, 740], [768, 1024], [1024, 768], [1440, 900]];
+  for (const [w, h] of sizes) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1100 });
+    const page = await ctx.newPage();
+    await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
+    for (const hash of ["", "#desserts", "#gallery", "#contacts", "#order"]) {
+      await page.goto(base + hash);
+      const r = await page.evaluate(() => ({
+        sw: document.documentElement.scrollWidth,
+        vw: document.documentElement.clientWidth,
+        logo: document.querySelector(".logo").getBoundingClientRect().width,
+      }));
+      assert.ok(r.sw <= r.vw, `${w}px ${hash || "#home"}: сторінка ширша за екран (${r.sw} > ${r.vw})`);
+      assert.ok(r.logo >= 120, `${w}px: логотип стиснувся (${r.logo}px)`);
+    }
+    // меню: на планшеті й телефоні бургер, на великому екрані пункти в рядок
+    const burger = await page.isVisible("#burger");
+    assert.equal(burger, w <= 1180, `${w}px: бургер-меню`);
+    await ctx.close();
+  }
+});

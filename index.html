@@ -44,7 +44,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1
 .topnote{background:var(--acc);color:var(--accink);text-align:center;font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:8px 16px}
 header{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 2px 14px rgba(60,35,20,.07)}
 .top{display:flex;align-items:center;gap:34px;height:68px;position:relative}
-.logo{position:relative;z-index:2;align-self:flex-start;width:190px;height:104px;margin-bottom:-36px;display:grid;place-items:center;background:var(--acc);padding:12px 16px 26px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 190 104%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H190V86Q160 104 120 94Q95 88 70 96Q35 106 0 92Z%27/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 190 104%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H190V86Q160 104 120 94Q95 88 70 96Q35 106 0 92Z%27/%3E%3C/svg%3E") center/100% 100%;transition:height .3s,margin .3s,background .3s,padding .3s}
+.logo{flex:none;position:relative;z-index:2;align-self:flex-start;width:190px;height:104px;margin-bottom:-36px;display:grid;place-items:center;background:var(--acc);padding:12px 16px 26px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 190 104%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H190V86Q160 104 120 94Q95 88 70 96Q35 106 0 92Z%27/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 190 104%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H190V86Q160 104 120 94Q95 88 70 96Q35 106 0 92Z%27/%3E%3C/svg%3E") center/100% 100%;transition:height .3s,margin .3s,background .3s,padding .3s}
 .logo .lg{background:#FBF3E8;width:100%;height:100%;-webkit-mask-position:center;mask-position:center}
 header.sc .logo{height:68px;margin-bottom:0;padding:10px 0;background:transparent}header.sc .logo .lg{background:var(--acc)}
 
@@ -58,7 +58,7 @@ header.sc .logo{height:68px;margin-bottom:0;padding:10px 0;background:transparen
 .cnt{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:#fff;font:800 11px/19px var(--sans);text-align:center;padding:0 5px}
 .cnt[hidden]{display:none}
 nav.main{display:flex;gap:22px;white-space:nowrap;font:500 12px var(--head);letter-spacing:.06em;text-transform:uppercase}
-nav.main a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a{text-decoration:none;padding:11px 0;border-bottom:2px solid transparent}
 nav.main a:hover{color:var(--gold)}
 nav.main a.cur{border-color:var(--gold)}
 #burger{display:none}
@@ -275,8 +275,9 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 .go:hover .gi2{transform:rotate(-12deg) scale(1.06)}
 .sh .dw{position:absolute;left:0;right:0;bottom:30px;z-index:3}
 .sh .dots{position:static;display:flex;gap:10px}
-.sh .dots button{width:22px;height:3px;border-radius:2px;background:var(--acc);opacity:.18}
-.sh .dots button.on{opacity:.9;width:22px}
+.sh .dots{gap:2px}.sh .dots button{width:30px;height:32px;border:0;padding:0;border-radius:0;background:none;opacity:.25;position:relative;cursor:pointer}
+.sh .dots button::after{content:"";position:absolute;left:4px;right:4px;top:14px;height:3px;border-radius:2px;background:var(--acc)}
+.sh .dots button.on{opacity:.9;width:30px}
 .sh .st{color:var(--mut)}
 .ctr{text-align:center}
 .big{font:400 clamp(36px,4.4vw,58px)/1.1 var(--serif);color:var(--acc);margin:0 0 16px}
@@ -312,10 +313,9 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 .gsec .gal{margin-bottom:46px;text-align:left}
 @media (max-width:1000px){nav.main{font-size:15px}.prods{grid-template-columns:repeat(3,1fr);gap:34px 16px}.home2{grid-template-columns:1fr}.mbig{margin:20px auto 0}}
 @media (max-width:760px){
- .sh{height:auto;min-height:0}.sl{height:auto;display:flex;flex-direction:column}.sl>img{position:relative;width:100%;height:auto;aspect-ratio:5/4;order:-1}
- .sl::before{display:none}
- .sl .wrap{height:auto;padding-top:26px;padding-bottom:64px}.sl h1,.sl .h{font-size:38px}.sl p{font-size:16px;margin-bottom:22px}
- .sh .dw{bottom:20px}.harr button{width:40px;height:40px}.harr span{display:none}.peek{width:84px}
+ .sl>img{aspect-ratio:5/4}
+ .sl .wrap{padding-top:26px;padding-bottom:70px}.sl h1,.sl .h{font-size:38px}.sl p{font-size:16px;margin-bottom:22px}
+ .sh .dw{bottom:18px}.sh .dw{gap:18px}#prev,#next{display:none}.harr button{width:40px;height:40px}.harr span{display:none}.peek{width:84px}
  .ctl a.ib{display:none}
  .prods{grid-template-columns:1fr 1fr;gap:30px 14px}.prod h3{font-size:18px;margin-top:14px}
  .sub{margin-bottom:34px}
@@ -326,16 +326,33 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 .view{display:none}.view.on{display:block;animation:fade .35s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
-@media (max-width:1000px){
+/* Меню-«бургер» на планшетах і телефонах (до 1180px): у рядок усі пункти не вміщаються */
+@media (max-width:1180px){
+ /* M1: на телефоні й планшеті дві маленькі круглі кнопки в один ряд унизу справа */
+ #fab{width:54px;height:54px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}#fab svg{width:22px;height:22px}
+ #ai{right:78px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ #aib{width:54px;height:54px;padding:0;gap:0;justify-content:center;animation:none}#aib .t{display:none}#aib .av{width:54px;height:54px;box-shadow:none}
+ #aip{right:-64px;bottom:66px;width:calc(100vw - 28px);height:min(470px,70vh)}
+ main{padding-bottom:84px}footer{padding-bottom:96px}
  .util{display:none}
  #burger{display:grid}
  nav.main{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--bg);flex-direction:column;gap:0;padding:calc(80px + env(safe-area-inset-top,0px)) 26px 24px;z-index:50;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility 0s .3s;box-shadow:-12px 0 40px rgba(0,0,0,.18);font-size:15px}
  nav.main.open{transform:none;visibility:visible;transition:transform .3s}
  nav.main a{padding:16px 0;border-bottom:1px solid var(--line)}
  nav.main a.cur{border-bottom-color:var(--gold);color:var(--gold)}
+}
+@media (max-width:1000px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .split,.split.rev{grid-template-columns:1fr;gap:30px}
  .split.rev .intro{order:-1}
+}
+/* Планшет вертикально і телефон: фото банера зверху, текст під ним; форма замовлення в одну колонку */
+@media (max-width:900px){
+ .sh{height:auto;min-height:0;max-height:none}.sl{height:auto;display:flex;flex-direction:column}.sl>img{position:relative;width:100%;height:auto;aspect-ratio:16/10;order:-1}
+ .sl::before{display:none}
+ .sl .wrap{height:auto;padding-top:34px;padding-bottom:84px}.sl h1,.sl .h{font-size:clamp(38px,7vw,56px)}
+ .sh .dw{bottom:26px}
+ .order{grid-template-columns:1fr;gap:28px}.sumbox{position:static;order:-1}
 }
 @media (max-width:760px){
  .top{height:60px;gap:12px}.logo{width:140px;height:84px;margin-bottom:-24px;padding:10px 12px 22px}header.sc .logo{height:60px;padding:8px 0}
@@ -349,7 +366,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  .row3{grid-template-columns:1fr 1fr;gap:16px}.row3 .tile:nth-child(3){display:none}
  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:12px}
  .cat{aspect-ratio:1}.cat:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.cat.wide{grid-column:span 2;aspect-ratio:2/1}
- .cat h3{font-size:18px}.cat .c{left:16px;bottom:14px}
+ .cat h3{font-size:18px}.cat .c{left:14px;right:12px;bottom:12px}.cat span{font-size:12.5px;line-height:1.35;display:block}
  .steps{grid-template-columns:1fr 1fr}
  .pics3{grid-template-columns:1fr 1fr 1fr;gap:10px}
  .gal{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -361,12 +378,6 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  .info{grid-template-columns:1fr}
  .banner{aspect-ratio:2/1}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:span 2}
- /* M1: на телефоні дві маленькі круглі кнопки в один ряд унизу справа */
- #fab{width:54px;height:54px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}#fab svg{width:22px;height:22px}
- #ai{right:78px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
- #aib{width:54px;height:54px;padding:0;gap:0;justify-content:center;animation:none}#aib .t{display:none}#aib .av{width:54px;height:54px;box-shadow:none}
- #aip{right:-64px;bottom:66px;width:calc(100vw - 28px);height:min(470px,70vh)}
- main{padding-bottom:84px}footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -404,7 +415,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <div class="view" id="v-home">
  <section class="sh" id="slider" aria-roledescription="карусель">
   <div class="slides" id="slides">
-   <div class="sl"><img src="img/desserts.webp" fetchpriority="high" alt="Корпусні десерти Тортенятко" style="object-position:center 100%"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/desserts-hero.webp" fetchpriority="high" alt="Корпусні десерти Тортенятко"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
    <div class="sl"><img src="img/malyna.webp" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від <span data-menu="min:desserts">90</span> грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
    <div class="sl"><img src="img/rasp.webp" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p><span data-menu="count:macarons">7</span> смаків по <span data-menu="min:macarons">79</span> грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
    <div class="sl"><img src="img/bread.webp" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p><span data-menu="count:bread">8</span> сортів щодня. Від <span data-menu="min:bread">34</span> грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
@@ -587,7 +598,7 @@ function openCart(){closeAll();cart.classList.add("open");cart.setAttribute("ari
 $("#cartb").onclick=openCart;$("#fab").onclick=openCart;$("#cartx").onclick=closeAll;$("#go").onclick=closeAll;ov.onclick=closeAll;
 bg.onclick=function(){var o=!nv.classList.contains("open");closeAll();if(o){nv.classList.add("open");ov.classList.add("on");bg.setAttribute("aria-expanded","true")}};
 nv.addEventListener("click",function(e){if(e.target.closest("a"))closeAll()});
-var hw=$("header .wrap"),mq=matchMedia("(max-width:1000px)");function place(){if(mq.matches){if(nv.parentNode!==document.body)document.body.appendChild(nv)}else if(nv.parentNode!==$(".top")){closeAll();$(".top").insertBefore(nv,$(".ctl"))}}place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);
+var hw=$("header .wrap"),mq=matchMedia("(max-width:1180px)");function place(){if(mq.matches){if(nv.parentNode!==document.body)document.body.appendChild(nv)}else if(nv.parentNode!==$(".top")){closeAll();$(".top").insertBefore(nv,$(".ctl"))}}place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);
 
 addEventListener("scroll",function(){$("header").classList.toggle("sc",scrollY>40)},{passive:true});
 /* slider */
