@@ -8,7 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Тортенятко — кондитерська та пекарня у Стрию">
 <meta property="og:description" content="Корпусні десерти, макарони й хліб власного виробництва. Замовляйте онлайн.">
-<meta property="og:image" content="https://tortenyatko.netlify.app/img/og.jpg">
+<meta property="og:image" content="https://hristinagladish.github.io/torteniatko/img/og.jpg">
+<meta property="og:url" content="https://hristinagladish.github.io/torteniatko/">
+<link rel="canonical" href="https://hristinagladish.github.io/torteniatko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "Тортенятко", "description": "Сімейна кондитерська й пекарня: корпусні десерти у формі фруктів, макарони та бездріжджовий хліб власного виробництва.", "url": "https://hristinagladish.github.io/torteniatko/", "image": "https://hristinagladish.github.io/torteniatko/img/og.jpg", "logo": "https://hristinagladish.github.io/torteniatko/img/icon.png", "address": {"@type": "PostalAddress", "streetAddress": "вул. Б. Хмельницького, 68", "addressLocality": "Стрий", "addressRegion": "Львівська область", "addressCountry": "UA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "21:00"}], "servesCuisine": ["Десерти", "Макарони", "Бездріжджовий хліб"], "priceRange": "34–190 грн", "currenciesAccepted": "UAH", "sameAs": ["https://www.instagram.com/torteniatko.bakery", "https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr"]}</script>
 <meta name="theme-color" content="#FBF3E8">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -358,13 +361,18 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  .info{grid-template-columns:1fr}
  .banner{aspect-ratio:2/1}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:span 2}
- #aib{padding:6px 16px 6px 6px;gap:10px}#aib .av{width:54px;height:54px}#aib .t b{font-size:15px}#aib .t small{font-size:12px}
+ /* M1: на телефоні дві маленькі круглі кнопки в один ряд унизу справа */
+ #fab{width:54px;height:54px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}#fab svg{width:22px;height:22px}
+ #ai{right:78px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ #aib{width:54px;height:54px;padding:0;gap:0;justify-content:center;animation:none}#aib .t{display:none}#aib .av{width:54px;height:54px;box-shadow:none}
+ #aip{right:-64px;bottom:66px;width:calc(100vw - 28px);height:min(470px,70vh)}
+ main{padding-bottom:84px}footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="topnote">Замовлення через сайт приймаємо лише до 1000 грн</div>
+<div class="topnote">Онлайн-замовлення до 1000 грн за раз</div>
 <header>
  <div class="wrap">
   <div class="top">
@@ -430,7 +438,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <li><b>Оберіть</b>Додайте десерти, макарони чи хліб у кошик.</li>
    <li><b>Перевірте</b>Відкрийте кошик і натисніть «Оформити».</li>
    <li><b>Заповніть</b>Ім’я, телефон, дата й зручний час.</li>
-   <li><b>Отримайте</b>Самовивіз з вул. Б. Хмельницького, 68 або таксі за тарифом служби. До 1000 грн через сайт.</li>
+   <li><b>Отримайте</b>Самовивіз з вул. Б. Хмельницького, 68 або таксі за тарифом служби.</li>
   </ol>
  </div></section>
 
@@ -479,7 +487,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
   <div class="info">
    <div class="ic"><h3>Адреса</h3><p id="adr"></p></div>
    <div class="ic"><h3>Графік роботи</h3><p id="hrs"></p></div>
-   <div class="ic"><h3>Зв’язок</h3><p>Пишіть нам у дірект:<br><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></p></div>
+   <div class="ic"><h3>Зв’язок</h3><p>Пишіть нам в Instagram або Facebook:<br><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></p></div>
   </div>
   <iframe class="map" title="Карта: Тортенятко" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%91.%20%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2068%2C%20%D0%A1%D1%82%D1%80%D0%B8%D0%B9&output=embed"></iframe>
  </div>
@@ -491,8 +499,8 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <div class="order sec" style="padding-top:34px">
   <div>
    <div class="pick"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Самовивіз</b><p>Забрати замовлення можна в нашій кондитерській: <strong>вул. Б. Хмельницького, 68, м. Стрий</strong>, щодня з 9:00 до 21:00. <a href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.%20%D0%91.%20%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2068%2C%20%D0%A1%D1%82%D1%80%D0%B8%D0%B9" target="_blank" rel="noopener">Показати на карті</a></p></div></div>
-   <div class="pick taxi"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/><path d="M10 6V4h4v2"/></svg></div><div><b>Або замовимо вам таксі</b><p>Власної доставки в нас немає, але ми можемо відправити замовлення таксі. Ціна доставки залежить від тарифу служби таксі: її ми узгодимо з вами особисто по телефону або в дірект, якщо напишете нам самі: <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</p></div></div>
-   <div class="warn">Через сайт можна замовити лише на суму до 1000 грн. Для більших замовлень напишіть нам у дірект.</div>
+   <div class="pick taxi"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/><path d="M10 6V4h4v2"/></svg></div><div><b>Або замовимо вам таксі</b><p>Власної доставки в нас немає, але ми можемо відправити замовлення таксі. Ціна доставки залежить від тарифу служби таксі: її ми узгодимо з вами особисто по телефону або в повідомленнях, якщо напишете нам самі: <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</p></div></div>
+   <div class="warn">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</div>
    <form id="f" novalidate>
     <div class="hp" aria-hidden="true"><label for="website">Не заповнюйте це поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div><label for="n">Ім’я *</label><input id="n" type="text" autocomplete="name" required></div>
@@ -500,7 +508,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
     <div><label for="d">Дата отримання *</label><input id="d" type="date" required></div>
     <div><span class="lab" id="tl">Час отримання *</span><div class="times" id="times" role="radiogroup" aria-labelledby="tl"></div></div>
     <div><label for="c">Коментар</label><textarea id="c" rows="3" placeholder="Побажання, зручний спосіб зв’язку"></textarea></div>
-    <div><span class="lab" id="hl">Як отримаєте замовлення? *</span><div class="how" role="radiogroup" aria-labelledby="hl"><label class="agree"><input type="radio" name="how" value="pickup"> <span><b>Заберу сам(а)</b><br>вул. Б. Хмельницького, 68, м. Стрий</span></label><label class="agree"><input type="radio" name="how" value="taxi"> <span><b>Замовте мені таксі</b><br>ціну доставки за тарифом таксі узгодимо по телефону або в дірект</span></label></div></div>
+    <div><span class="lab" id="hl">Як отримаєте замовлення? *</span><div class="how" role="radiogroup" aria-labelledby="hl"><label class="agree"><input type="radio" name="how" value="pickup"> <span><b>Заберу сам(а)</b><br>вул. Б. Хмельницького, 68, м. Стрий</span></label><label class="agree"><input type="radio" name="how" value="taxi"> <span><b>Замовте мені таксі</b><br>ціну доставки за тарифом таксі узгодимо по телефону або в Instagram чи Facebook</span></label></div></div>
     <div id="taxiw" hidden><label for="ta">Адреса доставки *</label><input id="ta" type="text" autocomplete="street-address" placeholder="Місто, вулиця, будинок, квартира"></div>
     <div><button class="btn" type="submit">Оформити замовлення</button></div>
     <p class="hint" id="err" role="alert"></p><pre id="msg" hidden></pre>
@@ -518,7 +526,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
   <div><h4>Інформація</h4><a href="#about">Про нас</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
   <div><h4>Соцмережі</h4><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
- <p class="copy">© 2026 Тортенятко. Замовлення через сайт приймаємо лише до 1000 грн.</p>
+ <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
 </div></footer>
 
 <!-- cart drawer -->
@@ -533,7 +541,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 
 <div id="ai"><div id="aip"><div class="hd"><span class="av" data-m="wave"></span><div><b>Тортеня</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
 <form id="aif"><input type="text" id="q" placeholder="Запитайте про смаки чи замовлення" aria-label="Ваше питання"><button class="btn nox" type="submit" aria-label="Надіслати">→</button></form></div>
-<button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>пропише смаколик</small></span></button></div>
+<button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
 <script>
 var ORDER_URL="https://tortenyatko.netlify.app/.netlify/functions/order",AI_URL="https://tortenyatko.netlify.app/.netlify/functions/ask";
@@ -556,12 +564,14 @@ document.querySelectorAll("[data-tabs]").forEach(function(t){t.innerHTML=TABS});
 function lines(){return Object.keys(Q).filter(function(k){return Q[k]>0}).map(function(k){return {id:k,n:ITEMS[k].name,q:Q[k],p:ITEMS[k].price,img:ITEMS[k].img}})}
 function total(){var t=0;lines().forEach(function(l){t+=l.p*l.q});return t}
 function linesHTML(){var L=lines();if(!L.length)return '<p class="empty">Кошик порожній. Додайте десерти, макарони чи хліб кнопкою «+».</p>';var t=total();
- return '<ul class="lines">'+L.map(function(l){return '<li><img src="'+l.img+'" alt=""><div><div class="n">'+l.n+'</div><div class="s">'+l.p+' грн × '+l.q+' = '+l.p*l.q+' грн</div></div>'+qtyUI(l.id)+'</li>'}).join("")+'</ul><div class="tot"><span>Разом</span><span>'+t+' грн</span></div>'+(t>1000?'<p class="over">Сума понад 1000 грн: через сайт замовити не можна, напишіть нам у дірект.</p>':'')}
-function render(){var h=linesHTML();$("#sum").innerHTML=h;$("#cartbd").innerHTML=h;
+ return '<ul class="lines">'+L.map(function(l){return '<li><img src="'+l.img+'" alt=""><div><div class="n">'+l.n+'</div><div class="s">'+l.p+' грн × '+l.q+' = '+l.p*l.q+' грн</div></div>'+qtyUI(l.id)+'</li>'}).join("")+'</ul><div class="tot"><span>Разом</span><span>'+t+' грн</span></div>'+(t>1000?'<p class="over">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.</p>':'')}
+function render(){var h=linesHTML();$("#sum").innerHTML=h;$("#cartbd").innerHTML=h;try{localStorage.setItem("tt-cart",JSON.stringify(Q))}catch(x){}
  document.querySelectorAll("output[data-q]").forEach(function(o){o.textContent=Q[o.dataset.q]||0});
  var c=0;lines().forEach(function(l){c+=l.q});document.querySelectorAll(".cnt").forEach(function(b){b.textContent=c;b.hidden=!c})}
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var id=b.dataset.id;Q[id]=Math.max(0,(Q[id]||0)+Number(b.dataset.d));render();
  if(Number(b.dataset.d)>0&&!b.closest("#cart,.sumbox")){var f=$("#fab");f.animate&&f.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:350})}});
+/* O2: кошик пам'ятається після оновлення сторінки */
+try{var sc=JSON.parse(localStorage.getItem("tt-cart")||"{}");Object.keys(sc).forEach(function(k){var n=Number(sc[k]);if(ITEMS[k]&&n>0&&n<=50)Q[k]=Math.floor(n)})}catch(x){}
 render();
 
 /* cart drawer */
@@ -598,13 +608,17 @@ function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;
 di.addEventListener("change",slots);di.addEventListener("input",slots);slots();setInterval(slots,60000);
 $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=$("#p").value.trim(),d=di.value,t=document.querySelector('input[name=t]:checked');
  if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5)return er.textContent="Вкажіть адресу, куди відправити таксі.";er.textContent="";
- var tot=total();if(tot>1000)return er.textContent="Через сайт можна замовити лише до 1000 грн. Зменште замовлення або напишіть нам у дірект.";
+ var tot=total();if(tot>1000)return er.textContent="Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
  var cm=$("#c").value.trim();
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
  er.textContent="Надсилаємо…";
+<<<<<<< HEAD
  var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value};
  fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+=======
+ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:s})}).then(function(r){if(!r.ok)throw 0;o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(){er.textContent="Не вдалося надіслати. Скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+>>>>>>> main
 document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){$("#taxiw").hidden=r.value!=="taxi"||!r.checked})});
 $("#ol").textContent="Заповніть форму: замовлення надійде нам, і ми зв’яжемося з вами.";
 
@@ -670,22 +684,29 @@ document.querySelectorAll(".av[data-m]").forEach(function(e){e.innerHTML=mascot(
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
 function faq(q){q=q.toLowerCase();
-if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Прийом щодня, Пн–Нд, з 9:00 до 21:00. Без запису і без черг до лікаря 😉";
-if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Рецепт від Тортеняти: скибочка зранку, а ввечері, для балансу, макарон 😄";
-if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Мій професійний висновок: організму бракує вітамінів. Тож прописую Грушу, Манго чи Лайм: технічно це фрукти 🍐🥭 А для настрою, по одному макарону після кожного прийому їжі. До речі, на сніданок раджу бездріжджовий хліб Фітнес, він із морквою.";
-if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Мій кабінет: вул. Б. Хмельницького, 68, м. Стрий. Ліки видаємо без рецепта 🧁";
-if(/достав|привез|кур.єр|самовив|забрат|таксі/.test(q))return "Можна забрати самим на вул. Б. Хмельницького, 68, м. Стрий (щодня 9:00–21:00) або ми замовимо вам таксі. Ціна доставки залежить від тарифу служби таксі: узгодимо її з вами по телефону або в дірект Instagram чи Facebook 🚕 Тортеня махатиме вслід!";
-if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Через сайт можна замовити лише до 1000 грн. Для більших замовлень напишіть нам у дірект.";
-if(/як замов|замовит|оформит/.test(q))return "Додайте позиції в кошик кнопкою «+», відкрийте кошик і натисніть «Оформити замовлення». Вкажіть ім’я, телефон, дату й час. Через сайт можна замовити лише до 1000 грн.";
+if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Працюємо щодня, Пн–Нд, з 9:00 до 21:00. Заходьте по смаколики без запису 😉";
+if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Порада від Тортеняти: скибочка зранку, а ввечері макарон для настрою 😄";
+if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Моя солодка порада дня: Груша, Манго чи Лайм. Виглядають як справжні фрукти, а на смак як свято 🍐🥭 До кави візьміть макарон, хоча б один. А на сніданок раджу бездріжджовий хліб Фітнес з морквою.";
+if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Шукайте нас тут: вул. Б. Хмельницького, 68, м. Стрий. Смаколики видаємо без черги 🧁";
+if(/достав|привез|кур.єр|самовив|забрат|таксі/.test(q))return "Можна забрати самим на вул. Б. Хмельницького, 68, м. Стрий (щодня 9:00–21:00) або ми замовимо вам таксі. Ціна доставки залежить від тарифу служби таксі: узгодимо її з вами по телефону або в повідомленнях Instagram чи Facebook 🚕 Тортеня махатиме вслід!";
+if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
+if(/як замов|замовит|оформит/.test(q))return "Додайте позиції в кошик кнопкою «+», відкрийте кошик і натисніть «Оформити замовлення». Вкажіть ім’я, телефон, дату й час. Онлайн можна замовити до 1000 грн за одне замовлення.";
 if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return "Макарони по 79 грн. Корпусні десерти: карамельна кава 90, фісташка 140, лайм і малина 160, манго і смородина 170, груша 180, кокос 190 грн. Хліб: серіалє, гарбузовий, норд-лендер, фітнес, фромаж і з журавлиною по 47 грн, житній 43 грн, традиційний 34 грн.";
 return null}
 (function(){var pn=$("#aip"),log=$("#log"),hist=[];
  function ask(){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
  function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;if(c==="a"){log.querySelectorAll(".ar.cur").forEach(function(r){r.classList.remove("cur")});var r=document.createElement("div");r.className="ar cur";var z=document.createElement("span");z.className="mz";z.innerHTML=mascot("point");r.appendChild(z);r.appendChild(d);log.appendChild(r)}else log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+<<<<<<< HEAD
  function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, у дірект: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
  $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, що вас турбує, і я пропишу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
  $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push({role:"user",content:q});var w=add("…","a"),f=faq(q);
   (f!==null?Promise.resolve(f):ask()).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push({role:"assistant",content:x});log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
+=======
+ function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, в Instagram або Facebook: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
+ $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, на що у вас сьогодні настрій, і я пораджу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
+ $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push("Клієнт: "+q);var w=add("…","a"),f=faq(q);
+  (f!==null?Promise.resolve(f):ask("Діалог:\n"+hist.slice(-8).join("\n")+"\nПомічник:")).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push("Помічник: "+x);log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
+>>>>>>> main
 </script>
 </body>
 </html>
