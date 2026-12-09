@@ -114,10 +114,16 @@ test("таксі вимагає адресу", async () => {
   const { page, ctx, orders } = await open("#desserts");
   await plus(page, "grusha");
   await fillForm(page, "taxi");
-  assert.ok(await page.isVisible("#ta"));
+  assert.ok(await page.isVisible("#taxid #ta"), "після вибору таксі відкривається віконце з адресою");
+  await page.click("#tacancel");
   await page.click("#f button[type=submit]");
   assert.match(await page.textContent("#err"), /адресу/);
+  assert.ok(await page.isVisible("#taxid #ta"), "без адреси віконце відкривається знову");
+  await page.click("#tago");
+  assert.match(await page.textContent("#taerr"), /вулицю/);
   await page.fill("#ta", "Стрий, вул. Шевченка, 10");
+  await page.click("#tago");
+  assert.equal(await page.textContent("#tasum"), "Стрий, вул. Шевченка, 10");
   await page.click("#f button[type=submit]");
   await page.waitForFunction(() => /Дякуємо/.test(document.querySelector("#err").textContent));
   assert.equal(orders[0].how, "taxi");
@@ -164,7 +170,7 @@ test("сайт зручний на телефоні, планшеті й ком�
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1100 });
     const page = await ctx.newPage();
     await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
-    for (const hash of ["", "#desserts", "#party", "#gallery", "#about", "#contacts", "#order"]) {
+    for (const hash of ["", "#desserts", "#party", "#gallery", "#about", "#reviews", "#contacts", "#order"]) {
       await page.goto(base + hash);
       const r = await page.evaluate(() => ({
         sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, ...[...document.querySelectorAll("header *")].map((e) => Math.ceil(e.getBoundingClientRect().right))),
@@ -209,10 +215,13 @@ test("I1: сторінка «На свято» надсилає запит", asy
   await ctx.close();
 });
 
-test("I2: на сторінці «Про нас» є відгуки з reviews.js і форма з тортиками", async () => {
-  const { page, ctx, errors } = await open("#about");
+test("I2: окрема сторінка «Відгуки»: 3 відгуки, кнопка «Показати всі» і форма з тортиками", async () => {
+  const { page, ctx, errors } = await open("#reviews");
   const n = await page.evaluate(() => REVIEWS.list.length);
-  assert.equal(await page.locator(".rvc").count(), n);
+  assert.equal(await page.locator("#rvgrid .rvc").count(), 3);
+  await page.click("#rvmore");
+  assert.equal(await page.locator("#rvgrid .rvc").count(), n);
+  assert.ok(await page.isHidden("#rvmore"));
   assert.match(await page.textContent("#rvsum"), /Google/);
   await page.fill("#rvn", "Оля");
   await page.fill("#rvt", "Дуже смачно і затишно!");
@@ -236,7 +245,7 @@ test("Тортеня-наліпка з підказками є на сторін
   await st.locator(".stk-m").click();
   const second = await st.locator(".stk-b").textContent();
   assert.notEqual(first, second);
-  for (const h of ["#macarons", "#bread", "#party", "#gallery", "#about", "#contacts", "#order"]) {
+  for (const h of ["#macarons", "#bread", "#party", "#gallery", "#about", "#reviews", "#contacts", "#order"]) {
     await page.goto(page.url().split("#")[0] + h);
     assert.ok(await page.isVisible(".view.on .stk .stk-b"), h + ": наліпка видна");
   }

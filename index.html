@@ -377,6 +377,25 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 .telw{display:flex;gap:8px}.telw select{flex:0 0 auto;width:min(170px,40%);font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--soft);border-radius:2px;padding:12px 8px}.telw input{flex:1;min-width:0}
 input[type=date]{cursor:pointer}
 
+/* відгуки окремою сторінкою, віконце таксі, підпис біля Тортеняти */
+.rvlead{max-width:520px;color:var(--mut);margin:0}
+.rvmore{text-align:center;margin:22px 0 40px}.rvmore .btn[hidden]{display:none}
+.rvlink{text-align:center;padding-top:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}#tacancel::after{content:none}
+.taxisum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--cream);border-left:3px solid var(--acc);padding:12px 14px}
+.taxisum b{overflow-wrap:anywhere}.lnk{background:none;border:0;padding:0;font:700 14px var(--sans);color:var(--gtxt);text-decoration:underline;cursor:pointer}
+#taxid{border:0;border-radius:20px;padding:0;overflow:visible;width:min(460px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(40,20,10,.35)}
+#taxid::backdrop{background:rgba(40,25,15,.55)}
+#taxid form{display:grid;gap:10px;padding:26px 24px 22px;position:relative}
+#taxid h2{font:500 clamp(24px,3vw,30px)/1.15 var(--serif);margin:0;padding-right:60px}#taxid p{margin:0;color:var(--mut);font-size:15px}
+#taxid .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.mz3{position:absolute;top:-34px;right:14px;width:78px;height:78px;transform:rotate(8deg)}
+.stk-m{position:relative}
+.stk-tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;background:var(--ink);color:var(--bg);font:800 11px/1 var(--sans);padding:5px 8px;border-radius:999px;box-shadow:0 3px 8px rgba(40,20,10,.25);animation:tag 2.4s ease-in-out infinite}
+@keyframes tag{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.stk:not(.inl) .stk-tag{left:auto;right:2px;transform:rotate(-4deg)}
+@media (max-width:900px){.stk:not(.inl) .stk-tag{left:50%;right:auto;transform:translateX(-50%) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.stk-tag{animation:none}}
+
 /* ===== Тортеня-наліпка з підказками ===== */
 .ph-head{position:relative}
 .stk{position:absolute;right:0;bottom:-6px;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;max-width:min(360px,46%);z-index:2}
@@ -390,7 +409,7 @@ input[type=date]{cursor:pointer}
 .stk-b::after{content:"";position:absolute;bottom:12px;right:-9px;width:14px;height:14px;background:var(--bg);border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
 .stk.inl .stk-b::after{right:auto;left:-9px;transform:rotate(135deg)}
 .stk-b small{display:block;margin-top:4px;font:600 12px var(--sans);color:var(--mut)}
-.stk-b.pop{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.85);opacity:.3}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.stk-b.pop{animation:pop .35s ease-out;transform-origin:100% 100%}.stk.inl .stk-b.pop{transform-origin:0 100%}@keyframes pop{0%{transform:scale(.85);opacity:.3}100%{transform:none;opacity:1}}
 @media (max-width:900px){.stk{position:relative;right:auto;bottom:auto;max-width:none;margin-top:18px;flex-direction:row;justify-content:flex-start}.stk .stk-b::after{right:auto;left:-9px;transform:rotate(135deg)}.stk-m{width:78px;height:78px}.stk-b{margin-bottom:34px}}
 
 .view{display:none}.view.on{display:block;animation:fade .35s}
@@ -465,6 +484,7 @@ input[type=date]{cursor:pointer}
     <a href="#bread" data-v="bread">Хліб</a>
     <a href="#party" data-v="party">На свято</a>
     <a href="#gallery" data-v="gallery">Галерея</a>
+    <a href="#reviews" data-v="reviews">Відгуки</a>
     <a href="#contacts" data-v="contacts">Контакти</a>
     <a href="#order" data-v="order">Замовлення</a>
    </nav>
@@ -580,13 +600,20 @@ input[type=date]{cursor:pointer}
   </div>
  </section>
 
- <section class="sec rv" id="reviews">
+ <section class="sec rvlink"><a class="btn" href="#reviews">Відгуки наших гостей →</a></section>
+</div></div>
+
+<!-- CONTACTS -->
+<div class="view" id="v-reviews"><div class="wrap">
+ <div class="ph-head"><span class="label">Відгуки</span><h1>Що кажуть <span class="acc">гості</span></h1><p>Найсмачніша похвала для нас: ваші слова. Дякуємо кожному!</p><div class="stk" data-tips="reviews"></div></div>
+ <section class="sec rv" id="rvsec">
   <div class="rvhead">
-   <div><span class="label">Відгуки</span><h2 class="h2">Що кажуть <span class="acc">гості</span></h2></div>
+   <p class="rvlead">Ми збираємо відгуки з Google Карт і з цього сайту. Оберіть тег, щоб побачити, що саме подобається гостям.</p>
    <a class="rvsum" id="rvsum" target="_blank" rel="noopener"></a>
   </div>
   <div class="chipsrow" id="rvchips" aria-label="Що найбільше люблять гості"></div>
   <div class="rvgrid" id="rvgrid"></div>
+  <div class="rvmore"><button class="btn ghost" type="button" id="rvmore" hidden></button></div>
 
   <div class="rvform">
    <form id="rvf" novalidate>
@@ -607,8 +634,6 @@ input[type=date]{cursor:pointer}
   </div>
  </section>
 </div></div>
-
-<!-- CONTACTS -->
 <div class="view" id="v-contacts"><div class="wrap">
  <div class="ph-head"><span class="label">Контакти</span><h1>Де <span class="acc">знаходимося</span></h1><div class="stk" data-tips="contacts"></div></div>
  <div class="sec" style="padding-top:34px">
@@ -674,7 +699,7 @@ input[type=date]{cursor:pointer}
     <div><span class="lab" id="tl">Час отримання *</span><div class="times" id="times" role="radiogroup" aria-labelledby="tl"></div></div>
     <div><label for="c">Коментар</label><textarea id="c" rows="3" placeholder="Побажання, зручний спосіб зв’язку"></textarea></div>
     <div><span class="lab" id="hl">Як отримаєте замовлення? *</span><div class="how" role="radiogroup" aria-labelledby="hl"><label class="agree"><input type="radio" name="how" value="pickup"> <span><b>Заберу сам(а)</b><br>вул. Б. Хмельницького, 68, м. Стрий</span></label><label class="agree"><input type="radio" name="how" value="taxi"> <span><b>Замовте мені таксі</b><br>ціну доставки за тарифом таксі узгодимо по телефону або в Instagram чи Facebook</span></label></div></div>
-    <div id="taxiw" hidden><label for="ta">Адреса доставки *</label><input id="ta" type="text" autocomplete="street-address" placeholder="Місто, вулиця, будинок, квартира"></div>
+    <div id="taxiw" class="taxisum" hidden><span>🚕 Адреса доставки: <b id="tasum">ще не вказано</b></span><button class="lnk" type="button" id="taedit">Змінити</button></div>
     <div><button class="btn" type="submit">Оформити замовлення</button></div>
     <p class="hint privacy">Ім’я, телефон і адреса потрібні лише для того, щоб зв’язатися з вами щодо цього замовлення. Ми нікому їх не передаємо.</p>
     <p class="hint" id="err" role="alert"></p><pre id="msg" hidden></pre>
@@ -689,7 +714,7 @@ input[type=date]{cursor:pointer}
  <div class="cols">
   <div><span class="lg"></span><p>Сімейна кондитерська й виробництво.<br>вул. Б. Хмельницького, 68, м. Стрий</p></div>
   <div><h3>Меню</h3><a href="#about">Про нас</a><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#party">На свято</a><a href="#gallery">Галерея</a></div>
-  <div><h3>Інформація</h3><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
+  <div><h3>Інформація</h3><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
   <div><h3>Соцмережі</h3><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
@@ -703,6 +728,16 @@ input[type=date]{cursor:pointer}
 </aside>
 <button id="fab" type="button" aria-label="Відкрити кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" hidden>0</b></button>
 
+<dialog id="taxid" aria-labelledby="taxih">
+ <form method="dialog" id="taxif" novalidate>
+  <div class="mz3" aria-hidden="true" data-mz3></div>
+  <h2 id="taxih">Куди відправити таксі? 🚕</h2>
+  <p>Впишіть адресу, і ми замовимо таксі. Ціна доставки залежить від тарифу служби таксі: узгодимо її з вами по телефону.</p>
+  <label for="ta">Адреса доставки *</label><input id="ta" type="text" autocomplete="street-address" placeholder="Місто, вулиця, будинок, квартира">
+  <p class="hint" id="taerr" role="alert"></p>
+  <div class="row"><button class="btn" type="submit" id="tago">Готово</button><button class="btn ghost" type="button" id="tacancel">Скасувати</button></div>
+ </form>
+</dialog>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото"><button class="lbx" id="lbx" type="button" aria-label="Закрити">✕</button><button class="lbn" id="lbp" type="button" aria-label="Попереднє фото">‹</button><img alt=""><p></p><button class="lbn r" id="lbn" type="button" aria-label="Наступне фото">›</button></div>
 
 <div id="ai"><div id="aip"><div class="hd"><span class="av" data-m="wave"></span><div><b>Тортеня</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
@@ -790,7 +825,7 @@ function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;
  var n=$("#tnote");if(today&&!left){n.hidden=false;n.textContent="На сьогодні вільного часу вже немає: оберіть, будь ласка, завтрашню чи іншу дату."}else if(today){n.hidden=false;n.textContent="На сьогодні можна обрати час щонайменше за годину від зараз: нам треба встигнути все приготувати."}else n.hidden=true}
 di.addEventListener("change",slots);di.addEventListener("input",slots);slots();setInterval(slots,60000);
 $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=fullTel("#pc","#p"),d=di.value,t=document.querySelector('input[name=t]:checked');
- if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5)return er.textContent="Вкажіть адресу, куди відправити таксі.";er.textContent="";
+ if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5){taxiOpen();return er.textContent="Вкажіть адресу, куди відправити таксі."}er.textContent="";
  var tot=total();if(tot>1000)return er.textContent="Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
  var cm=$("#c").value.trim();
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
@@ -798,7 +833,14 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  er.textContent="Надсилаємо…";
  var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value};
  fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
-document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){$("#taxiw").hidden=r.value!=="taxi"||!r.checked})});
+/* таксі: віконце з адресою */
+var TD=$("#taxid");function taxiOpen(){$("#taerr").textContent="";if(TD.showModal&&!TD.open)TD.showModal();else TD.setAttribute("open","");setTimeout(function(){$("#ta").focus()},30)}
+function taxiSum(){var v=$("#ta").value.trim();$("#tasum").textContent=v||"ще не вказано";$("#taedit").textContent=v?"Змінити":"Вписати адресу"}
+$("#taxif").addEventListener("submit",function(e){if($("#ta").value.trim().length<5){e.preventDefault();$("#taerr").textContent="Вкажіть місто, вулицю і будинок.";$("#ta").focus();return}taxiSum()});
+$("#tacancel").onclick=function(){TD.close?TD.close():TD.removeAttribute("open");taxiSum()};
+TD.addEventListener("close",taxiSum);TD.addEventListener("click",function(e){if(e.target===TD)$("#tacancel").onclick()});
+$("#taedit").onclick=taxiOpen;var m3=document.querySelector("[data-mz3]");if(m3)m3.innerHTML=mascot("wave");
+document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){var t=r.value==="taxi"&&r.checked;$("#taxiw").hidden=!t;if(t){taxiSum();taxiOpen()}})});
 /* I1: запит на свято */
 (function(){var f=$("#rf"),er=$("#rerr"),rd=$("#rd");rd.min=kyivNow().date;
  f.addEventListener("submit",function(e){e.preventDefault();var n=$("#rn").value.trim(),p=fullTel("#rpc","#rp"),d=rd.value,w=document.querySelector("input[name=rw]:checked"),wi=$("#rwish").value.trim();
@@ -835,7 +877,7 @@ document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
 
 /* router */
-var TT={about:"Про нас і відгуки",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
+var TT={about:"Про нас",reviews:"Відгуки гостей",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
 function route(){var h=(location.hash||"#home").slice(1),sub=null;if(h==="macarons"){h="desserts";sub="grp-mac"}if(!document.getElementById("v-"+h))h="home";
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
  document.querySelectorAll("nav.main a,.tabs a").forEach(function(a){a.classList.toggle("cur",a.dataset.v===h)});
@@ -887,13 +929,14 @@ document.querySelectorAll(".av[data-m]").forEach(function(e){e.innerHTML=mascot(
 function cake(on){var b=on?"#F3D3A3":"#E9DCCB",c=on?"#FFF8EE":"#F4EDE3",l=on?"#A0673E":"#D8C8B4",r=on?"#D93E4C":"#D8C8B4",o=on?"#7A4E2D":"#C9B8A4";
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="20.6" rx="9.5" ry="1.6" fill="'+o+'" opacity=".35"/><rect x="4" y="9.5" width="16" height="10" rx="2.5" fill="'+b+'" stroke="'+o+'" stroke-width="1.2"/><path d="M4 16h16" stroke="'+l+'" stroke-width="2"/><path d="M4 12.2V11c0-1.6 1.2-2.6 2.8-2.6h10.4c1.6 0 2.8 1 2.8 2.6v1.2c-.9 1.1-1.8 1.1-2.7 0-.9 1.3-1.9 1.3-2.8 0-.9 1.3-1.9 1.3-2.8 0-.9 1.3-1.9 1.3-2.8 0-.9 1.1-1.8 1.1-2.9 0z" fill="'+c+'" stroke="'+o+'" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="6.3" r="2.2" fill="'+r+'"/><path d="M12 4.2c.3-1.3 1.2-2 2.4-2.2" stroke="'+(on?"#5B7B3A":o)+'" stroke-width="1" fill="none" stroke-linecap="round"/></svg>'}
 function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' тортиків з 5">';for(var i=1;i<=5;i++)h+=cake(i<=Math.round(n));return h+'</span>'}
-(function(){var R=REVIEWS,flt="",esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+(function(){var R=REVIEWS,flt="",all=false,SHOW=3,esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  var sm=$("#rvsum");sm.href=R.google.url;sm.innerHTML='<b>'+String(R.google.rating).replace(".",",")+'</b><span>'+cakes(R.google.rating)+'<small>'+R.google.count+' відгуків на Google Картах</small><u>Читати всі на Google →</u></span>';
  var cnt={};R.list.forEach(function(r){(r.likes||[]).forEach(function(l){cnt[l]=(cnt[l]||0)+1})});
  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,7);
  function chips(){$("#rvchips").innerHTML='<button type="button" data-l="" aria-pressed="'+(!flt)+'">Усі <i>'+R.list.length+'</i></button>'+top.map(function(l){return '<button type="button" data-l="'+esc(l)+'" aria-pressed="'+(flt===l)+'">'+esc(l)+' <i>'+cnt[l]+'</i></button>'}).join("")}
- function grid(){$("#rvgrid").innerHTML=R.list.filter(function(r){return !flt||(r.likes||[]).indexOf(flt)>-1}).map(function(r){return '<article class="rvc">'+cakes(r.stars)+'<p>'+esc(r.text)+'</p><footer><b>'+esc(r.name)+'</b><span class="src">'+(r.src==="Google"?"Google Карти":"Відгук на сайті")+'</span></footer></article>'}).join("")}
- $("#rvchips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;flt=b.dataset.l;chips();grid()});
+ function grid(){var L=R.list.filter(function(r){return !flt||(r.likes||[]).indexOf(flt)>-1}),mb=$("#rvmore");mb.hidden=all||L.length<=SHOW;mb.textContent="Показати всі відгуки ("+L.length+")";if(!all)L=L.slice(0,SHOW);$("#rvgrid").innerHTML=L.map(function(r){return '<article class="rvc">'+cakes(r.stars)+'<p>'+esc(r.text)+'</p><footer><b>'+esc(r.name)+'</b><span class="src">'+(r.src==="Google"?"Google Карти":"Відгук на сайті")+'</span></footer></article>'}).join("")}
+ $("#rvchips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;flt=b.dataset.l;all=false;chips();grid()});
+ $("#rvmore").addEventListener("click",function(){all=true;grid();var c=document.querySelectorAll("#rvgrid .rvc")[SHOW];if(c){c.setAttribute("tabindex","-1");c.focus({preventScroll:true})}});
  chips();grid();
  /* форма */
  var st=0,ch=$("#cherries"),MOOD=["Оціни нас тортиками! 🎂","Ой… Мені дуже прикро. Розкажіть, що пішло не так, і ми обов’язково виправимо.","Хм, є над чим попрацювати. Що нам покращити?","Непогано! А що зробило б нас ще смачнішими?","Ура, майже ідеально! Чого бракує до п’ятого тортика?","Йухууу! Тортеня танцює від радості! 💃"];
@@ -921,13 +964,14 @@ var TIPS={
  bread:["Увесь наш хліб без дріжджів!","Фромаж із сиром і цибулею найсмачніший ще теплим 🧀","На сніданок спробуй Фітнес з морквою 🥕"],
  party:["Плануєш свято? Залиш запит заздалегідь, і ми все встигнемо 🎉","У полі «Побажання» напиши кольори й смаки: врахуємо!","Це лише запит: платити нічого не треба"],
  gallery:["Натисни на фото, щоб роздивитися ближче 🔍","Стрілками ← → можна гортати фото","Усе на цих фото ми спекли самі!"],
- about:["Мар’яна спекла понад 20 000 тортів! А ти скільки з’їв? 😄","Залиш відгук унизу сторінки й оціни нас тортиками 🎂","12 грудня нам день народження! 🥳"],
+ about:["Мар’яна спекла понад 20 000 тортів! А ти скільки з’їв? 😄","Що про нас кажуть гості? Зазирни на сторінку «Відгуки» ⭐","12 грудня нам день народження! 🥳"],
+ reviews:["Тут лише кілька відгуків. Натисни «Показати всі», щоб прочитати решту","Обери тег, наприклад «Макарони», і побачиш тільки ці відгуки","Унизу можна залишити свій відгук і оцінити нас тортиками 🎂"],
  contacts:["Ми працюємо щодня з 9:00 до 21:00. Заходь!","Натисни «Показати на карті», щоб прокласти маршрут 🗺️","Не можеш прийти? Замовимо тобі таксі 🚕"],
  order:["Не забудь обрати, як отримаєш замовлення: самовивіз чи таксі 🚕","Закреслений час уже минув: обирай вільний ⏰","Після замовлення побачиш його номер: збережи його 📝"]
 };
 document.querySelectorAll(".stk[data-tips]").forEach(function(st){var L=TIPS[st.dataset.tips]||[],i=0;if(!L.length)return;
- st.innerHTML='<button class="stk-m" type="button" aria-label="Тортеня: наступна підказка">'+mascot(st.classList.contains("inl")?"point":"wave")+'</button><p class="stk-b" aria-live="polite"></p>';
- var bb=st.querySelector(".stk-b");function show(){bb.innerHTML="";bb.appendChild(document.createTextNode(L[i]));var sm=document.createElement("small");sm.textContent=L.length>1?"Натисни на мене: ще порада ("+(i+1)+"/"+L.length+")":"";bb.appendChild(sm);bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop")}
+ st.innerHTML='<button class="stk-m" type="button" aria-label="Тортеня: наступна підказка">'+mascot(st.classList.contains("inl")?"point":"wave")+'<span class="stk-tag" aria-hidden="true">Тицьни на мене 👆</span></button><p class="stk-b" aria-live="polite"></p>';
+ var bb=st.querySelector(".stk-b");function show(){bb.innerHTML="";bb.appendChild(document.createTextNode(L[i]));var sm=document.createElement("small");sm.textContent=L.length>1?"Тицьни на Тортеня, і він розкаже ще ("+(i+1)+"/"+L.length+")":"";bb.appendChild(sm);bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop")}
  st.querySelector(".stk-m").onclick=function(){i=(i+1)%L.length;show()};show()});
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
