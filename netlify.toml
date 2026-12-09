@@ -1,2 +1,8 @@
 [functions]
   directory = "netlify/functions"
+
+# Економія кредитів Netlify (задача P3): збирати сайт на Netlify лише тоді,
+# коли змінився сервер (папка netlify/), меню з цінами (menu.js) або цей файл.
+# Зміни лише в дизайні й текстах публікуються на GitHub Pages і кредитів Netlify не витрачають.
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify/ menu.js netlify.toml"

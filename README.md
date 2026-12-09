@@ -26,6 +26,8 @@
 | `img/` | Фото десертів, макаронів, хліба |
 | `netlify/functions/order.js` | Перевіряє замовлення, сам рахує суму і надсилає в Telegram |
 | `netlify/functions/ask.js` | Тортеня: відповідає через Claude за правилами кондитерської |
+| `netlify/functions/feedback.js` | Оцінки відповідей Тортеняти («Допомогло / Не допомогло») в Telegram |
+| `netlify/functions/request.js` | Запити на свята й великі замовлення в Telegram |
 | `netlify/shared/guard.js` | Захист: лише наш сайт і обмеження кількості запитів |
 | `tests/functions.test.js` | Автоматичні перевірки сервера |
 | `backlog.json`, `backlog.html` | Список задач і дошка прогресу |
