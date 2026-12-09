@@ -129,7 +129,7 @@ nav.main a.cur{border-color:var(--gold)}
 .gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gi:hover img{transform:scale(1.06)}
 .gal.big .gi:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
 #lb{display:none;position:fixed;inset:0;background:rgba(25,16,10,.9);z-index:70;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;cursor:zoom-out}
-#lb.on{display:flex}#lb img{max-width:100%;max-height:80vh}#lb p{color:#fff;margin:0;font:700 14px var(--head);letter-spacing:.06em;text-transform:uppercase}
+#lb.on{display:flex}#lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:52px;height:52px;font:400 30px/1 var(--sans);cursor:pointer;display:grid;place-items:center}#lb button:hover{background:rgba(255,255,255,.3)}.lbx{top:18px;right:18px}.lbn{top:50%;left:18px;transform:translateY(-50%)}.lbn.r{left:auto;right:18px}#lb img{cursor:default}#lb img{max-width:100%;max-height:80vh}#lb p{color:#fff;margin:0;font:700 14px var(--head);letter-spacing:.06em;text-transform:uppercase}
 
 /* product pages */
 .ph-head{padding:48px 0 8px}
@@ -405,11 +405,11 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <section class="sh" id="slider" aria-roledescription="карусель">
   <div class="slides" id="slides">
    <div class="sl"><img src="img/desserts.jpg" alt="Корпусні десерти Тортенятко" style="object-position:center 100%"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/malyna.jpg" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від 90 грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/rasp.jpg" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p>7 смаків по 79 грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/bread.jpg" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p>8 сортів щодня. Від 34 грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/malyna.jpg" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від <span data-menu="min:desserts">90</span> грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/rasp.jpg" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p><span data-menu="count:macarons">7</span> смаків по <span data-menu="min:macarons">79</span> грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/bread.jpg" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p><span data-menu="count:bread">8</span> сортів щодня. Від <span data-menu="min:bread">34</span> грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
   </div>
-  <div class="wrap dw"><div class="dots" id="dots"></div><div class="harr"><button id="prev" type="button" aria-label="Попередній банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><span id="hcnt">01 / 04</span><button id="next" type="button" aria-label="Наступний банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="wrap dw"><div class="dots" id="dots"></div><div class="harr"><button id="prev" type="button" aria-label="Попередній банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hpause" type="button" aria-label="Зупинити автоматичне гортання" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button><span id="hcnt">01 / 04</span><button id="next" type="button" aria-label="Наступний банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  </section>
 
  <section class="band"><div class="wrap split">
@@ -420,10 +420,10 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <section class="sec"><div class="wrap">
   <span class="label">Наше меню</span><h2 class="h2">Що ми <span class="acc">готуємо</span></h2>
   <div class="mosaic">
-   <a class="cat" href="#desserts"><img src="img/mango.jpg" alt=""><div class="c"><h3>Корпусні десерти</h3><span>8 смаків · від 90 грн</span></div></a>
-   <a class="cat" href="#macarons"><img src="img/orange.jpg" alt=""><div class="c"><h3>Макарони</h3><span>7 смаків · 79 грн</span></div></a>
-   <a class="cat" href="#macarons"><img src="img/ferrero.jpg" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · 79 грн</span></div></a>
-   <a class="cat wide" href="#bread"><img src="img/bread.jpg" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · 8 сортів · від 34 грн</span></div></a>
+   <a class="cat" href="#desserts"><img src="img/mango.jpg" alt=""><div class="c"><h3>Корпусні десерти</h3><span><span data-menu="count:desserts">8</span> смаків · від <span data-menu="min:desserts">90</span> грн</span></div></a>
+   <a class="cat" href="#macarons"><img src="img/orange.jpg" alt=""><div class="c"><h3>Макарони</h3><span><span data-menu="count:macarons">7</span> смаків · <span data-menu="min:macarons">79</span> грн</span></div></a>
+   <a class="cat" href="#macarons"><img src="img/ferrero.jpg" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · <span data-menu="min:macarons">79</span> грн</span></div></a>
+   <a class="cat wide" href="#bread"><img src="img/bread.jpg" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · <span data-menu="count:bread">8</span> сортів · від <span data-menu="min:bread">34</span> грн</span></div></a>
   </div>
  </div></section>
 
@@ -455,7 +455,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <div class="tabs" data-tabs></div><div class="grid" id="g-d"></div>
 </div></div>
 <div class="view" id="v-macarons"><div class="wrap">
- <div class="ph-head"><span class="label">Меню</span><h1><span class="acc">Макарони</span></h1><p>Усі смаки по 79 грн за штуку.</p></div>
+ <div class="ph-head"><span class="label">Меню</span><h1><span class="acc">Макарони</span></h1><p>Усі смаки по <span data-menu="min:macarons">79</span> грн за штуку.</p></div>
  <div class="tabs" data-tabs></div><div class="grid" id="g-m"></div>
 </div></div>
 <div class="view" id="v-bread"><div class="wrap">
@@ -474,7 +474,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <div class="ph-head"><span class="label">Про нас</span><h1>Сімейна <span class="acc">кондитерська</span></h1></div>
  <div class="about sec" style="padding-top:34px">
   <div><p>«Тортенятко» — сімейна кондитерська й власне виробництво у Стрию. Ми готуємо корпусні десерти у формі фруктів, макарони та хліб різних сортів.</p><p>Усе виготовляємо самі, а замовлення можна оформити просто на сайті.</p>
-   <div class="facts" style="margin:30px 0"><div><b>8</b>десертів</div><div><b>7</b>смаків макаронів</div><div><b>8</b>сортів хліба</div><div><b>9–21</b>щодня</div></div>
+   <div class="facts" style="margin:30px 0"><div><b data-menu="count:desserts">8</b>десертів</div><div><b data-menu="count:macarons">7</b>смаків макаронів</div><div><b data-menu="count:bread">8</b>сортів хліба</div><div><b>9–21</b>щодня</div></div>
    <a class="btn" href="#desserts">Наше меню</a></div>
   <img src="img/hero.jpg" alt="Тортенятко, сімейна кондитерська" loading="lazy">
  </div>
@@ -511,6 +511,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
     <div><span class="lab" id="hl">Як отримаєте замовлення? *</span><div class="how" role="radiogroup" aria-labelledby="hl"><label class="agree"><input type="radio" name="how" value="pickup"> <span><b>Заберу сам(а)</b><br>вул. Б. Хмельницького, 68, м. Стрий</span></label><label class="agree"><input type="radio" name="how" value="taxi"> <span><b>Замовте мені таксі</b><br>ціну доставки за тарифом таксі узгодимо по телефону або в Instagram чи Facebook</span></label></div></div>
     <div id="taxiw" hidden><label for="ta">Адреса доставки *</label><input id="ta" type="text" autocomplete="street-address" placeholder="Місто, вулиця, будинок, квартира"></div>
     <div><button class="btn" type="submit">Оформити замовлення</button></div>
+    <p class="hint privacy">Ім’я, телефон і адреса потрібні лише для того, щоб зв’язатися з вами щодо цього замовлення. Ми нікому їх не передаємо.</p>
     <p class="hint" id="err" role="alert"></p><pre id="msg" hidden></pre>
    </form>
   </div>
@@ -537,30 +538,32 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 </aside>
 <button id="fab" type="button" aria-label="Відкрити кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" hidden>0</b></button>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Фото"><img alt=""><p></p></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото"><button class="lbx" id="lbx" type="button" aria-label="Закрити">✕</button><button class="lbn" id="lbp" type="button" aria-label="Попереднє фото">‹</button><img alt=""><p></p><button class="lbn r" id="lbn" type="button" aria-label="Наступне фото">›</button></div>
 
 <div id="ai"><div id="aip"><div class="hd"><span class="av" data-m="wave"></span><div><b>Тортеня</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
 <form id="aif"><input type="text" id="q" placeholder="Запитайте про смаки чи замовлення" aria-label="Ваше питання"><button class="btn nox" type="submit" aria-label="Надіслати">→</button></form></div>
 <button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
+<script src="menu.js"></script>
 <script>
-/* ТИМЧАСОВО: поки основна публікація Netlify на паузі (скінчились кредити), сервер працює з попереднього перегляду PR #4.
+/* ТИМЧАСОВО: поки основна публікація Netlify на паузі (скінчились кредити), сервер працює з попереднього перегляду чорнового PR #5 (гілка api, див. PREVIEW.md).
    Коли Netlify відновиться і опублікує main, поверни адресу https://tortenyatko.netlify.app (задача P4 у беклозі). */
-var API="https://deploy-preview-4--tortenyatko.netlify.app/.netlify/functions/";
+var API="https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/";
 var ORDER_URL=API+"order",AI_URL=API+"ask";
 var IMG=function(k,e){return "img/"+k+"."+(e||"jpg")};
-var D=[["kava","Карамельна кава",90],["grusha","Груша",180],["malyna","Малина",160],["smorodyna","Смородина",170],["kokos","Кокос",190],["laym","Лайм",160],["mango","Манго",170],["fistashka","Фісташка",140]];
-var M=[["m1","Апельсин","orange","З сушеною часточкою апельсина."],["m2","Ферреро Роше","ferrero","Шоколадний крем із золотистим акцентом."],["m3","Орео","oreo","З шматочком печива орео."],["m4","Кока-кола","cola","З желейною пляшечкою кока-коли."],["m5","Кокос","coconut","У кокосовій стружці."],["m6","Снікерс","snickers","У шоколаді із золотими цятками."],["m7","Малина","rasp","З білим шоколадом і малиною."]];
-var BP={b1:47,b2:34,b3:47,b4:47,b5:47,b6:47,b7:47,b8:43};
-var B=[["b1","Серіалє","Бездріжджовий. Більше злаків, ніж самого хліба: ви побачите це, щойно розрізаєте."],["b2","Традиційний","Бездріжджовий білий хліб без додатків."],["b3","Гарбузовий","Бездріжджовий. Нотки меду, а насіння й пюре гарбуза надають хлібу особливого характеру."],["b4","Норд-лендер","Бездріжджовий, з насінням соняшника."],["b5","Фітнес","Бездріжджовий, з насінням і сушеною морквою."],["b6","Фромаж","Бездріжджовий, зі шматочками твердого сиру й цибулі. Ще теплий, він просто не відпускає."],["b7","З журавлиною","Бездріжджовий житній хліб, де журавлина дає солодкий післясмак."],["b8","Житній","Бездріжджовий, із солодом, без інших компонентів."]];
+var D=MENU.desserts.map(function(x){return [x.id,x.name,x.price,x.img]});
+var M=MENU.macarons.map(function(x){return [x.id,x.name,x.img,x.desc,x.price]});
+var BP={};MENU.bread.forEach(function(x){BP[x.id]=x.price});
+var B=MENU.bread.map(function(x){return [x.id,x.name,x.desc,x.img]});
 var Q={},ITEMS={};
+document.querySelectorAll("[data-menu]").forEach(function(e){var a=e.dataset.menu.split(":");e.textContent=a[0]==="min"?MENU.min(a[1]):MENU[a[1]].length});
 function $(s){return document.querySelector(s)}
 function qtyUI(id){return '<div class="qty"><button type="button" data-id="'+id+'" data-d="-1" aria-label="Менше">−</button><output data-q="'+id+'">0</output><button type="button" data-id="'+id+'" data-d="1" aria-label="Більше">+</button></div>'}
 function card(id,img,name,desc,price){ITEMS[id]={name:name,price:price,img:img};return '<article class="card"><div class="im"><img loading="lazy" src="'+img+'" alt="'+name+'"></div><h3>'+name+'</h3><p>'+desc+'</p><div class="buy"><span class="price">'+price+' грн</span>'+qtyUI(id)+'</div></article>'}
-$("#g-d").innerHTML=D.map(function(x){return card(x[0],IMG(x[0]),x[1],"Корпусний десерт",x[2])}).join("");
-$("#g-m").innerHTML=M.map(function(x){return card(x[0],IMG(x[2]),x[1],x[3],79)}).join("");
-$("#g-b").innerHTML=B.map(function(x){return card(x[0],IMG(x[0]),x[1],x[2],BP[x[0]])}).join("");
-$("#hits").innerHTML=[["grusha","Груша","180 грн"],["mango","Манго","170 грн"],["laym","Лайм","160 грн"]].map(function(x){return '<a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="'+IMG(x[0])+'" alt="Десерт '+x[1]+'"></div><h3>'+x[1]+'</h3><div class="sub">'+x[2]+'</div></a>'}).join("");
+$("#g-d").innerHTML=MENU.desserts.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
+$("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
+$("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
+$("#hits").innerHTML=["grusha","mango","laym"].map(function(id){var x=ITEMS[id];return [id,x.name,x.price+" грн"]}).map(function(x){return '<a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="'+IMG(x[0])+'" alt="Десерт '+x[1]+'"></div><h3>'+x[1]+'</h3><div class="sub">'+x[2]+'</div></a>'}).join("");
 var TABS='<a href="#desserts" data-v="desserts">Десерти</a><a href="#macarons" data-v="macarons">Макарони</a><a href="#bread" data-v="bread">Хліб</a>';
 document.querySelectorAll("[data-tabs]").forEach(function(t){t.innerHTML=TABS});
 
@@ -594,7 +597,11 @@ addEventListener("scroll",function(){$("header").classList.toggle("sc",scrollY>4
  $("#prev").onclick=function(){go(i-1);auto()};$("#next").onclick=function(){go(i+1);auto()};
  var dx0=null;s.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&!e.target.closest("a")){dx0=e.clientX;s.style.cursor="grabbing"}});addEventListener("pointerup",function(e){if(dx0===null)return;var d=e.clientX-dx0;dx0=null;s.style.cursor="";if(Math.abs(d)>50){go(i+(d<0?1:-1));auto()}});s.addEventListener("dragstart",function(e){e.preventDefault()});
  $("#slider").tabIndex=0;$("#slider").addEventListener("keydown",function(e){if(e.key==="ArrowRight"){go(i+1);auto()}if(e.key==="ArrowLeft"){go(i-1);auto()}});
- function auto(){clearInterval(t);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)t=setInterval(function(){go(i+1)},6000)}
+ var paused=matchMedia("(prefers-reduced-motion:reduce)").matches,pb=$("#hpause");
+ function auto(){clearInterval(t);if(!paused)t=setInterval(function(){go(i+1)},6000)}
+ function setP(v){paused=v;pb.setAttribute("aria-pressed",v);pb.setAttribute("aria-label",v?"Увімкнути автоматичне гортання":"Зупинити автоматичне гортання");pb.innerHTML=v?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>';auto()}
+ pb.onclick=function(){setP(!paused)};if(paused)setP(true);
+ $("#slider").addEventListener("focusin",function(){clearInterval(t)});$("#slider").addEventListener("focusout",auto);
  dots.onclick=function(e){var b=e.target.closest("button");if(!b)return;go([].indexOf.call(dots.children,b));auto()};
  var x0=null;s.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});s.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}x0=null});
  $("#slider").addEventListener("mouseenter",function(){clearInterval(t)});$("#slider").addEventListener("mouseleave",auto);
@@ -617,7 +624,7 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
  er.textContent="Надсилаємо…";
  var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value};
- fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
 document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){$("#taxiw").hidden=r.value!=="taxi"||!r.checked})});
 $("#ol").textContent="Заповніть форму: замовлення надійде нам, і ми зв’яжемося з вами.";
 
@@ -635,8 +642,15 @@ var GAL=[];D.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});M.forEach(function
 function gal(idx){return idx.map(function(i){var g=GAL[i];return '<button class="gi" type="button" data-i="'+i+'" aria-label="Відкрити фото: '+g[1]+'"><img loading="lazy" src="'+g[0]+'" alt="'+g[1]+'"></button>'}).join("")}
 $("#gl").innerHTML=gal(GAL.map(function(_,i){return i}));$("#gt").innerHTML=gal([1,8,6,13,3,10,20,2]);
 var lb=$("#lb");
-document.addEventListener("click",function(e){var g=e.target.closest(".gi");if(g){var d=GAL[g.dataset.i];lb.querySelector("img").src=d[0];lb.querySelector("p").textContent=d[1];lb.classList.add("on");return}if(e.target.closest("#lb"))lb.classList.remove("on")});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){lb.classList.remove("on");closeAll()}});
+/* M2: переглядач фото з кнопками «Закрити», «‹ ›», клавішами ← → Esc і поверненням фокусу */
+var lbi=0,lbFrom=null;
+function lbShow(k){lbi=(k+GAL.length)%GAL.length;var d=GAL[lbi];lb.querySelector("img").src=d[0];lb.querySelector("img").alt=d[1];lb.querySelector("p").textContent=d[1]+" ("+(lbi+1)+" з "+GAL.length+")"}
+function lbOpen(k,from){lbFrom=from;lbShow(k);lb.classList.add("on");$("#lbx").focus()}
+function lbClose(){if(!lb.classList.contains("on"))return;lb.classList.remove("on");if(lbFrom)lbFrom.focus()}
+document.addEventListener("click",function(e){var g=e.target.closest(".gi");if(g){lbOpen(Number(g.dataset.i),g);return}
+ if(e.target.closest("#lbp")){lbShow(lbi-1);return}if(e.target.closest("#lbn")){lbShow(lbi+1);return}
+ if(e.target.closest("#lbx")||e.target===lb||(e.target.closest("#lb")&&e.target.tagName==="P"))lbClose()});
+document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){if(e.key==="ArrowRight")lbShow(lbi+1);if(e.key==="ArrowLeft")lbShow(lbi-1);if(e.key==="Escape")lbClose();if(e.key==="Tab"){var b=[].slice.call(lb.querySelectorAll("button")),a=document.activeElement,ix=b.indexOf(a);e.preventDefault();b[(ix+(e.shiftKey?-1:1)+b.length)%b.length].focus()}return}if(e.key==="Escape")closeAll()});
 
 /* open status */
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
@@ -690,7 +704,7 @@ if(/адрес|де ви|де знаход|розташ|як дістат|де �
 if(/достав|привез|кур.єр|самовив|забрат|таксі/.test(q))return "Можна забрати самим на вул. Б. Хмельницького, 68, м. Стрий (щодня 9:00–21:00) або ми замовимо вам таксі. Ціна доставки залежить від тарифу служби таксі: узгодимо її з вами по телефону або в повідомленнях Instagram чи Facebook 🚕 Тортеня махатиме вслід!";
 if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
 if(/як замов|замовит|оформит/.test(q))return "Додайте позиції в кошик кнопкою «+», відкрийте кошик і натисніть «Оформити замовлення». Вкажіть ім’я, телефон, дату й час. Онлайн можна замовити до 1000 грн за одне замовлення.";
-if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return "Макарони по 79 грн. Корпусні десерти: карамельна кава 90, фісташка 140, лайм і малина 160, манго і смородина 170, груша 180, кокос 190 грн. Хліб: серіалє, гарбузовий, норд-лендер, фітнес, фромаж і з журавлиною по 47 грн, житній 43 грн, традиційний 34 грн.";
+if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return MENU.priceText();
 return null}
 (function(){var pn=$("#aip"),log=$("#log"),hist=[];
  function ask(){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}

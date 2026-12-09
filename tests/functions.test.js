@@ -27,6 +27,15 @@ test("правильне замовлення проходить, сума ра�
   assert.equal(r.body.total, 2 * 180 + 3 * 79);
   assert.match(sent[0].body.text, /Разом: 597 грн/);
   assert.match(sent[0].body.text, /САМОВИВІЗ/);
+  assert.match(r.body.number, /^\d{4}-\d{3}$/);
+  assert.ok(sent[0].body.text.includes("№" + r.body.number), "номер є і в Telegram");
+});
+
+test("ціни беруться з menu.js", async () => {
+  const MENU = require("../menu.js");
+  const grusha = MENU.desserts.find((x) => x.id === "grusha");
+  const r = await res(call(order, { ...good, items: [{ id: "grusha", q: 1 }] }));
+  assert.equal(r.body.total, grusha.price);
 });
 
 test("підроблена ціна з браузера ігнорується", async () => {

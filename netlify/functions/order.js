@@ -6,19 +6,20 @@
 
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 
-// Прайс: id з сайту -> [назва, ціна]. Має збігатися з меню на сайті (див. задачу P2).
-const PRICES = {
-  kava: ["Карамельна кава", 90], grusha: ["Груша", 180], malyna: ["Малина", 160], smorodyna: ["Смородина", 170],
-  kokos: ["Кокос", 190], laym: ["Лайм", 160], mango: ["Манго", 170], fistashka: ["Фісташка", 140],
-  m1: ["Макарон Апельсин", 79], m2: ["Макарон Ферреро Роше", 79], m3: ["Макарон Орео", 79], m4: ["Макарон Кока-кола", 79],
-  m5: ["Макарон Кокос", 79], m6: ["Макарон Снікерс", 79], m7: ["Макарон Малина", 79],
-  b1: ["Хліб Серіалє", 47], b2: ["Хліб Традиційний", 34], b3: ["Хліб Гарбузовий", 47], b4: ["Хліб Норд-лендер", 47],
-  b5: ["Хліб Фітнес", 47], b6: ["Хліб Фромаж", 47], b7: ["Хліб З журавлиною", 47], b8: ["Хліб Житній", 43],
-};
-const LIMIT = 1000;
+// Прайс береться з menu.js: це єдине місце з цінами (задача P2).
+const MENU = require("../../menu.js");
+const PRICES = {};
+MENU.all().forEach((x) => { PRICES[x.id] = [MENU.prefix[x.cat] + x.name, x.price]; });
+const LIMIT = MENU.limit;
 const TIME_RE = /^(1\d|2[0-1]|0?9):(00|30)$/;
 
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+
+// O4: короткий номер замовлення, наприклад 0912-347 (день, місяць і 3 випадкові цифри)
+function orderNumber() {
+  const d = kyivToday();
+  return d.slice(8, 10) + d.slice(5, 7) + "-" + String(Math.floor(100 + Math.random() * 900));
+}
 
 function kyivToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -47,10 +48,11 @@ function buildOrder(b) {
   if (!TIME_RE.test(time)) return { error: "Оберіть час отримання." };
   if (!how) return { error: "Оберіть: самовивіз чи таксі." };
   if (how === "taxi" && address.length < 5) return { error: "Вкажіть адресу, куди відправити таксі." };
-  const text = "Нове замовлення «Тортенятко»\n\n" + lines.join("\n") + "\n\nРазом: " + total + " грн\n" +
+  const number = orderNumber();
+  const text = "Нове замовлення №" + number + " «Тортенятко»\n\n" + lines.join("\n") + "\n\nРазом: " + total + " грн\n" +
     (how === "taxi" ? "🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: " + address : "📍 САМОВИВІЗ") +
     "\nДата: " + date.split("-").reverse().join(".") + ", " + time + "\nІм’я: " + name + "\nТелефон: " + phone + (comment ? "\nКоментар: " + comment : "");
-  return { text, total };
+  return { text, total, number };
 }
 
 exports.handler = async (e) => {
@@ -71,6 +73,6 @@ exports.handler = async (e) => {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: process.env.CHAT_ID, text: o.text }),
   });
-  return r.ok ? json(200, origin, { ok: true, total: o.total }) : json(502, origin, { error: "Telegram не відповів. Спробуйте ще раз." });
+  return r.ok ? json(200, origin, { ok: true, total: o.total, number: o.number }) : json(502, origin, { error: "Telegram не відповів. Спробуйте ще раз." });
 };
 exports._buildOrder = buildOrder;
