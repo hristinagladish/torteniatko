@@ -34,7 +34,7 @@ a{color:var(--choc)}
 .cake{position:relative;min-height:300px}
 .cake svg{position:absolute;inset:0;width:100%;height:100%}
 .big{font:800 clamp(34px,4.6vw,48px)/1.05 "Nunito",sans-serif}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0 8px}
+.bar[hidden]{display:none}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0 8px}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;font:700 14px "Nunito",sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .chip i{font-style:normal;color:var(--mut);font-weight:600}
 .chip[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:var(--onchoc)}.chip[aria-pressed=true] i{color:inherit;opacity:.8}
@@ -47,6 +47,14 @@ a{color:var(--choc)}
 .tab b{font:800 20px "Nunito",sans-serif}
 .tab[aria-selected=true]{background:var(--choc);color:var(--onchoc)}
 .tab.t-done[aria-selected=true]{background:#3F8F55;border-color:#3F8F55;color:#fff}.tab.t-done{border-color:#3F8F55;color:light-dark(#2F6E41,#8FD3A2)}
+.tab.t-hist{border-color:var(--cherry);color:var(--cherry)}.tab.t-hist[aria-selected=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.hday{margin:8px 0 28px}.hday h2{font-size:24px;margin-bottom:12px}
+.hl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+.hl li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.hl li::before{content:"";position:absolute;left:-28px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--kc,var(--gold));border:3px solid var(--bg)}
+.hl .ht{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:6px}.hl time{font:800 14px "Nunito",sans-serif;color:var(--mut)}
+.hl h3{font:800 17px/1.35 "Nunito",sans-serif}.hl p{margin:0 0 8px}
+.kind{border-radius:6px;padding:2px 8px;font-weight:800;font-size:12px;color:#fff;background:var(--kc)}
 .tab.t-doing[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#fff}.tab.t-doing{border-color:var(--gold)}
 .day{margin:8px 0 26px}.day h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}.day h2 small{font:700 14px "Nunito",sans-serif;color:var(--mut)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
@@ -100,13 +108,14 @@ a{color:var(--choc)}
   <button class="tab t-done" role="tab" data-tab="done">Зроблено <b id="n-done">0</b></button>
   <button class="tab t-doing" role="tab" data-tab="doing">У роботі <b id="n-doing">0</b></button>
   <button class="tab t-todo" role="tab" data-tab="todo">Очікує <b id="n-todo">0</b></button>
+  <button class="tab t-hist" role="tab" data-tab="history">Історія змін <b id="n-hist">0</b></button>
  </div>
  <div class="bar" id="cats" aria-label="Теми"></div>
  <div class="tools"><input type="search" id="q" placeholder="Пошук у задачах" aria-label="Пошук у задачах"></div>
  <div id="panel"></div>
  <section class="how">
   <h2 style="font-size:22px;margin-bottom:8px;color:var(--ink)">Як оновлювати беклог</h2>
-  <p>Усі задачі лежать у файлі <code>backlog.json</code>. Коли починаєш задачу, постав їй <code>"status": "doing"</code>. Коли закінчила, постав <code>"status": "done"</code>, дату <code>"doneDate"</code> і коротко в <code>"doneNote"</code>, що саме зроблено. Нова ідея: додай нову картку з наступним номером. Сторінка оновиться сама.</p>
+  <p>Усі задачі лежать у файлі <code>backlog.json</code>. Коли починаєш задачу, постав їй <code>"status": "doing"</code>. Коли закінчила, постав <code>"status": "done"</code>, дату <code>"doneDate"</code> і коротко в <code>"doneNote"</code>, що саме зроблено. Нова ідея: додай нову картку з наступним номером. А кожну зміну сайту коротко допиши в <code>"history"</code>: дата, час, що змінилося. Сторінка оновиться сама.</p>
  </section>
 </main>
 <script id="seed" type="application/json"></script>
@@ -145,19 +154,30 @@ function cardHTML(i){
  +(i.ai?'<h4>Підказка для ШІ-помічника</h4><div class="ai">'+esc(i.ai)+'</div><button class="copy" type="button" data-ai="'+esc(i.id)+'">Скопіювати підказку</button>':'')
  +'</div></details>';
 }
-const TABS=["done","doing","todo"];let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"done";
+const TABS=["done","doing","todo","history"];let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"done";
 const MON=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
 function dayName(s){const t=new Date(),k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");const y=new Date(t);y.setDate(t.getDate()-1);const[Y,M,D]=String(s||"").split("-");const nice=D?Number(D)+" "+MON[Number(M)-1]:"Без дати";return s===k(t)?"Сьогодні, "+nice:s===k(y)?"Вчора, "+nice:nice}
+const KIND={new:["Нове","#3F8F55"],improve:["Покращено","#C29A6B"],design:["Дизайн","#8C6A52"],fix:["Виправлено","#7CA6B8"],security:["Безпека","#C8384A"]};
+function historyHTML(q){
+ const H=(DATA.history||[]).filter(e=>!q||[e.title,e.text,(e.ids||[]).join(" ")].join(" ").toLowerCase().includes(q));
+ if(!H.length)return '<p class="empty">Тут з\'являтимуться всі зміни й доповнення сайту.</p>';
+ const days=[...new Set(H.map(e=>e.date))].sort().reverse();
+ return days.map(d=>{const L=H.filter(e=>e.date===d).sort((a,b)=>String(b.time).localeCompare(String(a.time)));
+  return '<section class="hday"><h2>'+esc(dayName(d))+'</h2><ol class="hl">'+L.map(e=>{const k=KIND[e.kind]||["Зміна","#999"];
+   return '<li style="--kc:'+k[1]+'"><div class="ht"><time>'+esc(e.time||"")+'</time><span class="kind">'+esc(k[0])+'</span>'+(e.ids||[]).map(id=>'<span class="tag id">'+esc(id)+'</span>').join("")+'</div><h3>'+esc(e.title)+'</h3><p>'+esc(e.text)+'</p></li>'}).join("")+'</ol></section>'}).join("");
+}
 function render(){
  const items=DATA.items||[],q=$("#q").value.trim().toLowerCase();
  const by=st=>items.filter(i=>(i.status||"todo")===st);
  const done=by("done"),doing=by("doing"),todo=by("todo"),pct=items.length?Math.round(done.length/items.length*100):0;
- $("#n-done").textContent=done.length;$("#n-doing").textContent=doing.length;$("#n-todo").textContent=todo.length;
+ $("#n-done").textContent=done.length;$("#n-hist").textContent=(DATA.history||[]).length;$("#n-doing").textContent=doing.length;$("#n-todo").textContent=todo.length;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
  $("#pct").textContent=done.length+" вже зроблено";
  $("#cnt").textContent="Це "+pct+"% усього плану. У роботі "+doing.length+", чекають "+todo.length+".";
  $("#cheer").textContent=pct>=75?"Фінішна пряма! Залишилось зовсім трохи.":pct>=50?"Більше половини позаду. Так тримати!":pct>=25?"Чудовий старт: за кілька днів зроблено справжній сайт для справжнього бізнесу. Далі буде ще краще!":"Кожна виконана задача робить сайт кращим. Вперед!";
  $("#cake").innerHTML=cake(items);
+ $("#cats").hidden=tab==="history";$("#q").placeholder=tab==="history"?"Пошук в історії змін":"Пошук у задачах";
+ if(tab==="history"){$("#panel").innerHTML=historyHTML(q);return}
  const pool=tab==="done"?done:tab==="doing"?doing:todo;
  $("#cats").innerHTML=[["all","Усі теми",pool.length]].concat(Object.keys(CATS).filter(k=>pool.some(i=>i.cat===k)).map(k=>[k,CATS[k][0],pool.filter(i=>i.cat===k).length]))
   .map(c=>'<button class="chip" type="button" data-cat="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+esc(c[1])+' <i>'+c[2]+'</i></button>').join("");
