@@ -209,7 +209,7 @@ test("I1: сторінка «На свято» надсилає запит", asy
   await ctx.close();
 });
 
-test("I2: на сторінці «Про нас» є відгуки з reviews.js і форма з вишеньками", async () => {
+test("I2: на сторінці «Про нас» є відгуки з reviews.js і форма з тортиками", async () => {
   const { page, ctx, errors } = await open("#about");
   const n = await page.evaluate(() => REVIEWS.list.length);
   assert.equal(await page.locator(".rvc").count(), n);
@@ -217,7 +217,7 @@ test("I2: на сторінці «Про нас» є відгуки з reviews.j
   await page.fill("#rvn", "Оля");
   await page.fill("#rvt", "Дуже смачно і затишно!");
   await page.click("#rvf button[type=submit]");
-  assert.match(await page.textContent("#rverr"), /вишеньок/);
+  assert.match(await page.textContent("#rverr"), /тортиків/);
   await page.click('#cherries button[data-v="5"]');
   assert.match(await page.textContent("#moodt"), /танцює/);
   await page.click('#likes button[data-l="Кава"]');
@@ -225,6 +225,21 @@ test("I2: на сторінці «Про нас» є відгуки з reviews.j
   await page.waitForFunction(() => /на перевірку/.test(document.querySelector("#rverr").textContent));
   assert.equal(page.reviews[0].stars, 5);
   assert.deepEqual(page.reviews[0].likes, ["Кава"]);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("Тортеня-наліпка з підказками є на сторінках і показує наступну пораду", async () => {
+  const { page, ctx, errors } = await open("#desserts");
+  const st = page.locator("#v-desserts .stk");
+  const first = await st.locator(".stk-b").textContent();
+  await st.locator(".stk-m").click();
+  const second = await st.locator(".stk-b").textContent();
+  assert.notEqual(first, second);
+  for (const h of ["#macarons", "#bread", "#party", "#gallery", "#about", "#contacts", "#order"]) {
+    await page.goto(page.url().split("#")[0] + h);
+    assert.ok(await page.isVisible(".view.on .stk .stk-b"), h + ": наліпка видна");
+  }
   assert.deepEqual(errors, []);
   await ctx.close();
 });

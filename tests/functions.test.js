@@ -147,7 +147,7 @@ test("I2: відгук із сайту йде в Telegram на перевірк�
   const r = await res(call(review, { name: "Оля", stars: 4, likes: ["Хліб", "щось чуже"], text: "Дуже смачний хліб фромаж!" }));
   assert.equal(r.status, 200);
   assert.match(sent[0].body.text, /на перевірку/);
-  assert.match(sent[0].body.text, /🍒🍒🍒🍒🤍/);
+  assert.match(sent[0].body.text, /🎂🎂🎂🎂▫️/);
   assert.match(sent[0].body.text, /Сподобалось: Хліб$/m);
 });
 

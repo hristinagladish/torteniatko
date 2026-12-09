@@ -9,10 +9,10 @@ function buildReview(b) {
   if (!b || typeof b !== "object") return { error: "Порожній відгук." };
   const name = clean(b.name, 40), text = clean(b.text, 800), stars = Number(b.stars);
   if (name.length < 2) return { error: "Вкажіть, будь ласка, ваше ім’я." };
-  if (!Number.isInteger(stars) || stars < 1 || stars > 5) return { error: "Поставте оцінку від 1 до 5 вишеньок." };
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) return { error: "Поставте оцінку від 1 до 5 тортиків." };
   if (text.length < 10) return { error: "Напишіть кілька слів про свої враження (хоча б 10 букв)." };
   const likes = Array.isArray(b.likes) ? b.likes.filter((x) => LIKES.includes(x)).slice(0, LIKES.length) : [];
-  const t = "🍒".repeat(stars) + "🤍".repeat(5 - stars) + " Новий відгук із сайту (на перевірку)\n\nІм’я: " + name +
+  const t = "🎂".repeat(stars) + "▫️".repeat(5 - stars) + " Новий відгук із сайту (на перевірку)\n\nІм’я: " + name +
     "\nОцінка: " + stars + " з 5" + (likes.length ? "\nСподобалось: " + likes.join(", ") : "") + "\nВідгук: " + text +
     "\n\nЩоб показати його на сайті, додайте його у файл reviews.js.";
   return { text: t, stars };
