@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Залежності лише для тестів (Q1). Лежать у папці tests, щоб Netlify їх не встановлював.",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

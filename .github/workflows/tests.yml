@@ -1,0 +1,29 @@
+# Тести запускаються самі при кожній зміні (задача Q3).
+# Зелена галочка біля коміту: усе добре. Червоний хрестик: щось зламалося, відкрий деталі.
+name: Тести
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Встановити Playwright (лише для тестів)
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Перевірити, що backlog.json правильний
+        run: node -e "JSON.parse(require('fs').readFileSync('backlog.json','utf8')); console.log('backlog.json ок')"
+      - name: Тести сервера і сайту
+        run: node --test tests/*.test.js

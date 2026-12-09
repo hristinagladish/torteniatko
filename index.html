@@ -15,12 +15,12 @@
 <meta name="theme-color" content="#FBF3E8">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:#FFFFFF;--cream:#FBF3E8;--surf:#FFFFFF;--ink:#3B2A20;--mut:#7A6656;--acc:#4A3428;--accink:#FFFFFF;--gold:#C29A6B;--soft:#E9D6BE;--line:#EFE3D3;--ok:#3FA35B;--bad:#C9573B;
---serif:"Playfair Display",Georgia,serif;--head:"Montserrat","Segoe UI",Arial,sans-serif;--script:"Marck Script","Segoe Script",cursive;--sans:"Nunito","Segoe UI",Arial,sans-serif;--w:1160px}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#231914;--cream:#2E211A;--surf:#33261F;--ink:#F5EBDD;--mut:#CDB8A2;--acc:#E3BE93;--accink:#231914;--gold:#E0B784;--soft:#4A382D;--line:#45352B}
+--bg:#FFFFFF;--cream:#FBF3E8;--surf:#FFFFFF;--ink:#3B2A20;--mut:#7A6656;--acc:#4A3428;--accink:#FFFFFF;--gold:#C29A6B;--gtxt:#8C5E2E;--soft:#E9D6BE;--line:#EFE3D3;--ok:#3FA35B;--bad:#C9573B;
+--serif:"Playfair Display",Georgia,serif;--head:"Nunito","Segoe UI",Arial,sans-serif;--script:"Playfair Display",Georgia,serif;--sans:"Nunito","Segoe UI",Arial,sans-serif;--w:1160px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#231914;--cream:#2E211A;--surf:#33261F;--ink:#F5EBDD;--mut:#CDB8A2;--acc:#E3BE93;--accink:#231914;--gold:#E0B784;--gtxt:#E0B784;--soft:#4A382D;--line:#45352B}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:120px;overflow-x:clip}
 body{overflow-x:clip}
@@ -30,8 +30,8 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1.12;margin:0}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.label{font:400 24px/1 var(--script);color:var(--gold);margin:0 0 10px;display:block}
-.acc{color:var(--gold);position:relative;white-space:nowrap}
+.label{font:italic 400 20px/1 var(--script);color:var(--gtxt);margin:0 0 10px;display:block}
+.acc{color:var(--gtxt);position:relative;white-space:nowrap}
 .acc{font-style:italic}.acc::after{display:none;content:"";position:absolute;left:4%;right:0;bottom:-.08em;height:.09em;border-radius:50%;background:var(--gold);opacity:.55;transform:rotate(-1.2deg)}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accink);font:700 13px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;padding:16px 26px;border:0;border-radius:40px;text-decoration:none;cursor:pointer;transition:filter .2s,transform .2s}
 .btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
@@ -83,7 +83,7 @@ nav.main a.cur{border-color:var(--gold)}
 .dots{position:absolute;left:64px;bottom:24px;display:flex;gap:8px;z-index:2}
 .dots button{width:26px;height:4px;border:0;border-radius:2px;background:currentColor;opacity:.25;cursor:pointer;padding:0;color:inherit}
 .dots button.on{opacity:.9;width:44px}
-.st{display:inline-flex;gap:8px;align-items:center;font:700 12px var(--head);letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;opacity:.85}
+.st{display:inline-flex;gap:8px;align-items:center;font:700 12px var(--head);letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#bbb}.st.on::before{background:var(--ok)}.st.off::before{background:var(--bad)}
 
 /* bands */
@@ -238,7 +238,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border
 footer{background:var(--acc);color:var(--accink);padding:60px 0 110px;margin-top:0}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
 footer .lg{background:var(--accink);margin-bottom:16px}
-footer h4{font:800 13px var(--head);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:var(--gold)}
+footer h3{font:800 13px var(--head);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:#E8C79E}
 footer p{margin:0;opacity:.85;font-size:15px}
 footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:15px}footer a:hover{opacity:1;color:var(--gold)}
 .copy{margin-top:40px!important;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px!important}
@@ -404,10 +404,10 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <div class="view" id="v-home">
  <section class="sh" id="slider" aria-roledescription="карусель">
   <div class="slides" id="slides">
-   <div class="sl"><img src="img/desserts.jpg" alt="Корпусні десерти Тортенятко" style="object-position:center 100%"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/malyna.jpg" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від <span data-menu="min:desserts">90</span> грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/rasp.jpg" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p><span data-menu="count:macarons">7</span> смаків по <span data-menu="min:macarons">79</span> грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/bread.jpg" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p><span data-menu="count:bread">8</span> сортів щодня. Від <span data-menu="min:bread">34</span> грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/desserts.webp" fetchpriority="high" alt="Корпусні десерти Тортенятко" style="object-position:center 100%"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/malyna.webp" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від <span data-menu="min:desserts">90</span> грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/rasp.webp" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p><span data-menu="count:macarons">7</span> смаків по <span data-menu="min:macarons">79</span> грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/bread.webp" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p><span data-menu="count:bread">8</span> сортів щодня. Від <span data-menu="min:bread">34</span> грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
   </div>
   <div class="wrap dw"><div class="dots" id="dots"></div><div class="harr"><button id="prev" type="button" aria-label="Попередній банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hpause" type="button" aria-label="Зупинити автоматичне гортання" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button><span id="hcnt">01 / 04</span><button id="next" type="button" aria-label="Наступний банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  </section>
@@ -420,15 +420,15 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  <section class="sec"><div class="wrap">
   <span class="label">Наше меню</span><h2 class="h2">Що ми <span class="acc">готуємо</span></h2>
   <div class="mosaic">
-   <a class="cat" href="#desserts"><img src="img/mango.jpg" alt=""><div class="c"><h3>Корпусні десерти</h3><span><span data-menu="count:desserts">8</span> смаків · від <span data-menu="min:desserts">90</span> грн</span></div></a>
-   <a class="cat" href="#macarons"><img src="img/orange.jpg" alt=""><div class="c"><h3>Макарони</h3><span><span data-menu="count:macarons">7</span> смаків · <span data-menu="min:macarons">79</span> грн</span></div></a>
-   <a class="cat" href="#macarons"><img src="img/ferrero.jpg" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · <span data-menu="min:macarons">79</span> грн</span></div></a>
-   <a class="cat wide" href="#bread"><img src="img/bread.jpg" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · <span data-menu="count:bread">8</span> сортів · від <span data-menu="min:bread">34</span> грн</span></div></a>
+   <a class="cat" href="#desserts"><img src="img/mango.webp" alt=""><div class="c"><h3>Корпусні десерти</h3><span><span data-menu="count:desserts">8</span> смаків · від <span data-menu="min:desserts">90</span> грн</span></div></a>
+   <a class="cat" href="#macarons"><img src="img/orange.webp" alt=""><div class="c"><h3>Макарони</h3><span><span data-menu="count:macarons">7</span> смаків · <span data-menu="min:macarons">79</span> грн</span></div></a>
+   <a class="cat" href="#macarons"><img src="img/ferrero.webp" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · <span data-menu="min:macarons">79</span> грн</span></div></a>
+   <a class="cat wide" href="#bread"><img src="img/bread.webp" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · <span data-menu="count:bread">8</span> сортів · від <span data-menu="min:bread">34</span> грн</span></div></a>
   </div>
  </div></section>
 
  <section class="band"><div class="wrap split rev">
-  <div class="pics3"><img src="img/b6.jpg" alt="Хліб Фромаж" loading="lazy"><img src="img/b3.jpg" alt="Гарбузовий хліб" loading="lazy"><img src="img/b7.jpg" alt="Хліб з журавлиною" loading="lazy"></div>
+  <div class="pics3"><img src="img/b6.webp" alt="Хліб Фромаж" loading="lazy"><img src="img/b3.webp" alt="Гарбузовий хліб" loading="lazy"><img src="img/b7.webp" alt="Хліб з журавлиною" loading="lazy"></div>
   <div class="intro"><span class="label">Пекарня</span><h2>Хліб, що пахне <span class="acc">домом</span></h2><p>Увесь наш хліб бездріжджовий. Фромаж із сиром і цибулею, гарбузовий з медом, житній з журавлиною. Випікаємо щодня.</p><a class="btn" href="#bread">Обрати хліб</a></div>
  </div></section>
 
@@ -460,7 +460,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 </div></div>
 <div class="view" id="v-bread"><div class="wrap">
  <div class="ph-head"><span class="label">Пекарня</span><h1><span class="acc">Хліб</span></h1><p>Увесь наш хліб бездріжджовий. Випікаємо різні сорти: від білого до житнього з журавлиною.</p></div>
- <div class="tabs" data-tabs></div><img class="banner" src="img/bread.jpg" alt="Свіжий хліб різних сортів" loading="lazy"><div class="grid" id="g-b"></div>
+ <div class="tabs" data-tabs></div><img class="banner" src="img/bread.webp" alt="Свіжий хліб різних сортів" loading="lazy"><div class="grid" id="g-b"></div>
 </div></div>
 
 <!-- GALLERY -->
@@ -476,7 +476,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
   <div><p>«Тортенятко» — сімейна кондитерська й власне виробництво у Стрию. Ми готуємо корпусні десерти у формі фруктів, макарони та хліб різних сортів.</p><p>Усе виготовляємо самі, а замовлення можна оформити просто на сайті.</p>
    <div class="facts" style="margin:30px 0"><div><b data-menu="count:desserts">8</b>десертів</div><div><b data-menu="count:macarons">7</b>смаків макаронів</div><div><b data-menu="count:bread">8</b>сортів хліба</div><div><b>9–21</b>щодня</div></div>
    <a class="btn" href="#desserts">Наше меню</a></div>
-  <img src="img/hero.jpg" alt="Тортенятко, сімейна кондитерська" loading="lazy">
+  <img src="img/hero.webp" alt="Тортенятко, сімейна кондитерська" loading="lazy">
  </div>
 </div></div>
 
@@ -523,9 +523,9 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <footer><div class="wrap">
  <div class="cols">
   <div><span class="lg"></span><p>Сімейна кондитерська й виробництво.<br>вул. Б. Хмельницького, 68, м. Стрий</p></div>
-  <div><h4>Меню</h4><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#gallery">Галерея</a></div>
-  <div><h4>Інформація</h4><a href="#about">Про нас</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
-  <div><h4>Соцмережі</h4><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
+  <div><h3>Меню</h3><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#gallery">Галерея</a></div>
+  <div><h3>Інформація</h3><a href="#about">Про нас</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
+  <div><h3>Соцмережі</h3><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
 </div></footer>
@@ -550,7 +550,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    Коли Netlify відновиться і опублікує main, поверни адресу https://tortenyatko.netlify.app (задача P4 у беклозі). */
 var API="https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/";
 var ORDER_URL=API+"order",AI_URL=API+"ask";
-var IMG=function(k,e){return "img/"+k+"."+(e||"jpg")};
+var IMG=function(k,e){return "img/"+k+"."+(e||"webp")};
 var D=MENU.desserts.map(function(x){return [x.id,x.name,x.price,x.img]});
 var M=MENU.macarons.map(function(x){return [x.id,x.name,x.img,x.desc,x.price]});
 var BP={};MENU.bread.forEach(function(x){BP[x.id]=x.price});
