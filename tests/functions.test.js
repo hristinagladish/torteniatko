@@ -1,5 +1,5 @@
 // Тести для серверних функцій order і ask (задача Q2).
-// Запуск: node --test tests/
+// Запуск: node --test tests/*.test.js
 // Справжні запити до Telegram і Claude підміняються, тож гроші не витрачаються і чат не спамиться.
 const test = require("node:test");
 const assert = require("node:assert");

@@ -1,0 +1,153 @@
+// Автотести сайту в справжньому браузері (задача Q1).
+// Робот сам клацає «+», дивиться суму, пробує замовити понад 1000 грн і перевіряє форму.
+// Запуск: node --test tests/*.test.js   (потрібен Playwright: cd tests && npm install && npx playwright install chromium)
+// Справжні замовлення НЕ надсилаються: запити до сервера підміняються.
+const test = require("node:test");
+const assert = require("node:assert");
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..");
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".xml": "application/xml" };
+let server, base, browser;
+
+test.before(async () => {
+  server = http.createServer((req, res) => {
+    const p = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html"));
+    if (!p.startsWith(ROOT) || !fs.existsSync(p)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" });
+    fs.createReadStream(p).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, r));
+  base = "http://localhost:" + server.address().port + "/";
+  browser = await chromium.launch();
+});
+test.after(async () => { await browser.close(); server.close(); });
+
+// Нова сторінка з підміненим сервером. orders збирає те, що сайт «надіслав».
+async function open(hash = "", opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  if (opts.time) await page.clock.setFixedTime(new Date(opts.time));
+  await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
+  const orders = [];
+  await page.route(/\/functions\/order/, (r) => {
+    orders.push(JSON.parse(r.request().postData()));
+    r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ ok: true, number: "0101-123" }) });
+  });
+  await page.route(/\/functions\/ask/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ text: "[[DIRECT]]" }) }));
+  await page.goto(base + hash);
+  return { page, ctx, orders, errors };
+}
+const plus = (page, id) => page.click(`#g-${id.startsWith("m") ? "m" : id.startsWith("b") ? "b" : "d"} button[data-id="${id}"][data-d="1"]`);
+const future = () => { const d = new Date(Date.now() + 3 * 864e5); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+async function fillForm(page, how = "pickup") {
+  await page.goto(page.url().split("#")[0] + "#order");
+  await page.fill("#n", "Тест");
+  await page.fill("#p", "+380501234567");
+  await page.fill("#d", future());
+  await page.dispatchEvent("#d", "change");
+  await page.click('label[for="t1200"]');
+  await page.check(`input[name=how][value=${how}]`);
+}
+
+test("каталог будується з menu.js і сторінка без помилок", async () => {
+  const { page, ctx, errors } = await open("#desserts");
+  const n = await page.evaluate(() => [MENU.desserts.length, MENU.macarons.length, MENU.bread.length]);
+  assert.equal(await page.locator("#g-d .card").count(), n[0]);
+  assert.equal(await page.locator("#g-m .card").count(), n[1]);
+  assert.equal(await page.locator("#g-b .card").count(), n[2]);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("кнопка «+» додає товар, сума правильна", async () => {
+  const { page, ctx } = await open("#desserts");
+  await plus(page, "grusha"); await plus(page, "grusha"); await plus(page, "kava");
+  const price = await page.evaluate(() => { const p = (id) => MENU.all().find((x) => x.id === id).price; return 2 * p("grusha") + p("kava"); });
+  assert.equal(await page.textContent("#fab .cnt"), "3");
+  assert.match(await page.textContent("#sum .tot"), new RegExp(price + " грн"));
+  await ctx.close();
+});
+
+test("кошик лишається після оновлення сторінки", async () => {
+  const { page, ctx } = await open("#macarons");
+  await plus(page, "m1"); await plus(page, "m2");
+  await page.reload();
+  assert.equal(await page.textContent("#fab .cnt"), "2");
+  await ctx.close();
+});
+
+test("понад 1000 грн: попередження в кошику і замовлення не надсилається", async () => {
+  const { page, ctx, orders } = await open("#desserts");
+  for (let i = 0; i < 6; i++) await plus(page, "kokos");
+  await fillForm(page);
+  assert.ok(await page.isVisible("#sum .over"));
+  await page.click("#f button[type=submit]");
+  assert.match(await page.textContent("#err"), /1000 грн/);
+  assert.equal(orders.length, 0);
+  await ctx.close();
+});
+
+test("без телефону: помилка, нічого не надсилається", async () => {
+  const { page, ctx, orders } = await open("#desserts");
+  await plus(page, "grusha");
+  await fillForm(page);
+  await page.fill("#p", "");
+  await page.click("#f button[type=submit]");
+  assert.match(await page.textContent("#err"), /телефон/i);
+  assert.equal(orders.length, 0);
+  await ctx.close();
+});
+
+test("таксі вимагає адресу", async () => {
+  const { page, ctx, orders } = await open("#desserts");
+  await plus(page, "grusha");
+  await fillForm(page, "taxi");
+  assert.ok(await page.isVisible("#ta"));
+  await page.click("#f button[type=submit]");
+  assert.match(await page.textContent("#err"), /адресу/);
+  await page.fill("#ta", "Стрий, вул. Шевченка, 10");
+  await page.click("#f button[type=submit]");
+  await page.waitForFunction(() => /Дякуємо/.test(document.querySelector("#err").textContent));
+  assert.equal(orders[0].how, "taxi");
+  assert.equal(orders[0].address, "Стрий, вул. Шевченка, 10");
+  await ctx.close();
+});
+
+test("успішне замовлення: сайт надсилає список товарів, показує номер і очищає кошик", async () => {
+  const { page, ctx, orders } = await open("#desserts");
+  await plus(page, "grusha"); await plus(page, "grusha");
+  await fillForm(page);
+  await page.click("#f button[type=submit]");
+  await page.waitForFunction(() => /Дякуємо/.test(document.querySelector("#err").textContent));
+  assert.deepEqual(orders[0].items, [{ id: "grusha", q: 2 }]);
+  assert.equal(orders[0].website, "", "поле-пастка порожнє");
+  assert.match(await page.textContent("#err"), /№0101-123/);
+  assert.equal(await page.evaluate(() => localStorage.getItem("tt-cart")), "{}");
+  await ctx.close();
+});
+
+test("на сьогодні минулий час недоступний", async () => {
+  const { page, ctx } = await open("#order", { time: "2026-12-09T15:10:00+02:00" });
+  await page.fill("#d", "2026-12-09");
+  await page.dispatchEvent("#d", "change");
+  assert.ok(await page.isDisabled("#t1500"), "15:00 вже минуло");
+  assert.ok(await page.isDisabled("#t1600"), "16:00 менше ніж за годину");
+  assert.ok(await page.isEnabled("#t1630"));
+  await ctx.close();
+});
+
+test("Тортеня відповідає про ціни з menu.js без сервера", async () => {
+  const { page, ctx } = await open("");
+  await page.click("#aib");
+  await page.fill("#q", "Які ціни?");
+  await page.press("#q", "Enter");
+  const g = await page.evaluate(() => MENU.desserts.find((x) => x.id === "grusha").price);
+  await page.waitForFunction((g) => document.querySelector("#log").textContent.includes("Груша " + g + " грн"), g);
+  await ctx.close();
+});
