@@ -253,7 +253,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 .stephead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .peek{width:120px;margin-bottom:10px}.peek svg{width:100%;height:auto;display:block}
 .intro h2,.h2{font-weight:500}
-.sh{position:relative;overflow:hidden;background:#FBF5EE;height:min(78vh,620px);min-height:440px}
+.sh{position:relative;overflow:hidden;background:#FBF5EE;height:calc(100vh - 100px);height:calc(100svh - 100px);min-height:560px;max-height:920px}
 :root[data-theme="dark"] .sh{background:#2A1F19}
 .sh .slides{display:flex;height:100%;transition:transform .8s cubic-bezier(.6,0,.2,1)}
 .sl{flex:0 0 100%;position:relative;height:100%}
@@ -307,7 +307,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 .gsec .gal{margin-bottom:46px;text-align:left}
 @media (max-width:1000px){nav.main{font-size:15px}.prods{grid-template-columns:repeat(3,1fr);gap:34px 16px}.home2{grid-template-columns:1fr}.mbig{margin:20px auto 0}}
 @media (max-width:760px){
- .sh{height:auto;min-height:0}.sl{height:auto;display:flex;flex-direction:column}.sl>img{position:relative;width:100%;height:auto;aspect-ratio:4/3.2;order:-1}
+ .sh{height:auto;min-height:0}.sl{height:auto;display:flex;flex-direction:column}.sl>img{position:relative;width:100%;height:auto;aspect-ratio:5/4;order:-1}
  .sl::before{display:none}
  .sl .wrap{height:auto;padding-top:26px;padding-bottom:64px}.sl h1,.sl .h{font-size:38px}.sl p{font-size:16px;margin-bottom:22px}
  .sh .dw{bottom:20px}.harr button{width:40px;height:40px}.harr span{display:none}.peek{width:84px}
@@ -394,7 +394,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <div class="view" id="v-home">
  <section class="sh" id="slider" aria-roledescription="карусель">
   <div class="slides" id="slides">
-   <div class="sl"><img src="img/desserts.jpg" alt="Корпусні десерти Тортенятко" style="object-position:center 82%"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/desserts.jpg" alt="Корпусні десерти Тортенятко" style="object-position:center 100%"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
    <div class="sl"><img src="img/malyna.jpg" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від 90 грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
    <div class="sl"><img src="img/rasp.jpg" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p>7 смаків по 79 грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
    <div class="sl"><img src="img/bread.jpg" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p>8 сортів щодня. Від 34 грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
