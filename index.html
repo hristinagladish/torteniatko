@@ -183,6 +183,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border
 .how{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:760px){.how{grid-template-columns:1fr}}.pick.taxi{background:var(--cream);color:var(--ink)}.pick.taxi a{color:var(--acc);text-decoration:underline}
 .agree{display:flex;gap:10px;align-items:flex-start;font:600 15px var(--sans);text-transform:none;letter-spacing:0;background:var(--cream);padding:14px 16px;cursor:pointer}.agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
 .pnote{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mut)}.pnote svg{width:18px;height:18px;flex:none;color:var(--gold)}.pnote b{color:var(--ink)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .warn{border-left:3px solid var(--gold);background:var(--cream);padding:14px 18px;font-weight:700;margin:0 0 26px}
 .hint{margin:0;color:var(--mut);font-size:15px}
 #err{font-weight:700;color:var(--ink)}
@@ -501,6 +502,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <div class="pick taxi"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/><path d="M10 6V4h4v2"/></svg></div><div><b>Або замовимо вам таксі</b><p>Власної доставки в нас немає, але ми можемо відправити замовлення таксі. Ціна доставки залежить від тарифу служби таксі: її ми узгодимо з вами особисто по телефону або в повідомленнях, якщо напишете нам самі: <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</p></div></div>
    <div class="warn">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</div>
    <form id="f" novalidate>
+    <div class="hp" aria-hidden="true"><label for="website">Не заповнюйте це поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div><label for="n">Ім’я *</label><input id="n" type="text" autocomplete="name" required></div>
     <div><label for="p">Телефон *</label><input id="p" type="tel" autocomplete="tel" placeholder="+380" required></div>
     <div><label for="d">Дата отримання *</label><input id="d" type="date" required></div>
@@ -542,7 +544,10 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
 <script>
-var ORDER_URL="https://tortenyatko.netlify.app/.netlify/functions/order",AI_URL="https://tortenyatko.netlify.app/.netlify/functions/ask";
+/* ТИМЧАСОВО: поки основна публікація Netlify на паузі (скінчились кредити), сервер працює з попереднього перегляду PR #4.
+   Коли Netlify відновиться і опублікує main, поверни адресу https://tortenyatko.netlify.app (задача P4 у беклозі). */
+var API="https://deploy-preview-4--tortenyatko.netlify.app/.netlify/functions/";
+var ORDER_URL=API+"order",AI_URL=API+"ask";
 var IMG=function(k,e){return "img/"+k+"."+(e||"jpg")};
 var D=[["kava","Карамельна кава",90],["grusha","Груша",180],["malyna","Малина",160],["smorodyna","Смородина",170],["kokos","Кокос",190],["laym","Лайм",160],["mango","Манго",170],["fistashka","Фісташка",140]];
 var M=[["m1","Апельсин","orange","З сушеною часточкою апельсина."],["m2","Ферреро Роше","ferrero","Шоколадний крем із золотистим акцентом."],["m3","Орео","oreo","З шматочком печива орео."],["m4","Кока-кола","cola","З желейною пляшечкою кока-коли."],["m5","Кокос","coconut","У кокосовій стружці."],["m6","Снікерс","snickers","У шоколаді із золотими цятками."],["m7","Малина","rasp","З білим шоколадом і малиною."]];
@@ -611,7 +616,8 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
  er.textContent="Надсилаємо…";
- fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:s})}).then(function(r){if(!r.ok)throw 0;o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(){er.textContent="Не вдалося надіслати. Скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+ var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value};
+ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
 document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){$("#taxiw").hidden=r.value!=="taxi"||!r.checked})});
 $("#ol").textContent="Заповніть форму: замовлення надійде нам, і ми зв’яжемося з вами.";
 
@@ -687,12 +693,12 @@ if(/як замов|замовит|оформит/.test(q))return "Додайт�
 if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return "Макарони по 79 грн. Корпусні десерти: карамельна кава 90, фісташка 140, лайм і малина 160, манго і смородина 170, груша 180, кокос 190 грн. Хліб: серіалє, гарбузовий, норд-лендер, фітнес, фромаж і з журавлиною по 47 грн, житній 43 грн, традиційний 34 грн.";
 return null}
 (function(){var pn=$("#aip"),log=$("#log"),hist=[];
- function ask(p){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
+ function ask(){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
  function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;if(c==="a"){log.querySelectorAll(".ar.cur").forEach(function(r){r.classList.remove("cur")});var r=document.createElement("div");r.className="ar cur";var z=document.createElement("span");z.className="mz";z.innerHTML=mascot("point");r.appendChild(z);r.appendChild(d);log.appendChild(r)}else log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
  function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, в Instagram або Facebook: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
  $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, на що у вас сьогодні настрій, і я пораджу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
- $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push("Клієнт: "+q);var w=add("…","a"),f=faq(q);
-  (f!==null?Promise.resolve(f):ask("Діалог:\n"+hist.slice(-8).join("\n")+"\nПомічник:")).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push("Помічник: "+x);log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
+ $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push({role:"user",content:q});var w=add("…","a"),f=faq(q);
+  (f!==null?Promise.resolve(f):ask()).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push({role:"assistant",content:x});log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
 </script>
 </body>
 </html>
