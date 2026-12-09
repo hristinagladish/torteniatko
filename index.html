@@ -171,6 +171,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
 .times input{position:absolute;opacity:0;pointer-events:none}
 .times label{margin:0;text-align:center;border:1px solid var(--soft);padding:10px 0;font:600 15px var(--sans);letter-spacing:0;text-transform:none;cursor:pointer}
+.times input:disabled+label{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .times input:checked+label{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 .times input:focus-visible+label{outline:3px solid var(--gold)}
 .sumbox{background:var(--cream);padding:26px;position:sticky;top:140px}
@@ -587,10 +588,16 @@ addEventListener("scroll",function(){$("header").classList.toggle("sc",scrollY>4
  go(0);auto()})();
 
 /* order form */
-var tm=$("#times"),th="";for(var h=10;h<=19;h++)["00","30"].forEach(function(m){var v=h+":"+m;th+='<input type="radio" name="t" id="t'+h+m+'" value="'+v+'"><label for="t'+h+m+'">'+v+'</label>'});tm.innerHTML=th;
-var di=$("#d"),now=new Date(),z=function(n){return String(n).padStart(2,"0")};di.min=now.getFullYear()+"-"+z(now.getMonth()+1)+"-"+z(now.getDate());
+var tm=$("#times"),th="";for(var h=9;h<=20;h++)["00","30"].forEach(function(m){var v=h+":"+m;th+='<input type="radio" name="t" id="t'+h+m+'" value="'+v+'" data-min="'+(h*60+Number(m))+'"><label for="t'+h+m+'">'+v+'</label>'});tm.insertAdjacentHTML("afterend",'<p class="hint" id="tnote" hidden></p>');tm.innerHTML=th;
+var di=$("#d"),z=function(n){return String(n).padStart(2,"0")};
+/* O1: київський час; на сьогодні не можна вибрати час, що вже минув (+1 година на приготування) */
+function kyivNow(){var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=x.value});return {date:o.year+"-"+o.month+"-"+o.day,min:Number(o.hour)*60+Number(o.minute)}}
+function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;
+ document.querySelectorAll('#times input').forEach(function(r){var off=today&&Number(r.dataset.min)<k.min+60;r.disabled=off;if(off&&r.checked)r.checked=false;if(!off)left++});
+ var n=$("#tnote");if(today&&!left){n.hidden=false;n.textContent="На сьогодні вільного часу вже немає: оберіть, будь ласка, завтрашню чи іншу дату."}else if(today){n.hidden=false;n.textContent="На сьогодні можна обрати час щонайменше за годину від зараз: нам треба встигнути все приготувати."}else n.hidden=true}
+di.addEventListener("change",slots);di.addEventListener("input",slots);slots();setInterval(slots,60000);
 $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=$("#p").value.trim(),d=di.value,t=document.querySelector('input[name=t]:checked');
- if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5)return er.textContent="Вкажіть адресу, куди відправити таксі.";er.textContent="";
+ if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5)return er.textContent="Вкажіть адресу, куди відправити таксі.";er.textContent="";
  var tot=total();if(tot>1000)return er.textContent="Через сайт можна замовити лише до 1000 грн. Зменште замовлення або напишіть нам у дірект.";
  var cm=$("#c").value.trim();
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
