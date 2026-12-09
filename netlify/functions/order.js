@@ -37,7 +37,7 @@ function buildOrder(b) {
     total += p[1] * q;
     lines.push("• " + p[0] + " × " + q + " = " + p[1] * q + " грн");
   }
-  if (total > LIMIT) return { error: "Через сайт можна замовити лише до " + LIMIT + " грн. Більше? Напишіть нам в Instagram або Facebook." };
+  if (total > LIMIT) return { error: "Онлайн можна замовити до " + LIMIT + " грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook." };
   const name = clean(b.name, 60), phone = clean(b.phone, 25), date = clean(b.date, 10), time = clean(b.time, 5);
   const how = b.how === "taxi" ? "taxi" : b.how === "pickup" ? "pickup" : "";
   const address = clean(b.address, 200), comment = clean(b.comment, 500);

@@ -613,12 +613,8 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
  er.textContent="Надсилаємо…";
-<<<<<<< HEAD
  var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value};
  fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
-=======
- fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:s})}).then(function(r){if(!r.ok)throw 0;o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано, ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(){er.textContent="Не вдалося надіслати. Скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
->>>>>>> main
 document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){$("#taxiw").hidden=r.value!=="taxi"||!r.checked})});
 $("#ol").textContent="Заповніть форму: замовлення надійде нам, і ми зв’яжемося з вами.";
 
@@ -696,17 +692,10 @@ return null}
 (function(){var pn=$("#aip"),log=$("#log"),hist=[];
  function ask(){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
  function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;if(c==="a"){log.querySelectorAll(".ar.cur").forEach(function(r){r.classList.remove("cur")});var r=document.createElement("div");r.className="ar cur";var z=document.createElement("span");z.className="mz";z.innerHTML=mascot("point");r.appendChild(z);r.appendChild(d);log.appendChild(r)}else log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-<<<<<<< HEAD
- function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, у дірект: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
- $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, що вас турбує, і я пропишу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
- $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push({role:"user",content:q});var w=add("…","a"),f=faq(q);
-  (f!==null?Promise.resolve(f):ask()).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push({role:"assistant",content:x});log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
-=======
  function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, в Instagram або Facebook: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
  $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, на що у вас сьогодні настрій, і я пораджу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
- $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push("Клієнт: "+q);var w=add("…","a"),f=faq(q);
-  (f!==null?Promise.resolve(f):ask("Діалог:\n"+hist.slice(-8).join("\n")+"\nПомічник:")).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push("Помічник: "+x);log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
->>>>>>> main
+ $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push({role:"user",content:q});var w=add("…","a"),f=faq(q);
+  (f!==null?Promise.resolve(f):ask()).then(function(x){if(x.indexOf("[[DIRECT]]")>-1)return direct(w);w.textContent=x;hist.push({role:"assistant",content:x});log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w)})}})();
 </script>
 </body>
 </html>
