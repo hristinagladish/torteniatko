@@ -141,6 +141,7 @@ function cardHTML(i){
  +(i.steps&&i.steps.length?'<h4>Як зробити</h4><ol>'+i.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>':'')
  +(i.check?'<h4>Як перевірити, що вийшло</h4><p>'+esc(i.check)+'</p>':'')
  +(i.status==="done"&&i.doneNote?'<h4>Що зроблено '+fmt(i.doneDate)+'</h4><p>'+esc(i.doneNote)+'</p>':'')
+ +(i.status==="doing"&&i.doingNote?'<h4>Що вже зроблено</h4><p>'+esc(i.doingNote)+'</p>':'')
  +(i.ai?'<h4>Підказка для ШІ-помічника</h4><div class="ai">'+esc(i.ai)+'</div><button class="copy" type="button" data-ai="'+esc(i.id)+'">Скопіювати підказку</button>':'')
  +'</div></details>';
 }
@@ -161,7 +162,7 @@ function render(){
  $("#cats").innerHTML=[["all","Усі теми",pool.length]].concat(Object.keys(CATS).filter(k=>pool.some(i=>i.cat===k)).map(k=>[k,CATS[k][0],pool.filter(i=>i.cat===k).length]))
   .map(c=>'<button class="chip" type="button" data-cat="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+esc(c[1])+' <i>'+c[2]+'</i></button>').join("");
  if(cat!=="all"&&!pool.some(i=>i.cat===cat)){cat="all";return render()}
- const vis=pool.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,i.doneNote,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+ const vis=pool.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,i.doneNote,i.doingNote,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
  let out="";
  if(tab==="done"){
   const days=[...new Set(vis.map(i=>i.doneDate||""))].sort().reverse();
