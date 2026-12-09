@@ -544,7 +544,10 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
 <script>
-var ORDER_URL="https://tortenyatko.netlify.app/.netlify/functions/order",AI_URL="https://tortenyatko.netlify.app/.netlify/functions/ask";
+/* ТИМЧАСОВО: поки основна публікація Netlify на паузі (скінчились кредити), сервер працює з попереднього перегляду PR #4.
+   Коли Netlify відновиться і опублікує main, поверни адресу https://tortenyatko.netlify.app (задача P4 у беклозі). */
+var API="https://deploy-preview-4--tortenyatko.netlify.app/.netlify/functions/";
+var ORDER_URL=API+"order",AI_URL=API+"ask";
 var IMG=function(k,e){return "img/"+k+"."+(e||"jpg")};
 var D=[["kava","Карамельна кава",90],["grusha","Груша",180],["malyna","Малина",160],["smorodyna","Смородина",170],["kokos","Кокос",190],["laym","Лайм",160],["mango","Манго",170],["fistashka","Фісташка",140]];
 var M=[["m1","Апельсин","orange","З сушеною часточкою апельсина."],["m2","Ферреро Роше","ferrero","Шоколадний крем із золотистим акцентом."],["m3","Орео","oreo","З шматочком печива орео."],["m4","Кока-кола","cola","З желейною пляшечкою кока-коли."],["m5","Кокос","coconut","У кокосовій стружці."],["m6","Снікерс","snickers","У шоколаді із золотими цятками."],["m7","Малина","rasp","З білим шоколадом і малиною."]];
