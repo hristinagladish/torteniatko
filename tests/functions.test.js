@@ -109,3 +109,34 @@ test("після 20 питань за годину Тортеня просить
   assert.match(r.body.text, /відпочину/i);
   assert.equal(sent.length, 20);
 });
+
+const feedback = require("../netlify/functions/feedback.js");
+const request = require("../netlify/functions/request.js");
+
+test("A2: оцінка відповіді йде в Telegram без особистих даних", async () => {
+  const r = await res(call(feedback, { vote: "down", q: "Чи є торти?", a: "Напишіть нам в Instagram" }));
+  assert.equal(r.status, 200);
+  assert.match(sent[0].body.text, /НЕ допоміг/);
+  assert.match(sent[0].body.text, /Чи є торти\?/);
+});
+
+test("A2: неправильна оцінка і чужий сайт відхиляються", async () => {
+  assert.equal((await res(call(feedback, { vote: "maybe", q: "a", a: "b" }))).status, 400);
+  assert.equal((await res(call(feedback, { vote: "up", q: "a", a: "b" }, "https://evil.example"))).status, 403);
+  assert.equal(sent.length, 0);
+});
+
+test("I1: запит на свято приходить з позначкою «ВЕЛИКЕ ЗАМОВЛЕННЯ»", async () => {
+  const r = await res(call(request, { name: "Оля", phone: "+380501234567", date: future, what: "Набір макаронів", guests: "20", wishes: "Різні смаки, на день народження" }));
+  assert.equal(r.status, 200);
+  assert.match(sent[0].body.text, /ВЕЛИКЕ ЗАМОВЛЕННЯ/);
+  assert.match(sent[0].body.text, /Гостей: 20/);
+});
+
+test("I1: запит без телефону, з минулою датою чи від бота не надсилається", async () => {
+  const base = { name: "Оля", phone: "+380501234567", date: future, what: "Набір десертів", wishes: "Груші й манго" };
+  assert.equal((await res(call(request, { ...base, phone: "" }))).status, 400);
+  assert.equal((await res(call(request, { ...base, date: "2020-01-01" }))).status, 400);
+  assert.equal((await res(call(request, { ...base, website: "spam" }))).status, 200);
+  assert.equal(sent.length, 0);
+});

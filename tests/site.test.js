@@ -39,6 +39,10 @@ async function open(hash = "", opts = {}) {
     orders.push(JSON.parse(r.request().postData()));
     r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ ok: true, number: "0101-123" }) });
   });
+  const feedback = [], requests = [];
+  page.feedback = feedback; page.requests = requests;
+  await page.route(/\/functions\/feedback/, (r) => { feedback.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
+  await page.route(/\/functions\/request/, (r) => { requests.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
   await page.route(/\/functions\/ask/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ text: "[[DIRECT]]" }) }));
   await page.goto(base + hash);
   return { page, ctx, orders, errors };
@@ -158,7 +162,7 @@ test("сайт зручний на телефоні, планшеті й ком�
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1100 });
     const page = await ctx.newPage();
     await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
-    for (const hash of ["", "#desserts", "#gallery", "#contacts", "#order"]) {
+    for (const hash of ["", "#desserts", "#party", "#gallery", "#contacts", "#order"]) {
       await page.goto(base + hash);
       const r = await page.evaluate(() => ({
         sw: document.documentElement.scrollWidth,
@@ -173,4 +177,32 @@ test("сайт зручний на телефоні, планшеті й ком�
     assert.equal(burger, w <= 1180, `${w}px: бургер-меню`);
     await ctx.close();
   }
+});
+
+test("A2: під відповіддю Тортеняти є оцінка, і вона надсилається", async () => {
+  const { page, ctx } = await open("");
+  await page.click("#aib");
+  await page.fill("#q", "Який графік?");
+  await page.press("#q", "Enter");
+  await page.click(".fb button:first-child");
+  await page.waitForFunction(() => /Дякую за оцінку/.test(document.querySelector("#log").textContent));
+  assert.equal(page.feedback[0].vote, "up");
+  assert.equal(page.feedback[0].q, "Який графік?");
+  await ctx.close();
+});
+
+test("I1: сторінка «На свято» надсилає запит", async () => {
+  const { page, ctx, errors } = await open("#party");
+  await page.fill("#rn", "Оля");
+  await page.fill("#rp", "+380501234567");
+  await page.fill("#rd", future());
+  await page.check('input[name=rw][value="Набір макаронів"]');
+  await page.click("#rf button[type=submit]");
+  assert.match(await page.textContent("#rerr"), /побажання/);
+  await page.fill("#rwish", "Різні смаки на день народження");
+  await page.click("#rf button[type=submit]");
+  await page.waitForFunction(() => /Дякуємо/.test(document.querySelector("#rerr").textContent));
+  assert.equal(page.requests[0].what, "Набір макаронів");
+  assert.deepEqual(errors, []);
+  await ctx.close();
 });
