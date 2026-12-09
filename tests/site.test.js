@@ -42,6 +42,8 @@ async function open(hash = "", opts = {}) {
   const feedback = [], requests = [];
   page.feedback = feedback; page.requests = requests;
   await page.route(/\/functions\/feedback/, (r) => { feedback.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
+  const reviews = []; page.reviews = reviews;
+  await page.route(/\/functions\/review/, (r) => { reviews.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
   await page.route(/\/functions\/request/, (r) => { requests.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
   await page.route(/\/functions\/ask/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ text: "[[DIRECT]]" }) }));
   await page.goto(base + hash);
@@ -157,15 +159,15 @@ test("Тортеня відповідає про ціни з menu.js без се
 });
 
 test("сайт зручний на телефоні, планшеті й комп'ютері: нічого не вилазить за край", async () => {
-  const sizes = [[360, 740], [768, 1024], [1024, 768], [1440, 900]];
+  const sizes = [[360, 740], [768, 1024], [1024, 768], [1200, 800], [1280, 800], [1440, 900]];
   for (const [w, h] of sizes) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1100 });
     const page = await ctx.newPage();
     await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
-    for (const hash of ["", "#desserts", "#party", "#gallery", "#contacts", "#order"]) {
+    for (const hash of ["", "#desserts", "#party", "#gallery", "#about", "#contacts", "#order"]) {
       await page.goto(base + hash);
       const r = await page.evaluate(() => ({
-        sw: document.documentElement.scrollWidth,
+        sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, ...[...document.querySelectorAll("header *")].map((e) => Math.ceil(e.getBoundingClientRect().right))),
         vw: document.documentElement.clientWidth,
         logo: document.querySelector(".logo").getBoundingClientRect().width,
       }));
@@ -203,6 +205,26 @@ test("I1: сторінка «На свято» надсилає запит", asy
   await page.click("#rf button[type=submit]");
   await page.waitForFunction(() => /Дякуємо/.test(document.querySelector("#rerr").textContent));
   assert.equal(page.requests[0].what, "Набір макаронів");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("I2: на сторінці «Про нас» є відгуки з reviews.js і форма з вишеньками", async () => {
+  const { page, ctx, errors } = await open("#about");
+  const n = await page.evaluate(() => REVIEWS.list.length);
+  assert.equal(await page.locator(".rvc").count(), n);
+  assert.match(await page.textContent("#rvsum"), /Google/);
+  await page.fill("#rvn", "Оля");
+  await page.fill("#rvt", "Дуже смачно і затишно!");
+  await page.click("#rvf button[type=submit]");
+  assert.match(await page.textContent("#rverr"), /вишеньок/);
+  await page.click('#cherries button[data-v="5"]');
+  assert.match(await page.textContent("#moodt"), /танцює/);
+  await page.click('#likes button[data-l="Кава"]');
+  await page.click("#rvf button[type=submit]");
+  await page.waitForFunction(() => /на перевірку/.test(document.querySelector("#rverr").textContent));
+  assert.equal(page.reviews[0].stars, 5);
+  assert.deepEqual(page.reviews[0].likes, ["Кава"]);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
