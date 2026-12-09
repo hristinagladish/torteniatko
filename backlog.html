@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Беклог Тортенятко</title>
+<meta name="claude:search" content="Беклог ідей і покращень сайту сімейної кондитерської: картки задач за пріоритетом, фільтри за темою, прогрес у вигляді торта, кроки виконання і підказки для ШІ. Схоже на канбан-дошку або список задач.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тепла кондитерська, дружня до школярки, але охайна як меню
+   IDEA: дошка замовлень у пекарні, де кожна задача це картка-чек
+   PICTURE: торт з шарами-темами, що наповнюються, коли задачі виконано
+   COLOUR and TYPE: крем, шоколад, золото, вишня; Playfair Display + Nunito, як на сайті
+   LAYOUT: шапка з тортом, фільтри, три колонки за пріоритетом, внизу виконані */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF3E8,#211813);--card:light-dark(#FFFFFF,#2E221B);--ink:light-dark(#3B2A20,#F5EBDD);--mut:light-dark(#76604F,#CDB8A2);
+--choc:light-dark(#4A3428,#E3BE93);--onchoc:light-dark(#FFFFFF,#211813);--gold:#C29A6B;--cherry:#C8384A;--line:light-dark(#EADBC6,#45352B);--soft:light-dark(#F3E6D3,#3A2C23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--choc)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:var(--choc);color:var(--onchoc);padding:clamp(28px,4vw,56px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,50px);margin:6px 0 14px}
+.hero p{margin:0 0 12px;max-width:40em;opacity:.92}
+.hero .meta{font-size:14px;opacity:.8}
+.hero a{color:inherit}
+.cake{position:relative;min-height:300px}
+.cake svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font:700 clamp(36px,5vw,52px)/1 "Playfair Display",serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0 8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;font:700 14px "Nunito",sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip i{font-style:normal;color:var(--mut);font-weight:600}
+.chip[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:var(--onchoc)}.chip[aria-pressed=true] i{color:inherit;opacity:.8}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:6px 0 18px}
+.tools input[type=search]{flex:1 1 220px;font:16px "Nunito",sans-serif;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.tog{display:inline-flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--choc)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;padding-bottom:40px}
+.col h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--choc);padding-bottom:8px;margin-bottom:14px}
+.col h2 small{font:700 14px "Nunito",sans-serif;color:var(--mut)}
+.col .hint{color:var(--mut);font-size:14px;margin:-6px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:8px}
+.card summary::-webkit-details-marker{display:none}
+.card h3{font:800 16px/1.35 "Nunito",sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{background:var(--soft);border-radius:6px;padding:2px 8px;font-weight:700;color:var(--mut)}
+.tag.id{background:var(--choc);color:var(--onchoc)}
+.tag.doing{background:var(--gold);color:#fff}
+.tag.done{background:#3F8F55;color:#fff}
+.body{padding:0 16px 16px;border-top:1px dashed var(--line)}
+.body h4{font:800 13px "Nunito",sans-serif;color:var(--mut);margin:14px 0 4px}
+.body p{margin:0}.body ol{margin:0;padding-left:20px}.body li{margin:3px 0}
+.ai{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.copy{margin-top:8px;border:0;background:var(--choc);color:var(--onchoc);border-radius:8px;padding:10px 14px;min-height:44px;font:700 14px "Nunito",sans-serif;cursor:pointer}
+.donebox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:40px}
+.donebox summary{cursor:pointer;font:700 20px "Playfair Display",serif;min-height:32px}
+.dl{list-style:none;padding:0;margin:12px 0 0}.dl li{padding:10px 0;border-top:1px solid var(--line)}.dl b{display:block}.dl span{color:var(--mut);font-size:15px}
+.empty{color:var(--mut);font-size:15px;padding:8px 0}
+.how{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--mut);font-size:15px}
+.how code{background:var(--soft);padding:1px 6px;border-radius:5px;color:var(--ink)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.cake{min-height:240px}}
+@media(prefers-reduced-motion:no-preference){.layer{transition:width .8s ease}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div>
+  <div class="meta"><a href="./">← Повернутися на сайт</a></div>
+  <h1 id="ttl">Беклог ідей і покращень</h1>
+  <p id="intro"></p>
+  <p class="meta" id="upd"></p>
+ </div>
+ <div>
+  <div class="big" id="pct">0%</div>
+  <div id="cnt" class="meta"></div>
+  <div class="cake" id="cake" role="img" aria-label="Торт прогресу: кожен шар це тема"></div>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="bar" id="cats" aria-label="Теми"></div>
+ <div class="tools">
+  <input type="search" id="q" placeholder="Пошук у задачах" aria-label="Пошук у задачах">
+  <label class="tog"><input type="checkbox" id="showDone"> Показати виконані на дошці</label>
+ </div>
+ <div class="cols" id="cols"></div>
+ <details class="donebox" id="doneBox"><summary id="doneSum">Виконані</summary><ul class="dl" id="doneList"></ul></details>
+ <section class="how">
+  <h2 style="font-size:22px;margin-bottom:8px;color:var(--ink)">Як оновлювати беклог</h2>
+  <p>Усі задачі лежать у файлі <code>backlog.json</code>. Коли починаєш задачу, постав їй <code>"status": "doing"</code>. Коли закінчила, постав <code>"status": "done"</code>, дату <code>"doneDate"</code> і коротко в <code>"doneNote"</code>, що саме зроблено. Нова ідея: додай нову картку з наступним номером. Сторінка оновиться сама.</p>
+ </section>
+</main>
+<script id="seed" type="application/json"></script>
+<script>
+{
+const CATS={security:["Безпека","#C8384A"],order:["Замовлення","#C29A6B"],content:["Тексти і фото","#E3A3A0"],structure:["Будова сайту","#8C6A52"],google:["Google і пошук","#7CA6B8"],mobile:["Телефон і зручність","#9DBB7A"],ai:["Тортеня","#E8B86B"],tests:["Тести","#9C8BC4"],ideas:["Нові ідеї","#D98CA6"]};
+const PRIO={1:["Спершу","Найважливіше: безпека і те, що заважає покупцям"],2:["Далі","Зробить сайт помітно кращим"],3:["Колись","Приємні покращення і нові ідеї"]};
+const STAT={todo:"Треба зробити",doing:"В роботі",done:"Виконано"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+let DATA=null,cat="all";
+const fmt=d=>{if(!d)return"";const[y,m,dd]=String(d).split("-");return dd&&m&&y?dd+"."+m+"."+y:esc(d)};
+
+function cake(items){
+ const keys=Object.keys(CATS).filter(k=>items.some(i=>i.cat===k));
+ const W=320,lh=Math.min(30,200/Math.max(keys.length,1)),top=70,H=top+14+lh*keys.length+30;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+ s+='<ellipse cx="160" cy="'+(H-14)+'" rx="140" ry="12" fill="#000" opacity=".18"/><rect x="18" y="'+(H-26)+'" width="284" height="12" rx="6" fill="#FBF3E8" opacity=".9"/>';
+ keys.forEach((k,n)=>{const all=items.filter(i=>i.cat===k),d=all.filter(i=>i.status==="done").length,y=top+14+n*lh,w=240,f=all.length?d/all.length:0;
+  s+='<rect x="40" y="'+y+'" width="'+w+'" height="'+(lh-3)+'" rx="5" fill="#FFFFFF" opacity=".14"/>';
+  s+='<rect class="layer" x="40" y="'+y+'" width="'+Math.max(f*w,0)+'" height="'+(lh-3)+'" rx="5" fill="'+CATS[k][1]+'"/>';
+  if(lh>=18)s+='<text x="48" y="'+(y+lh/2+3)+'" font-size="'+Math.min(13,lh-7)+'" font-family="Nunito,sans-serif" font-weight="700" fill="#FFFFFF">'+esc(CATS[k][0])+' '+d+'/'+all.length+'</text>';
+ });
+ s+='<path d="M34 '+(top-4)+' Q160 '+(top-34)+' 286 '+(top-4)+' L286 '+(top+6)+' Q270 '+(top+16)+' 254 '+(top+6)+' Q238 '+(top+18)+' 222 '+(top+6)+' Q206 '+(top+16)+' 190 '+(top+6)+' Q174 '+(top+18)+' 158 '+(top+6)+' Q142 '+(top+16)+' 126 '+(top+6)+' Q110 '+(top+18)+' 94 '+(top+6)+' Q78 '+(top+16)+' 62 '+(top+6)+' Q48 '+(top+14)+' 34 '+(top+6)+' Z" fill="#FFF8EE"/>';
+ s+='<path d="M160 '+(top-30)+' Q166 '+(top-52)+' 182 '+(top-58)+'" stroke="#5B7B3A" stroke-width="3" fill="none"/><circle cx="160" cy="'+(top-24)+'" r="11" fill="#C8384A"/><circle cx="156" cy="'+(top-28)+'" r="3" fill="#fff" opacity=".7"/>';
+ return s+'</svg>';
+}
+function cardHTML(i){
+ const c=CATS[i.cat]||[i.cat,"#999"];
+ return '<details class="card"><summary><div class="tags"><span class="tag id">'+esc(i.id)+'</span><span class="tag" style="border-left:4px solid '+c[1]+'">'+esc(c[0])+'</span><span class="tag">'+esc(i.effort)+'</span>'+(i.status!=="todo"?'<span class="tag '+esc(i.status)+'">'+esc(STAT[i.status]||i.status)+'</span>':'')+'</div><h3>'+esc(i.title)+'</h3></summary><div class="body">'
+ +'<h4>Навіщо</h4><p>'+esc(i.why)+'</p>'
+ +(i.steps&&i.steps.length?'<h4>Як зробити</h4><ol>'+i.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>':'')
+ +(i.check?'<h4>Як перевірити, що вийшло</h4><p>'+esc(i.check)+'</p>':'')
+ +(i.status==="done"&&i.doneNote?'<h4>Що зроблено '+fmt(i.doneDate)+'</h4><p>'+esc(i.doneNote)+'</p>':'')
+ +(i.ai?'<h4>Підказка для ШІ-помічника</h4><div class="ai">'+esc(i.ai)+'</div><button class="copy" type="button" data-ai="'+esc(i.id)+'">Скопіювати підказку</button>':'')
+ +'</div></details>';
+}
+function render(){
+ const items=DATA.items||[],q=$("#q").value.trim().toLowerCase(),sd=$("#showDone").checked;
+ const done=items.filter(i=>i.status==="done"),pct=items.length?Math.round(done.length/items.length*100):0;
+ $("#pct").textContent=pct+"% готово";
+ $("#cnt").textContent="Виконано "+done.length+" з "+items.length+", в роботі "+items.filter(i=>i.status==="doing").length;
+ $("#cake").innerHTML=cake(items);
+ const open=items.filter(i=>sd||i.status!=="done");
+ $("#cats").innerHTML=[["all","Усі теми",open.length]].concat(Object.keys(CATS).filter(k=>items.some(i=>i.cat===k)).map(k=>[k,CATS[k][0],open.filter(i=>i.cat===k).length]))
+  .map(c=>'<button class="chip" type="button" data-cat="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+esc(c[1])+' <i>'+c[2]+'</i></button>').join("");
+ const vis=open.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+ $("#cols").innerHTML=[1,2,3].map(p=>{const L=vis.filter(i=>Number(i.prio)===p).sort((a,b)=>(a.status==="doing"?-1:0)-(b.status==="doing"?-1:0));
+  return '<section class="col"><h2>'+PRIO[p][0]+' <small>'+L.length+'</small></h2><p class="hint">'+PRIO[p][1]+'</p>'+(L.length?L.map(cardHTML).join(""):'<p class="empty">Тут поки порожньо. Чудово!</p>')+'</section>'}).join("");
+ $("#doneSum").textContent="Виконані ("+done.length+")";
+ $("#doneList").innerHTML=done.length?done.map(i=>'<li><b>'+esc(i.id)+'. '+esc(i.title)+(i.doneDate?', '+fmt(i.doneDate):'')+'</b><span>'+esc(i.doneNote||"")+'</span></li>').join(""):'<li><span>Поки нічого. Перша закрита задача з\'явиться тут.</span></li>';
+}
+function start(d){DATA=d;$("#ttl").textContent=d.title||"Беклог";$("#intro").textContent=d.intro||"";$("#upd").textContent=d.updated?"Оновлено: "+fmt(d.updated):"";render()}
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".chip");if(c){cat=c.dataset.cat;render();return}
+ const b=e.target.closest(".copy");if(b){const it=DATA.items.find(i=>i.id===b.dataset.ai);try{navigator.clipboard.writeText(it.ai).then(()=>{b.textContent="Скопійовано"},()=>{b.textContent="Виділи текст вище і скопіюй"})}catch(x){b.textContent="Виділи текст вище і скопіюй"}}
+});
+$("#q").addEventListener("input",render);$("#showDone").addEventListener("change",render);
+const seed=$("#seed").textContent.trim();
+if(seed){start(JSON.parse(seed))}
+else fetch("backlog.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$("#cols").innerHTML='<p class="empty">Не вдалося завантажити backlog.json. Перевір, що файл лежить поруч і в ньому немає помилки (наприклад, зайвої коми).</p>'});
+}
+</script>
+</body>
+</html>
