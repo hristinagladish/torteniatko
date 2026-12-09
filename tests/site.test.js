@@ -243,3 +243,17 @@ test("Тортеня-наліпка з підказками є на сторін
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("макарони на сторінці «Десерти», країна для телефону, «Про нас» після «Головна»", async () => {
+  const { page, ctx, errors } = await open("#macarons");
+  assert.ok(await page.isVisible("#v-desserts #grp-mac"), "макарони показуються на сторінці десертів");
+  const nav = await page.$$eval("nav.main a", (a) => a.map((x) => x.textContent.trim()));
+  assert.deepEqual(nav.slice(0, 3), ["Головна", "Про нас", "Десерти"]);
+  assert.ok(!nav.includes("Макарони"));
+  assert.equal(await page.evaluate(() => { document.querySelector("#p").value = "0501234567"; return fullTel("#pc", "#p"); }), "+380 501234567");
+  await page.goto(page.url().split("#")[0] + "#order");
+  await page.selectOption("#pc", "48");
+  assert.equal(await page.evaluate(() => { document.querySelector("#p").value = "501234567"; return fullTel("#pc", "#p"); }), "+48 501234567");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

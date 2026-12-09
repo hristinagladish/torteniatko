@@ -369,6 +369,14 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 @media (max-width:900px){.story{grid-template-columns:1fr;gap:30px}.sph{max-width:420px;margin:0 auto}.tl{grid-template-columns:1fr 1fr;row-gap:26px}.wgal{grid-template-columns:1fr 1fr}.rvform{grid-template-columns:1fr}.rvside{display:none}}
 @media (max-width:760px){.story .facts{grid-template-columns:1fr 1fr}.rvform{padding:20px}.rvgrid{columns:1}.cherries button{width:44px;height:44px}}
 
+/* групи на сторінці «Десерти», телефон з кодом країни, календар */
+.grps{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px;position:sticky;top:var(--hh,72px);z-index:5;padding:10px 0;background:var(--bg)}
+.grps a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--soft);border-radius:999px;font:700 14px var(--sans);color:var(--ink);text-decoration:none;background:var(--surf)}
+.grps a span{font-size:12px;color:var(--mut)}.grps a.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}.grps a.cur span{color:inherit;opacity:.75}
+.grp{scroll-margin-top:140px;margin-bottom:46px}.grp .gh{margin-bottom:18px}.grp .gh p{color:var(--mut);margin-top:6px}
+.telw{display:flex;gap:8px}.telw select{flex:0 0 auto;width:min(170px,40%);font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--soft);border-radius:2px;padding:12px 8px}.telw input{flex:1;min-width:0}
+input[type=date]{cursor:pointer}
+
 /* ===== Тортеня-наліпка з підказками ===== */
 .ph-head{position:relative}
 .stk{position:absolute;right:0;bottom:-6px;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;max-width:min(360px,46%);z-index:2}
@@ -452,12 +460,11 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <a class="logo" href="#home" aria-label="Тортенятко, на головну"><span class="lg"></span></a>
    <nav class="main" id="nav" aria-label="Меню">
     <a href="#home" data-v="home">Головна</a>
+    <a href="#about" data-v="about">Про нас</a>
     <a href="#desserts" data-v="desserts">Десерти</a>
-    <a href="#macarons" data-v="macarons">Макарони</a>
     <a href="#bread" data-v="bread">Хліб</a>
     <a href="#party" data-v="party">На свято</a>
     <a href="#gallery" data-v="gallery">Галерея</a>
-    <a href="#about" data-v="about">Про нас</a>
     <a href="#contacts" data-v="contacts">Контакти</a>
     <a href="#order" data-v="order">Замовлення</a>
    </nav>
@@ -525,12 +532,11 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 
 <!-- PRODUCTS -->
 <div class="view" id="v-desserts"><div class="wrap">
- <div class="ph-head"><span class="label">Меню</span><h1>Корпусні <span class="acc">десерти</span></h1><p>Мус у формі фруктів. Продаємо поштучно: додайте потрібну кількість у кошик.</p><div class="stk" data-tips="desserts"></div></div>
- <div class="tabs" data-tabs></div><div class="grid" id="g-d"></div>
-</div></div>
-<div class="view" id="v-macarons"><div class="wrap">
- <div class="ph-head"><span class="label">Меню</span><h1><span class="acc">Макарони</span></h1><p>Усі смаки по <span data-menu="min:macarons">79</span> грн за штуку.</p><div class="stk" data-tips="macarons"></div></div>
- <div class="tabs" data-tabs></div><div class="grid" id="g-m"></div>
+ <div class="ph-head"><span class="label">Меню</span><h1>Наші <span class="acc">десерти</span></h1><p>Корпусні десерти у формі фруктів і французькі макарони. Продаємо поштучно: додайте потрібну кількість у кошик.</p><div class="stk" data-tips="desserts"></div></div>
+ <div class="tabs" data-tabs></div>
+ <nav class="grps" aria-label="Групи десертів"><a href="#desserts" data-g="grp-d">Корпусні десерти <span data-menu="count:desserts">8</span></a><a href="#macarons" data-g="grp-mac">Макарони <span data-menu="count:macarons">7</span></a></nav>
+ <section class="grp" id="grp-d" aria-labelledby="gh-d"><div class="gh"><h2 class="h2" id="gh-d">Корпусні <span class="acc">десерти</span></h2><p>Мус у формі фруктів, ягід і горіхів.</p></div><div class="grid" id="g-d"></div></section>
+ <section class="grp" id="grp-mac" aria-labelledby="gh-m"><div class="gh"><h2 class="h2" id="gh-m"><span class="acc">Макарони</span></h2><p>Усі смаки по <span data-menu="min:macarons">79</span> грн за штуку. Міксуйте сміливо!</p></div><div class="grid" id="g-m"></div></section>
 </div></div>
 <div class="view" id="v-bread"><div class="wrap">
  <div class="ph-head"><span class="label">Пекарня</span><h1><span class="acc">Хліб</span></h1><p>Увесь наш хліб бездріжджовий. Випікаємо різні сорти: від білого до житнього з журавлиною.</p><div class="stk" data-tips="bread"></div></div>
@@ -566,7 +572,6 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  </ol>
 
  <section class="sec work">
-  <span class="label">За роботою</span><h2 class="h2">Мар’яна <span class="acc">на кухні</span></h2>
   <div class="wgal">
    <figure><img src="img/maryana-cake.webp" alt="Мар’яна з тортом, прикрашеним ягодами й макаронами" loading="lazy"></figure>
    <figure><img src="img/maryana-piping.webp" alt="Мар’яна прикрашає десерти кремом" loading="lazy"></figure>
@@ -635,7 +640,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <h2 class="h2" style="margin-bottom:22px">Запит на <span class="acc">свято</span></h2>
    <div class="hp" aria-hidden="true"><label for="rweb">Не заповнюйте це поле</label><input id="rweb" type="text" tabindex="-1" autocomplete="off"></div>
    <div><label for="rn">Ім’я *</label><input id="rn" type="text" autocomplete="name" required></div>
-   <div><label for="rp">Телефон *</label><input id="rp" type="tel" autocomplete="tel" placeholder="+380" required></div>
+   <div><label for="rp">Телефон *</label><div class="telw"><select id="rpc" class="cc" aria-label="Країна (код номера)" autocomplete="tel-country-code"><option value="380">🇺🇦 +380 Україна</option><option value="48">🇵🇱 +48 Польща</option><option value="49">🇩🇪 +49 Німеччина</option><option value="420">🇨🇿 +420 Чехія</option><option value="421">🇸🇰 +421 Словаччина</option><option value="36">🇭🇺 +36 Угорщина</option><option value="40">🇷🇴 +40 Румунія</option><option value="373">🇲🇩 +373 Молдова</option><option value="370">🇱🇹 +370 Литва</option><option value="371">🇱🇻 +371 Латвія</option><option value="372">🇪🇪 +372 Естонія</option><option value="43">🇦🇹 +43 Австрія</option><option value="41">🇨🇭 +41 Швейцарія</option><option value="39">🇮🇹 +39 Італія</option><option value="34">🇪🇸 +34 Іспанія</option><option value="351">🇵🇹 +351 Португалія</option><option value="33">🇫🇷 +33 Франція</option><option value="32">🇧🇪 +32 Бельгія</option><option value="31">🇳🇱 +31 Нідерланди</option><option value="44">🇬🇧 +44 Велика Британія</option><option value="353">🇮🇪 +353 Ірландія</option><option value="45">🇩🇰 +45 Данія</option><option value="46">🇸🇪 +46 Швеція</option><option value="47">🇳🇴 +47 Норвегія</option><option value="358">🇫🇮 +358 Фінляндія</option><option value="995">🇬🇪 +995 Грузія</option><option value="90">🇹🇷 +90 Туреччина</option><option value="972">🇮🇱 +972 Ізраїль</option><option value="1">🇺🇸 +1 США / Канада</option></select><input id="rp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="50 123 45 67" required></div></div>
    <div><label for="rd">Дата свята *</label><input id="rd" type="date" required></div>
    <div><span class="lab" id="rwl">Що хочете замовити? *</span><div class="how pw" role="radiogroup" aria-labelledby="rwl">
     <label class="agree"><input type="radio" name="rw" value="Набір десертів"> <span>Набір десертів</span></label>
@@ -664,7 +669,7 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
    <form id="f" novalidate>
     <div class="hp" aria-hidden="true"><label for="website">Не заповнюйте це поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div><label for="n">Ім’я *</label><input id="n" type="text" autocomplete="name" required></div>
-    <div><label for="p">Телефон *</label><input id="p" type="tel" autocomplete="tel" placeholder="+380" required></div>
+    <div><label for="p">Телефон *</label><div class="telw"><select id="pc" class="cc" aria-label="Країна (код номера)" autocomplete="tel-country-code"><option value="380">🇺🇦 +380 Україна</option><option value="48">🇵🇱 +48 Польща</option><option value="49">🇩🇪 +49 Німеччина</option><option value="420">🇨🇿 +420 Чехія</option><option value="421">🇸🇰 +421 Словаччина</option><option value="36">🇭🇺 +36 Угорщина</option><option value="40">🇷🇴 +40 Румунія</option><option value="373">🇲🇩 +373 Молдова</option><option value="370">🇱🇹 +370 Литва</option><option value="371">🇱🇻 +371 Латвія</option><option value="372">🇪🇪 +372 Естонія</option><option value="43">🇦🇹 +43 Австрія</option><option value="41">🇨🇭 +41 Швейцарія</option><option value="39">🇮🇹 +39 Італія</option><option value="34">🇪🇸 +34 Іспанія</option><option value="351">🇵🇹 +351 Португалія</option><option value="33">🇫🇷 +33 Франція</option><option value="32">🇧🇪 +32 Бельгія</option><option value="31">🇳🇱 +31 Нідерланди</option><option value="44">🇬🇧 +44 Велика Британія</option><option value="353">🇮🇪 +353 Ірландія</option><option value="45">🇩🇰 +45 Данія</option><option value="46">🇸🇪 +46 Швеція</option><option value="47">🇳🇴 +47 Норвегія</option><option value="358">🇫🇮 +358 Фінляндія</option><option value="995">🇬🇪 +995 Грузія</option><option value="90">🇹🇷 +90 Туреччина</option><option value="972">🇮🇱 +972 Ізраїль</option><option value="1">🇺🇸 +1 США / Канада</option></select><input id="p" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="50 123 45 67" required></div></div>
     <div><label for="d">Дата отримання *</label><input id="d" type="date" required></div>
     <div><span class="lab" id="tl">Час отримання *</span><div class="times" id="times" role="radiogroup" aria-labelledby="tl"></div></div>
     <div><label for="c">Коментар</label><textarea id="c" rows="3" placeholder="Побажання, зручний спосіб зв’язку"></textarea></div>
@@ -683,8 +688,8 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <footer><div class="wrap">
  <div class="cols">
   <div><span class="lg"></span><p>Сімейна кондитерська й виробництво.<br>вул. Б. Хмельницького, 68, м. Стрий</p></div>
-  <div><h3>Меню</h3><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#party">На свято</a><a href="#gallery">Галерея</a></div>
-  <div><h3>Інформація</h3><a href="#about">Про нас</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
+  <div><h3>Меню</h3><a href="#about">Про нас</a><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#party">На свято</a><a href="#gallery">Галерея</a></div>
+  <div><h3>Інформація</h3><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
   <div><h3>Соцмережі</h3><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
@@ -725,8 +730,9 @@ $("#g-d").innerHTML=MENU.desserts.map(function(x){return card(x.id,IMG(x.img),x.
 $("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
 $("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
 $("#hits").innerHTML=["grusha","mango","laym"].map(function(id){var x=ITEMS[id];return [id,x.name,x.price+" грн"]}).map(function(x){return '<a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="'+IMG(x[0])+'" alt="Десерт '+x[1]+'"></div><h3>'+x[1]+'</h3><div class="sub">'+x[2]+'</div></a>'}).join("");
-var TABS='<a href="#desserts" data-v="desserts">Десерти</a><a href="#macarons" data-v="macarons">Макарони</a><a href="#bread" data-v="bread">Хліб</a>';
+var TABS='<a href="#desserts" data-v="desserts">Десерти й макарони</a><a href="#bread" data-v="bread">Хліб</a>';
 document.querySelectorAll("[data-tabs]").forEach(function(t){t.innerHTML=TABS});
+document.querySelectorAll(".grps a").forEach(function(a){a.addEventListener("click",function(e){if(location.hash===a.getAttribute("href")){e.preventDefault();if(a.dataset.g==="grp-d")scrollTo({top:0,behavior:"smooth"});else document.getElementById(a.dataset.g).scrollIntoView({behavior:"smooth"})}})});
 
 function lines(){return Object.keys(Q).filter(function(k){return Q[k]>0}).map(function(k){return {id:k,n:ITEMS[k].name,q:Q[k],p:ITEMS[k].price,img:ITEMS[k].img}})}
 function total(){var t=0;lines().forEach(function(l){t+=l.p*l.q});return t}
@@ -770,6 +776,12 @@ addEventListener("scroll",function(){$("header").classList.toggle("sc",scrollY>4
 
 /* order form */
 var tm=$("#times"),th="";for(var h=9;h<=20;h++)["00","30"].forEach(function(m){var v=h+":"+m;th+='<input type="radio" name="t" id="t'+h+m+'" value="'+v+'" data-min="'+(h*60+Number(m))+'"><label for="t'+h+m+'">'+v+'</label>'});tm.insertAdjacentHTML("afterend",'<p class="hint" id="tnote" hidden></p>');tm.innerHTML=th;
+/* телефон: країна + номер; дата: одразу відкрити календар */
+function fullTel(c,i){var v=$(i).value.trim();if(!v)return "";if(/^\+/.test(v))return v;v=v.replace(/^0+/,"");return "+"+$(c).value+" "+v}
+document.querySelectorAll("select.cc").forEach(function(sel){var inp=sel.parentNode.querySelector("input");
+ sel.addEventListener("change",function(){inp.placeholder=sel.value==="380"?"50 123 45 67":"123 456 789";inp.focus()});
+ inp.addEventListener("input",function(){var m=inp.value.match(/^\+(\d{1,3})/);if(!m)return;for(var k=3;k>0;k--){var o=sel.querySelector('option[value="'+m[1].slice(0,k)+'"]');if(o&&inp.value.replace(/\D/g,"").length>=k){sel.value=o.value;break}}})});
+document.querySelectorAll('input[type=date]').forEach(function(d){function op(){try{d.showPicker()}catch(x){}}d.addEventListener("click",op);d.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();op()}})});
 var di=$("#d"),z=function(n){return String(n).padStart(2,"0")};
 /* O1: київський час; на сьогодні не можна вибрати час, що вже минув (+1 година на приготування) */
 function kyivNow(){var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=x.value});return {date:o.year+"-"+o.month+"-"+o.day,min:Number(o.hour)*60+Number(o.minute)}}
@@ -777,7 +789,7 @@ function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;
  document.querySelectorAll('#times input').forEach(function(r){var off=today&&Number(r.dataset.min)<k.min+60;r.disabled=off;if(off&&r.checked)r.checked=false;if(!off)left++});
  var n=$("#tnote");if(today&&!left){n.hidden=false;n.textContent="На сьогодні вільного часу вже немає: оберіть, будь ласка, завтрашню чи іншу дату."}else if(today){n.hidden=false;n.textContent="На сьогодні можна обрати час щонайменше за годину від зараз: нам треба встигнути все приготувати."}else n.hidden=true}
 di.addEventListener("change",slots);di.addEventListener("input",slots);slots();setInterval(slots,60000);
-$("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=$("#p").value.trim(),d=di.value,t=document.querySelector('input[name=t]:checked');
+$("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=fullTel("#pc","#p"),d=di.value,t=document.querySelector('input[name=t]:checked');
  if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5)return er.textContent="Вкажіть адресу, куди відправити таксі.";er.textContent="";
  var tot=total();if(tot>1000)return er.textContent="Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
  var cm=$("#c").value.trim();
@@ -789,7 +801,7 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
 document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListener("change",function(){$("#taxiw").hidden=r.value!=="taxi"||!r.checked})});
 /* I1: запит на свято */
 (function(){var f=$("#rf"),er=$("#rerr"),rd=$("#rd");rd.min=kyivNow().date;
- f.addEventListener("submit",function(e){e.preventDefault();var n=$("#rn").value.trim(),p=$("#rp").value.trim(),d=rd.value,w=document.querySelector("input[name=rw]:checked"),wi=$("#rwish").value.trim();
+ f.addEventListener("submit",function(e){e.preventDefault();var n=$("#rn").value.trim(),p=fullTel("#rpc","#rp"),d=rd.value,w=document.querySelector("input[name=rw]:checked"),wi=$("#rwish").value.trim();
   if(n.length<2)return er.textContent="Вкажіть ім’я.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: мінімум 10 цифр.";if(!d||d<kyivNow().date)return er.textContent="Оберіть дату свята.";if(!w)return er.textContent="Оберіть, що хочете замовити.";if(wi.length<5)return er.textContent="Розкажіть коротко про побажання.";
   er.textContent="Надсилаємо…";
   fetch(REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:p,date:d,what:w.value,guests:$("#rg").value.trim(),wishes:wi,website:$("#rweb").value})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){er.textContent="Дякуємо! Запит надіслано. Ми зателефонуємо вам, щоб узгодити деталі й ціну.";f.reset()}).catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також написати нам в Instagram або Facebook."})})})();
@@ -823,11 +835,13 @@ document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
 
 /* router */
-var TT={about:"Про нас і відгуки",party:"Смаколики на свято",desserts:"Корпусні десерти",macarons:"Макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
-function route(){var h=(location.hash||"#home").slice(1);if(!document.getElementById("v-"+h))h="home";
+var TT={about:"Про нас і відгуки",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
+function route(){var h=(location.hash||"#home").slice(1),sub=null;if(h==="macarons"){h="desserts";sub="grp-mac"}if(!document.getElementById("v-"+h))h="home";
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
  document.querySelectorAll("nav.main a,.tabs a").forEach(function(a){a.classList.toggle("cur",a.dataset.v===h)});
- document.title=(TT[h]?TT[h]+" — ":"")+"Тортенятко — кондитерська та пекарня у Стрию";scrollTo(0,0)}
+ document.title=(TT[h]?TT[h]+" — ":"")+"Тортенятко — кондитерська та пекарня у Стрию";
+ document.querySelectorAll(".grps a").forEach(function(a){a.classList.toggle("cur",a.dataset.g===(sub||"grp-d"))});
+ if(sub){var g=document.getElementById(sub);setTimeout(function(){g.scrollIntoView({block:"start"})},0)}else scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 
 /* mascot Тортеня */
@@ -903,8 +917,7 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
 var TIPS={
  home:["Псст! Груша — наш хіт. Спробуй, поки не розібрали 😉","Не знаєш, що обрати? Почни з манго: воно як літо 🥭","Натисни на мене ще раз, у мене багато порад!"],
  steps:["Замовити легко: 4 кроки, і смаколик твій!","Кошик пам’ятає товари, навіть якщо закриєш сторінку 🛒","Потрібно більше, ніж на 1000 грн? Загляни на сторінку «На свято» 🎉"],
- desserts:["Натисни «+», і десерт полетить у кошик!","Груша, манго, лайм… Збери цілий фруктовий кошик 🍐","Ціни на картках остаточні, без сюрпризів 😊"],
- macarons:["Порада: візьми кілька різних смаків, так цікавіше!","Ферреро Роше — мій улюблений. Тільки нікому не кажи 🤫","Усі макарони по однаковій ціні, тож міксуй сміливо"],
+ desserts:["Натисни «+», і десерт полетить у кошик!","Груша, манго, лайм… Збери цілий фруктовий кошик 🍐","Гортай нижче: там макарони! Візьми кілька різних смаків 😉","Ферреро Роше — мій улюблений макарон. Тільки нікому не кажи 🤫"],
  bread:["Увесь наш хліб без дріжджів!","Фромаж із сиром і цибулею найсмачніший ще теплим 🧀","На сніданок спробуй Фітнес з морквою 🥕"],
  party:["Плануєш свято? Залиш запит заздалегідь, і ми все встигнемо 🎉","У полі «Побажання» напиши кольори й смаки: врахуємо!","Це лише запит: платити нічого не треба"],
  gallery:["Натисни на фото, щоб роздивитися ближче 🔍","Стрілками ← → можна гортати фото","Усе на цих фото ми спекли самі!"],
