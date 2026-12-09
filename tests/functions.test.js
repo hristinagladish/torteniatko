@@ -140,3 +140,22 @@ test("I1: запит без телефону, з минулою датою чи 
   assert.equal((await res(call(request, { ...base, website: "spam" }))).status, 200);
   assert.equal(sent.length, 0);
 });
+
+const review = require("../netlify/functions/review.js");
+
+test("I2: відгук із сайту йде в Telegram на перевірку", async () => {
+  const r = await res(call(review, { name: "Оля", stars: 4, likes: ["Хліб", "щось чуже"], text: "Дуже смачний хліб фромаж!" }));
+  assert.equal(r.status, 200);
+  assert.match(sent[0].body.text, /на перевірку/);
+  assert.match(sent[0].body.text, /🍒🍒🍒🍒🤍/);
+  assert.match(sent[0].body.text, /Сподобалось: Хліб$/m);
+});
+
+test("I2: відгук без оцінки, закороткий, від бота чи чужого сайту не надсилається", async () => {
+  const ok = { name: "Оля", stars: 5, text: "Дуже смачно і затишно" };
+  assert.equal((await res(call(review, { ...ok, stars: 7 }))).status, 400);
+  assert.equal((await res(call(review, { ...ok, text: "ок" }))).status, 400);
+  assert.equal((await res(call(review, { ...ok, website: "spam" }))).status, 200);
+  assert.equal((await res(call(review, ok, "https://evil.example"))).status, 403);
+  assert.equal(sent.length, 0);
+});

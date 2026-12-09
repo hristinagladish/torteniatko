@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1
 /* header */
 .topnote{background:var(--acc);color:var(--accink);text-align:center;font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:8px 16px}
 header{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 2px 14px rgba(60,35,20,.07)}
-.top{display:flex;align-items:center;gap:34px;height:68px;position:relative}
+.top{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);height:68px;position:relative}
 .logo{flex:none;position:relative;z-index:2;align-self:flex-start;width:190px;height:104px;margin-bottom:-36px;display:grid;place-items:center;background:var(--acc);padding:12px 16px 26px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 190 104%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H190V86Q160 104 120 94Q95 88 70 96Q35 106 0 92Z%27/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 190 104%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H190V86Q160 104 120 94Q95 88 70 96Q35 106 0 92Z%27/%3E%3C/svg%3E") center/100% 100%;transition:height .3s,margin .3s,background .3s,padding .3s}
 .logo .lg{background:#FBF3E8;width:100%;height:100%;-webkit-mask-position:center;mask-position:center}
 header.sc .logo{height:68px;margin-bottom:0;padding:10px 0;background:transparent}header.sc .logo .lg{background:var(--acc)}
@@ -57,7 +57,7 @@ header.sc .logo{height:68px;margin-bottom:0;padding:10px 0;background:transparen
 .ib svg{width:20px;height:20px}
 .cnt{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:#fff;font:800 11px/19px var(--sans);text-align:center;padding:0 5px}
 .cnt[hidden]{display:none}
-nav.main{display:flex;gap:22px;white-space:nowrap;font:500 12px var(--head);letter-spacing:.06em;text-transform:uppercase}
+nav.main{display:flex;gap:clamp(12px,1.4vw,22px);white-space:nowrap;font:500 12px var(--head);letter-spacing:.06em;text-transform:uppercase}
 nav.main a{text-decoration:none;padding:11px 0;border-bottom:2px solid transparent}
 nav.main a:hover{color:var(--gold)}
 nav.main a.cur{border-color:var(--gold)}
@@ -324,6 +324,53 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
  .ft1,.ft2,.ft3{margin:0 0 0 26px}
  .feats>div{padding-right:16px}
 }
+/* ===== Про нас: історія, команда, відгуки ===== */
+.bday{display:inline-block;margin-top:14px!important;background:var(--acc);color:var(--accink)!important;border-radius:30px;padding:8px 16px;font-weight:800}
+.bday:empty{display:none}
+.story{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:40px 0 20px}
+.sph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:220px 220px 8px 8px;box-shadow:0 20px 50px rgba(60,35,20,.18)}
+.stx p{color:var(--mut);line-height:1.75}.stx b{color:var(--ink)}
+.story .facts{margin-top:26px;gap:18px}.story .facts b{font-size:clamp(24px,2.3vw,32px);white-space:nowrap}
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--soft)}
+.tl li{position:relative;padding:34px 18px 0 0;color:var(--mut);font-size:15px}
+.tl li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl span{display:block;font:italic 500 19px var(--serif);color:var(--gtxt)}.tl b{display:block;color:var(--ink);font:500 21px var(--serif);margin:2px 0 4px}
+.wgal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wgal figure{margin:0}.wgal img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}
+.wgal figcaption{margin-top:10px;font:italic 400 17px var(--serif);color:var(--mut)}
+.rv{background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
+.rvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.rvsum{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--bg);border-radius:16px;padding:14px 20px;box-shadow:0 6px 20px rgba(60,35,20,.08);margin-bottom:34px}
+.rvsum b{font:500 46px/1 var(--serif);color:var(--ink)}.rvsum small{display:block;color:var(--mut);font-size:14px}.rvsum u{font-weight:700;color:var(--gtxt)}
+.chs{display:inline-flex;gap:2px;vertical-align:middle}.chs svg{width:20px;height:20px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chipsrow button{border:1px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:20px;padding:8px 14px;min-height:40px;font:700 14px var(--sans);cursor:pointer}
+.chipsrow button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.chipsrow button i{font-style:normal;opacity:.6;margin-left:4px}
+.rvgrid{columns:3 280px;column-gap:18px}
+.rvc{break-inside:avoid;background:var(--bg);border-radius:14px;padding:20px 20px 16px;margin:0 0 18px;box-shadow:0 4px 16px rgba(60,35,20,.06);position:relative}
+.rvc::before{content:"“";position:absolute;right:16px;top:-6px;font:400 70px/1 var(--serif);color:var(--soft)}
+.rvc p{margin:10px 0 14px;line-height:1.6}
+.rvc footer{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;color:var(--mut);padding:0;font-size:14px;border:0}
+.rvc footer b{color:var(--ink);font-weight:800}.src{font-size:12px;border:1px solid var(--soft);border-radius:10px;padding:2px 8px}
+.rvform{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:start;margin-top:30px;background:var(--bg);border-radius:18px;padding:30px}
+#rvf{display:grid;gap:18px}
+.cherries{display:flex;gap:6px}
+.cherries button{width:48px;height:48px;border:0;background:none;padding:2px;cursor:pointer;transition:transform .15s}
+.cherries button svg{width:100%;height:100%}
+.cherries button:hover,.cherries button:focus-visible{transform:scale(1.15) rotate(-8deg)}
+.cherries button .cf{fill:var(--soft)}.cherries button.on .cf{fill:#D93E4C}
+.mood{display:flex;align-items:center;gap:12px;margin-top:8px;min-height:64px}
+.mz2{width:64px;flex:none}.mz2 svg{width:64px;height:64px;display:block}
+.mood p{margin:0;background:var(--cream);border-radius:14px;padding:10px 14px;font-weight:600}
+.mz2.dance{animation:dance .6s ease-in-out 3}@keyframes dance{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateY(-4px)}75%{transform:rotate(12deg) translateY(-4px)}}
+.mz2.sad{filter:saturate(.6)}
+.rvside{text-align:center}.rvside img{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 14px}
+.rvside p{font:italic 400 20px/1.45 var(--serif);margin:0 0 6px}.rvside span{color:var(--mut);font-weight:700}
+@media (max-width:900px){.story{grid-template-columns:1fr;gap:30px}.sph{max-width:420px;margin:0 auto}.tl{grid-template-columns:1fr 1fr;row-gap:26px}.wgal{grid-template-columns:1fr 1fr}.rvform{grid-template-columns:1fr}.rvside{display:none}}
+@media (max-width:760px){.story .facts{grid-template-columns:1fr 1fr}.rvform{padding:20px}.rvgrid{columns:1}.cherries button{width:44px;height:44px}}
+
 .view{display:none}.view.on{display:block;animation:fade .35s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
@@ -484,13 +531,62 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 
 <!-- ABOUT -->
 <div class="view" id="v-about"><div class="wrap">
- <div class="ph-head"><span class="label">Про нас</span><h1>Сімейна <span class="acc">кондитерська</span></h1></div>
- <div class="about sec" style="padding-top:34px">
-  <div><p>«Тортенятко» — сімейна кондитерська й власне виробництво у Стрию. Ми готуємо корпусні десерти у формі фруктів, макарони та хліб різних сортів.</p><p>Усе виготовляємо самі, а замовлення можна оформити просто на сайті.</p>
-   <div class="facts" style="margin:30px 0"><div><b data-menu="count:desserts">8</b>десертів</div><div><b data-menu="count:macarons">7</b>смаків макаронів</div><div><b data-menu="count:bread">8</b>сортів хліба</div><div><b>9–21</b>щодня</div></div>
-   <a class="btn" href="#desserts">Наше меню</a></div>
-  <img src="img/hero.webp" alt="Тортенятко, сімейна кондитерська" loading="lazy">
- </div>
+ <div class="ph-head"><span class="label">Про нас</span><h1>Сімейна <span class="acc">кондитерська</span></h1><p class="bday" id="bday"></p></div>
+
+ <section class="story">
+  <div class="sph"><img src="img/owners.webp" alt="Мар’яна і Микола Гладиш, засновники «Тортенятка»" loading="lazy"></div>
+  <div class="stx">
+   <span class="label">Наша історія</span>
+   <h2 class="h2">Мар’яна і Микола <span class="acc">Гладиш</span></h2>
+   <p>«Тортенятко» відкрили Мар’яна і Микола Гладиш <b>12 грудня 2021 року</b> у Стрию. Це сімейна справа: усе, від корпусних десертів у формі фруктів до бездріжджового хліба, готуємо самі, у власному виробництві.</p>
+   <p>Мар’яна — кондитерка з <b>13-річним досвідом</b>. За ці роки вона виготовила <b>понад 20 000 тортів</b> для днів народження, весіль, хрестин і звичайних родинних вечорів.</p>
+   <div class="facts"><div><b>20 000+</b>тортів зробила Мар’яна</div><div><b>13</b>років досвіду</div><div><b>2021</b>рік, коли відкрилось «Тортенятко»</div><div><b id="f-all">23</b>смаколики в меню щодня</div></div>
+  </div>
+ </section>
+
+ <ol class="tl" aria-label="Історія «Тортенятка»">
+  <li><span>13 років тому</span><b>Перші торти</b>Мар’яна починає пекти й вчитися кондитерської справи.</li>
+  <li><span>20 000+</span><b>Тисячі тортів</b>На свята, весілля й дні народження.</li>
+  <li><span>12.12.2021</span><b>Відкриття</b>Сімейна кондитерська «Тортенятко» з’являється у Стрию.</li>
+  <li><span>Сьогодні</span><b>Тортенятко онлайн</b>Десерти, макарони, бездріжджовий хліб і замовлення на сайті.</li>
+ </ol>
+
+ <section class="sec work">
+  <span class="label">За роботою</span><h2 class="h2">Мар’яна <span class="acc">на кухні</span></h2>
+  <div class="wgal">
+   <figure><img src="img/maryana-cake.webp" alt="Мар’яна з тортом, прикрашеним ягодами й макаронами" loading="lazy"><figcaption>Торт з ягодами й макаронами</figcaption></figure>
+   <figure><img src="img/maryana-piping.webp" alt="Мар’яна прикрашає десерти кремом" loading="lazy"><figcaption>Крем у кожну деталь</figcaption></figure>
+   <figure><img src="img/maryana-macaron.webp" alt="Мар’яна з макаронами в руках" loading="lazy"><figcaption>Макарон замість монокля 😉</figcaption></figure>
+   <figure><img src="img/maryana-spatula.webp" alt="Мар’яна з кондитерськими лопатками" loading="lazy"><figcaption>Улюблені інструменти</figcaption></figure>
+  </div>
+ </section>
+
+ <section class="sec rv" id="reviews">
+  <div class="rvhead">
+   <div><span class="label">Відгуки</span><h2 class="h2">Що кажуть <span class="acc">гості</span></h2></div>
+   <a class="rvsum" id="rvsum" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="chipsrow" id="rvchips" aria-label="Що найбільше люблять гості"></div>
+  <div class="rvgrid" id="rvgrid"></div>
+
+  <div class="rvform">
+   <form id="rvf" novalidate>
+    <h3 class="h2" style="font-size:clamp(26px,3vw,36px);margin-bottom:6px">Поділіться <span class="acc">враженнями</span></h3>
+    <p class="hint">Щоб на сайті не було спаму, відгуки з’являються після того, як ми їх прочитаємо.</p>
+    <div class="hp" aria-hidden="true"><label for="rvweb">Не заповнюйте це поле</label><input id="rvweb" type="text" tabindex="-1" autocomplete="off"></div>
+    <div><label for="rvn">Ваше ім’я *</label><input id="rvn" type="text" autocomplete="given-name" maxlength="40" required></div>
+    <div><span class="lab" id="rvsl">Оцінка *</span>
+     <div class="cherries" id="cherries" role="radiogroup" aria-labelledby="rvsl"></div>
+     <div class="mood"><span class="mz2" id="mz2"></span><p id="moodt">Оціни нас вишеньками! 🍒</p></div>
+    </div>
+    <div><span class="lab">Що сподобалось найбільше?</span><div class="chipsrow pick2" id="likes"></div></div>
+    <div><label for="rvt">Ваш відгук *</label><textarea id="rvt" rows="4" maxlength="800" placeholder="Що куштували, як вам атмосфера, що порадите іншим"></textarea></div>
+    <div><button class="btn" type="submit">Надіслати відгук</button></div>
+    <p class="hint" id="rverr" role="alert"></p>
+   </form>
+   <aside class="rvside"><img src="img/maryana-portrait.webp" alt="Мар’яна Гладиш" loading="lazy"><p>«Кожен ваш відгук ми читаємо всією родиною. Дякуємо, що ви з нами!»</p><span>Мар’яна і Микола</span></aside>
+  </div>
+ </section>
 </div></div>
 
 <!-- CONTACTS -->
@@ -595,11 +691,12 @@ footer a{display:block;text-decoration:none;padding:3px 0;opacity:.85;font-size:
 <button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
 <script src="menu.js"></script>
+<script src="reviews.js"></script>
 <script>
 /* ТИМЧАСОВО: поки основна публікація Netlify на паузі (скінчились кредити), сервер працює з попереднього перегляду чорнового PR #5 (гілка api, див. PREVIEW.md).
    Коли Netlify відновиться і опублікує main, поверни адресу https://tortenyatko.netlify.app (задача P4 у беклозі). */
 var API="https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/";
-var ORDER_URL=API+"order",AI_URL=API+"ask",FB_URL=API+"feedback",REQ_URL=API+"request";
+var ORDER_URL=API+"order",AI_URL=API+"ask",FB_URL=API+"feedback",REQ_URL=API+"request",REV_URL=API+"review";
 var IMG=function(k,e){return "img/"+k+"."+(e||"webp")};
 var D=MENU.desserts.map(function(x){return [x.id,x.name,x.price,x.img]});
 var M=MENU.macarons.map(function(x){return [x.id,x.name,x.img,x.desc,x.price]});
@@ -712,7 +809,7 @@ document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
 
 /* router */
-var TT={party:"Смаколики на свято",desserts:"Корпусні десерти",macarons:"Макарони",bread:"Хліб",gallery:"Галерея",about:"Про нас",contacts:"Контакти",order:"Замовлення"};
+var TT={about:"Про нас і відгуки",party:"Смаколики на свято",desserts:"Корпусні десерти",macarons:"Макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
 function route(){var h=(location.hash||"#home").slice(1);if(!document.getElementById("v-"+h))h="home";
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
  document.querySelectorAll("nav.main a,.tabs a").forEach(function(a){a.classList.toggle("cur",a.dataset.v===h)});
@@ -750,10 +847,47 @@ function mascot(mode,vb){ // mode: 'wave' | 'point'
 }
 document.querySelectorAll("[data-mb]").forEach(function(e){e.innerHTML=mascot("wave")});
 document.querySelectorAll(".av[data-m]").forEach(function(e){e.innerHTML=mascot(e.dataset.m,"6 2 124 124")});
+/* ===== Про нас: день народження, відгуки, форма з вишеньками ===== */
+(function(){
+ var k=kyivNow(),y=Number(k.date.slice(0,4)),md=k.date.slice(5),age=y-2021-(md<"12-12"?1:0),b=$("#bday");
+ if(md==="12-12")b.textContent="🎂 Сьогодні нам "+(y-2021)+" років! Дякуємо, що ви з нами";
+ else if(md>="11-25"&&md<"12-12")b.textContent="🎂 12 грудня «Тортеняткові» виповнюється "+(y-2021)+" років!";
+ else if(age>0)b.textContent="🎂 Нам уже "+age+(age<5?" роки":" років")+": з 12 грудня 2021";
+ $("#f-all").textContent=MENU.all().length;
+})();
+function cherry(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.5 2 3.5 3 6 3M12 3c-1 3-3 6-5 8M12 3c1 3 2.5 6 4.5 8" stroke="#5B7B3A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle class="cf" cx="7.5" cy="15.5" r="5" fill="'+(on?"#D93E4C":"#E9D6BE")+'"/><circle class="cf" cx="16.5" cy="15.5" r="5" fill="'+(on?"#D93E4C":"#E9D6BE")+'"/><circle cx="6" cy="14" r="1.3" fill="#fff" opacity=".7"/><circle cx="15" cy="14" r="1.3" fill="#fff" opacity=".7"/></svg>'}
+function cherries(n){var h='<span class="chs" role="img" aria-label="'+n+' з 5">';for(var i=1;i<=5;i++)h+=cherry(i<=Math.round(n));return h+'</span>'}
+(function(){var R=REVIEWS,flt="",esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var sm=$("#rvsum");sm.href=R.google.url;sm.innerHTML='<b>'+String(R.google.rating).replace(".",",")+'</b><span>'+cherries(R.google.rating)+'<small>'+R.google.count+' відгуків на Google Картах</small><u>Читати всі на Google →</u></span>';
+ var cnt={};R.list.forEach(function(r){(r.likes||[]).forEach(function(l){cnt[l]=(cnt[l]||0)+1})});
+ var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,7);
+ function chips(){$("#rvchips").innerHTML='<button type="button" data-l="" aria-pressed="'+(!flt)+'">Усі <i>'+R.list.length+'</i></button>'+top.map(function(l){return '<button type="button" data-l="'+esc(l)+'" aria-pressed="'+(flt===l)+'">'+esc(l)+' <i>'+cnt[l]+'</i></button>'}).join("")}
+ function grid(){$("#rvgrid").innerHTML=R.list.filter(function(r){return !flt||(r.likes||[]).indexOf(flt)>-1}).map(function(r){return '<article class="rvc">'+cherries(r.stars)+'<p>'+esc(r.text)+'</p><footer><b>'+esc(r.name)+'</b><span class="src">'+(r.src==="Google"?"Google Карти":"Відгук на сайті")+'</span></footer></article>'}).join("")}
+ $("#rvchips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;flt=b.dataset.l;chips();grid()});
+ chips();grid();
+ /* форма */
+ var st=0,ch=$("#cherries"),MOOD=["Оціни нас вишеньками! 🍒","Ой… Мені дуже прикро. Розкажіть, що пішло не так, і ми обов’язково виправимо.","Хм, є над чим попрацювати. Що нам покращити?","Непогано! А що зробило б нас ще смачнішими?","Ура, майже ідеально! Чого бракує до п’ятої вишеньки?","Йухууу! Тортеня танцює від радості! 💃"];
+ for(var i=1;i<=5;i++)ch.insertAdjacentHTML("beforeend",'<button type="button" role="radio" aria-checked="false" aria-label="'+i+' з 5" data-v="'+i+'">'+cherry(false)+'</button>');
+ var mz=$("#mz2");mz.innerHTML=mascot("wave","6 2 124 124");
+ function setSt(v){st=v;ch.querySelectorAll("button").forEach(function(b){var on=Number(b.dataset.v)<=v;b.classList.toggle("on",on);b.setAttribute("aria-checked",Number(b.dataset.v)===v);b.querySelectorAll(".cf").forEach(function(c){c.setAttribute("fill",on?"#D93E4C":"#E9D6BE")})});
+  $("#moodt").textContent=MOOD[v];mz.classList.remove("dance","sad");void mz.offsetWidth;if(v===5)mz.classList.add("dance");if(v&&v<3)mz.classList.add("sad")}
+ ch.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setSt(Number(b.dataset.v))});
+ ch.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault();setSt(Math.min(5,st+1));ch.querySelectorAll("button")[st-1].focus()}if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault();setSt(Math.max(1,st-1));ch.querySelectorAll("button")[st-1].focus()}});
+ var LK=["Десерти","Макарони","Хліб","Торти","Кава","Атмосфера","Персонал","Тортеня"];
+ $("#likes").innerHTML=LK.map(function(l){return '<button type="button" aria-pressed="false" data-l="'+l+'">'+l+'</button>'}).join("");
+ $("#likes").addEventListener("click",function(e){var b=e.target.closest("button");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+ $("#rvf").addEventListener("submit",function(e){e.preventDefault();var er=$("#rverr"),n=$("#rvn").value.trim(),t=$("#rvt").value.trim();
+  if(n.length<2)return er.textContent="Вкажіть, будь ласка, ваше ім’я.";if(!st)return er.textContent="Поставте оцінку від 1 до 5 вишеньок.";if(t.length<10)return er.textContent="Напишіть кілька слів про свої враження (хоча б 10 букв).";
+  var likes=[].map.call(document.querySelectorAll('#likes button[aria-pressed=true]'),function(b){return b.dataset.l});er.textContent="Надсилаємо…";
+  fetch(REV_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,stars:st,likes:likes,text:t,website:$("#rvweb").value})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})})
+   .then(function(){er.textContent="Дякуємо! Відгук надіслано на перевірку: він з’явиться тут, щойно ми його прочитаємо. 🍒";$("#rvf").reset();setSt(0);document.querySelectorAll('#likes button').forEach(function(b){b.setAttribute("aria-pressed","false")})})
+   .catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також залишити відгук на Google Картах."})});
+})();
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
 function faq(q){q=q.toLowerCase();
 if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Працюємо щодня, Пн–Нд, з 9:00 до 21:00. Заходьте по смаколики без запису 😉";
+if(/власник|засн|хто ви|історі|скільки рок|мар.ян|микол|гладиш|відкри/.test(q))return "«Тортенятко» відкрили Мар’яна і Микола Гладиш 12 грудня 2021 року у Стрию. Мар’яна — кондитерка з 13-річним досвідом, вона зробила понад 20 000 тортів! 🎂";
 if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Порада від Тортеняти: скибочка зранку, а ввечері макарон для настрою 😄";
 if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Моя солодка порада дня: Груша, Манго чи Лайм. Виглядають як справжні фрукти, а на смак як свято 🍐🥭 До кави візьміть макарон, хоча б один. А на сніданок раджу бездріжджовий хліб Фітнес з морквою.";
 if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Шукайте нас тут: вул. Б. Хмельницького, 68, м. Стрий. Смаколики видаємо без черги 🧁";
