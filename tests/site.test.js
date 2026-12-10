@@ -266,3 +266,18 @@ test("макарони на сторінці «Десерти», країна д
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("на телефоні підказка Тортеняти — широка картка, а не вузький стовпчик", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
+  for (const h of ["", "#desserts", "#about", "#reviews", "#order"]) {
+    await page.goto(base + h);
+    for (const st of await page.$$(".view.on .stk")) {
+      const r = await st.evaluate((e) => { const b = e.querySelector(".stk-b").getBoundingClientRect(); return { w: b.width, h: b.height }; });
+      assert.ok(r.w >= 200, `${h || "#home"}: хмаринка завузька (${Math.round(r.w)}px)`);
+      assert.ok(r.h <= 100, `${h || "#home"}: хмаринка зависока (${Math.round(r.h)}px)`);
+    }
+  }
+  await ctx.close();
+});

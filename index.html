@@ -469,6 +469,31 @@ input[type=date]{cursor:pointer}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:span 2}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Тортеня на телефоні: компактна горизонтальна картка на всю ширину */
+.stk-b{cursor:pointer}
+@media (max-width:760px){
+ .stk,.stk.inl{position:relative;right:auto;bottom:auto;max-width:none;width:100%;margin:18px 0 6px;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;
+  background:var(--bg);border:2px solid var(--acc);border-radius:18px;padding:8px 14px 8px 6px;box-shadow:3px 4px 0 var(--soft);box-sizing:border-box}
+ .stk-m,.stk.inl .stk-m{width:58px;height:58px;transform:rotate(-6deg)}
+ .stk-m:hover,.stk-m:focus-visible{transform:rotate(3deg) scale(1.06)}
+ .stk-tag{display:none}
+ .stk-b,.stk.inl .stk-b{flex:1 1 auto;margin:0;border:0;box-shadow:none;background:none;padding:0;font-size:14.5px;line-height:1.38}
+ .stk-b::after,.stk .stk-b::after,.stk.inl .stk-b::after{display:none}
+ .stk-b small{margin-top:3px;font-size:12px}
+ .stk-b.pop{animation:fadein .3s ease-out}
+}
+@keyframes fadein{from{opacity:.2}to{opacity:1}}
+@media (max-width:760px){
+ .stephead{flex-direction:column;align-items:stretch;gap:4px}
+ .cat span span{display:inline;opacity:1}
+}
+@media (max-width:480px){
+ .steps{grid-template-columns:1fr;gap:14px}
+ .steps li{display:grid;grid-template-columns:54px 1fr;column-gap:6px;padding-top:12px}
+ .steps li::before{grid-row:span 2;font-size:32px;margin:0;line-height:1}
+ footer{padding-bottom:96px}
+}
 </style>
 </head>
 <body>
@@ -971,8 +996,8 @@ var TIPS={
 };
 document.querySelectorAll(".stk[data-tips]").forEach(function(st){var L=TIPS[st.dataset.tips]||[],i=0;if(!L.length)return;
  st.innerHTML='<button class="stk-m" type="button" aria-label="Тортеня: наступна підказка">'+mascot(st.classList.contains("inl")?"point":"wave")+'<span class="stk-tag" aria-hidden="true">Тицьни на мене 👆</span></button><p class="stk-b" aria-live="polite"></p>';
- var bb=st.querySelector(".stk-b");function show(){bb.innerHTML="";bb.appendChild(document.createTextNode(L[i]));var sm=document.createElement("small");sm.textContent=L.length>1?"Тицьни на Тортеня, і він розкаже ще ("+(i+1)+"/"+L.length+")":"";bb.appendChild(sm);bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop")}
- st.querySelector(".stk-m").onclick=function(){i=(i+1)%L.length;show()};show()});
+ var bb=st.querySelector(".stk-b");function show(){bb.innerHTML="";bb.appendChild(document.createTextNode(L[i]));var sm=document.createElement("small");sm.textContent=L.length>1?"👆 Тицьни, і Тортеня розкаже ще · "+(i+1)+"/"+L.length:"";bb.appendChild(sm);bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop")}
+ var nx=function(){i=(i+1)%L.length;show()};st.querySelector(".stk-m").onclick=nx;bb.onclick=nx;show()});
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
 function faq(q){q=q.toLowerCase();
