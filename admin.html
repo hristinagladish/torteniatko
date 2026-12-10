@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Адмінка — Тортенятко</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--cream:#FBF3E8;--ink:#3B2A20;--mut:#7A6656;--acc:#4A3428;--gold:#C29A6B;--gtxt:#8C5E2E;--soft:#E9D6BE;--line:#EFE3D3;--ok:#2F7D46;--bad:#B3472D;
+ --serif:"Playfair Display",Georgia,serif;--sans:"Nunito","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.15}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{background:var(--acc);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.top h1{font-size:22px;flex:1}.top h1 small{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-left:8px}
+.top .who{font-size:13px;opacity:.85;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top a,.top button.lnk{color:#fff}
+main{max-width:920px;margin:0 auto;padding:18px 16px 120px}
+.card{background:var(--bg);border-radius:16px;padding:20px;box-shadow:0 2px 0 var(--soft);margin-bottom:16px}
+.login{max-width:460px;margin:8vh auto;text-align:center}.login p{color:var(--mut)}#gbtn{display:flex;justify-content:center;margin:18px 0 6px;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;font:800 14px/1 var(--sans);padding:13px 20px;border:0;border-radius:40px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.small{padding:9px 14px;font-size:13px}.btn.bad{background:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:default}
+.lnk{background:none;border:0;padding:0;color:var(--gtxt);font-weight:700;text-decoration:underline;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:4px}
+.tabs button{flex:none;border:0;border-radius:999px;padding:10px 16px;background:var(--bg);font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 1px var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+.sec h2{font-size:26px;margin:22px 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sec h2 .btn{margin-left:auto}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 0}
+label{display:block;font:800 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=number],input[type=url],input[type=date],textarea,select{width:100%;border:1.5px solid var(--soft);border-radius:10px;padding:10px 12px;background:#fff}
+textarea{resize:vertical;min-height:64px}
+.item{display:grid;grid-template-columns:92px 1fr;gap:14px;background:var(--bg);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 0 var(--soft)}
+.item.off{background:#f5f0ea}.item.off .ph img{filter:grayscale(.8);opacity:.7}
+.ph{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--cream);border:0;padding:0;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph span{position:absolute;left:0;right:0;bottom:0;background:rgba(40,25,15,.7);color:#fff;font:800 11px var(--sans);padding:4px}
+.ph.empty{display:flex;align-items:center;justify-content:center;font:800 12px var(--sans);color:var(--mut);border:2px dashed var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1 1 140px;min-width:0}
+.row .price{flex:0 1 110px}
+.tg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;align-items:center}
+.sw{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink);margin:0;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--acc)}
+.acts{margin-left:auto;display:flex;gap:6px}
+.ib{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--soft);background:#fff;cursor:pointer;font-size:16px}
+.badge{display:inline-block;font:800 11px var(--sans);padding:3px 8px;border-radius:999px;background:var(--ink);color:#fff;vertical-align:middle}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);box-shadow:0 -6px 20px rgba(40,25,15,.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:center;z-index:15}
+.bar p{margin:0;font-size:14px;color:var(--mut);flex:1;max-width:520px}.bar p.ok{color:var(--ok);font-weight:700}.bar p.err{color:var(--bad);font-weight:700}
+.rv{background:var(--bg);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 0 var(--soft)}
+.rv .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rv .h b{font-size:16px}.rv p{margin:8px 0 0;color:var(--ink)}
+.stars{color:var(--gtxt);letter-spacing:2px}
+.pending{border:2px solid var(--gold);background:#fffaf2}
+.iglist .r{display:flex;gap:8px;margin-bottom:8px}.iglist input{flex:1}
+.err{color:var(--bad);font-weight:700}
+@media (max-width:560px){.item{grid-template-columns:72px 1fr;gap:10px;padding:12px}.ph{width:72px;height:72px}.top h1 small{display:none}.sec h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Тортенятко <small>адмінка</small></h1><span class="who" id="who"></span><button class="lnk" type="button" id="out" hidden>Вийти</button></header>
+<main>
+ <section class="card login" id="login">
+  <h2>Вхід для власників</h2>
+  <p>Увійдіть через свою пошту Google. Пускаємо лише пошти, яким дозволено змінювати сайт.</p>
+  <div id="gbtn"></div>
+  <p class="err" id="lerr" role="alert"></p>
+  <p><a href="./">← Повернутися на сайт</a></p>
+ </section>
+
+ <div id="app" hidden>
+  <nav class="tabs" role="tablist" aria-label="Розділи адмінки">
+   <button type="button" role="tab" data-t="menu" aria-selected="true">🍰 Меню</button>
+   <button type="button" role="tab" data-t="news" aria-selected="false">📰 Новини</button>
+   <button type="button" role="tab" data-t="reviews" aria-selected="false">⭐ Відгуки</button>
+  </nav>
+  <div id="p-menu" class="sec" role="tabpanel"></div>
+  <div id="p-news" class="sec" role="tabpanel" hidden></div>
+  <div id="p-reviews" class="sec" role="tabpanel" hidden></div>
+ </div>
+</main>
+<div class="bar" id="bar" hidden><p id="st" role="status" aria-live="polite">Змін немає.</p><button class="btn" type="button" id="save" disabled>Зберегти</button></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script src="config.js"></script>
+<script>
+(function(){
+var URL_=API+"admin", TOKEN=null, D=null, TAB="menu", DIRTY={menu:false,news:false,reviews:false}, PREV={}, PENDING=null;
+var CATS=[["desserts","Корпусні десерти"],["macarons","Макарони"],["bread","Бездріжджовий хліб"]];
+var LINKS=[["","Без кнопки"],["#desserts","Десерти й макарони"],["#bread","Хліб"],["#party","На свято"],["#about","Про нас"],["#reviews","Відгуки"],["#order","Замовлення"],["#contacts","Контакти"],["url","Інше посилання…"]];
+var LIKES=["Десерти","Макарони","Хліб","Торти","Кава","Атмосфера","Персонал","Тортеня","Замовлення","Випічка"];
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function imgSrc(k){if(!k)return "";if(PREV[k])return PREV[k];return /\.(jpg|webp|png)$/.test(k)?"img/"+k:"img/"+k+".webp"}
+function today(){var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return o.year+"-"+o.month+"-"+o.day}
+function uid(p){return p+"-"+Date.now().toString(36).slice(-6)}
+
+/* ---------- сервер ---------- */
+function api(body){body.token=TOKEN;return fetch(URL_,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {error:"Сервер не відповів."}}).then(function(j){if(r.status===401){logout(j.error||"Увійдіть ще раз.");throw new Error(j.error)}if(!r.ok||j.error)throw new Error(j.error||"Помилка "+r.status);return j})})}
+function status(t,c){var p=$("#st");p.textContent=t;p.className=c||""}
+
+/* ---------- вхід ---------- */
+function logout(msg){TOKEN=null;try{sessionStorage.removeItem("tt-admin")}catch(x){}$("#app").hidden=true;$("#bar").hidden=true;$("#login").hidden=false;$("#out").hidden=true;$("#who").textContent="";$("#lerr").textContent=msg||"";try{google.accounts.id.disableAutoSelect()}catch(x){}}
+function start(tok){TOKEN=tok;$("#lerr").textContent="";
+ api({action:"me"}).then(function(me){try{sessionStorage.setItem("tt-admin",tok)}catch(x){}$("#who").textContent=me.name?me.name+" · "+me.email:me.email;$("#out").hidden=false;return api({action:"load"})})
+ .then(function(j){D=j.data;$("#login").hidden=true;$("#app").hidden=false;$("#bar").hidden=false;readPending();renderAll();status("Змін немає.")})
+ .catch(function(e){if(TOKEN){TOKEN=null;$("#lerr").textContent=e.message}})}
+$("#out").onclick=function(){if(anyDirty()&&!confirm("Є незбережені зміни. Все одно вийти?"))return;logout("Ви вийшли.")};
+function initLogin(){
+ var test=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1/.test(location.search);
+ if(test){start("test-token-for-local-checks-only-1234567890");return}
+ var saved=null;try{saved=sessionStorage.getItem("tt-admin")}catch(x){}
+ if(saved){start(saved)}
+ if(!window.GOOGLE_CLIENT_ID){$("#gbtn").innerHTML='<p class="err">Вхід через Google ще не налаштований: потрібен ідентифікатор клієнта Google у файлі config.js (див. інструкцію ADMIN.md).</p>';return}
+ var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=function(){
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:function(r){start(r.credential)},auto_select:true,ux_mode:"popup"});
+  google.accounts.id.renderButton($("#gbtn"),{theme:"outline",size:"large",shape:"pill",text:"signin_with",locale:"uk"});
+  if(!saved)google.accounts.id.prompt()};
+ s.onerror=function(){$("#lerr").textContent="Не вдалося завантажити вхід Google. Перевірте інтернет і оновіть сторінку."};document.head.appendChild(s)}
+
+/* ---------- вкладки й збереження ---------- */
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){TAB=b.dataset.t;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});["menu","news","reviews"].forEach(function(t){$("#p-"+t).hidden=t!==TAB});upd()}});
+function anyDirty(){return DIRTY.menu||DIRTY.news||DIRTY.reviews}
+function dirty(k){DIRTY[k]=true;upd()}
+function upd(){var d=DIRTY[TAB];$("#save").disabled=!d;$("#save").textContent=d?"Зберегти зміни":"Збережено";if(d)status("Є незбережені зміни в цьому розділі.");else if(!/ok|err/.test($("#st").className))status("Змін немає.")}
+$("#save").onclick=function(){var k=TAB,b=$("#save");b.disabled=true;status("Зберігаю…");
+ api({action:"save",kind:k,data:D[k]}).then(function(j){D[k]=j.data;DIRTY[k]=false;render(k);upd();status(j.changed?"Збережено! На сайті зміни з’являться за 1–2 хвилини.":"Збережено (нічого не змінилось).","ok")})
+ .catch(function(e){b.disabled=false;status(e.message,"err")})};
+window.addEventListener("beforeunload",function(e){if(anyDirty()){e.preventDefault();e.returnValue=""}});
+function renderAll(){render("menu");render("news");render("reviews");upd()}
+function render(k){if(k==="menu")renderMenu();if(k==="news")renderNews();if(k==="reviews")renderReviews()}
+
+/* ---------- фото: зменшуємо в браузері й завантажуємо ---------- */
+var photoCb=null;
+function pickPhoto(name,cb){photoCb={name:name,cb:cb};$("#file").value="";$("#file").click()}
+$("#file").onchange=function(){var f=this.files[0];if(!f||!photoCb)return;var job=photoCb;status("Готую фото…");
+ var img=new Image();img.onload=function(){var max=1100,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+  var data=c.toDataURL("image/webp",.8);if(data.indexOf("data:image/webp")!==0)data=c.toDataURL("image/jpeg",.82);
+  var q=.82;while(data.length>900000&&q>.4){q-=.12;data=c.toDataURL(data.indexOf("webp")>0?"image/webp":"image/jpeg",q)}
+  status("Завантажую фото…");api({action:"upload",name:job.name,image:data}).then(function(j){PREV[j.img]=data;job.cb(j.img);status("Фото завантажено. Не забудьте натиснути «Зберегти зміни».")}).catch(function(e){status(e.message,"err")})};
+ img.onerror=function(){status("Не вдалося відкрити це фото. Спробуйте інше (JPG чи PNG).","err")};img.src=URL.createObjectURL(f)};
+function translit(s){var m={а:"a",б:"b",в:"v",г:"h",ґ:"g",д:"d",е:"e",є:"ie",ж:"zh",з:"z",и:"y",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ь:"",ю:"iu",я:"ia"};return String(s).toLowerCase().split("").map(function(c){return m[c]!=null?m[c]:c}).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"foto"}
+
+/* ---------- Меню ---------- */
+function renderMenu(){var M=D.menu,h='<p class="hint">Змінюйте назви, ціни й описи. «Є в наявності» вимкніть, коли десерт закінчився: на сайті він стане сірим, і його не можна буде замовити. Після змін натисніть «Зберегти» внизу.</p>';
+ CATS.forEach(function(c){var L=M[c[0]];h+='<h2>'+c[1]+' <span class="badge">'+L.length+'</span><button class="btn small" type="button" data-add="'+c[0]+'">+ Додати</button></h2>';
+  L.forEach(function(x,i){var s=imgSrc(x.img);h+='<div class="item'+(x.off?' off':'')+'" data-c="'+c[0]+'" data-i="'+i+'">'+
+   '<button class="ph'+(s?'':' empty')+'" type="button" data-photo aria-label="Змінити фото: '+esc(x.name)+'">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
+   '<div><div class="row"><div><label for="n-'+c[0]+i+'">Назва</label><input type="text" id="n-'+c[0]+i+'" data-f="name" maxlength="40" value="'+esc(x.name)+'"></div>'+
+   '<div class="price"><label for="p-'+c[0]+i+'">Ціна, грн</label><input type="number" inputmode="numeric" min="1" max="5000" step="1" id="p-'+c[0]+i+'" data-f="price" value="'+esc(x.price)+'"></div></div>'+
+   '<label for="d-'+c[0]+i+'">Опис</label><textarea id="d-'+c[0]+i+'" data-f="desc" maxlength="200" rows="2">'+esc(x.desc)+'</textarea>'+
+   '<div class="tg"><label class="sw"><input type="checkbox" data-f="avail"'+(x.off?'':' checked')+'> Є в наявності</label>'+(c[0]==="desserts"?'<label class="sw"><input type="checkbox" data-f="hit"'+(x.hit?' checked':'')+'> Хіт на головній</label>':'')+
+   '<span class="acts"><button class="ib" type="button" data-mv="-1" aria-label="Вище">↑</button><button class="ib" type="button" data-mv="1" aria-label="Нижче">↓</button><button class="ib" type="button" data-del aria-label="Видалити">🗑</button></span></div></div></div>'})});
+ $("#p-menu").innerHTML=h}
+$("#p-menu").addEventListener("input",function(e){var it=e.target.closest(".item"),f=e.target.dataset.f;if(!it||!f)return;var x=D.menu[it.dataset.c][it.dataset.i];
+ if(f==="name"||f==="desc")x[f]=e.target.value;if(f==="price")x.price=Math.round(Number(e.target.value)||0);
+ if(f==="avail"){if(e.target.checked)delete x.off;else x.off=true;it.classList.toggle("off",!!x.off)}if(f==="hit"){if(e.target.checked)x.hit=true;else delete x.hit}dirty("menu")});
+$("#p-menu").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.add){var c=b.dataset.add;D.menu[c].push({id:uid(c.slice(0,1)),name:"",price:c==="macarons"?79:100,img:"",desc:c==="bread"?"Бездріжджовий.":""});dirty("menu");renderMenu();var it=document.querySelectorAll('.item[data-c="'+c+'"]');it=it[it.length-1];it.scrollIntoView({block:"center"});it.querySelector("input").focus();return}
+ var it=b.closest(".item");if(!it)return;var L=D.menu[it.dataset.c],i=Number(it.dataset.i);
+ if(b.hasAttribute("data-photo")){pickPhoto(translit(L[i].name||it.dataset.c),function(k){L[i].img=k;dirty("menu");renderMenu()});return}
+ if(b.dataset.mv){var j=i+Number(b.dataset.mv);if(j<0||j>=L.length)return;var t=L[i];L[i]=L[j];L[j]=t;dirty("menu");renderMenu();return}
+ if(b.hasAttribute("data-del")){if(!confirm("Видалити «"+(L[i].name||"без назви")+"» з меню?"))return;L.splice(i,1);dirty("menu");renderMenu()}});
+
+/* ---------- Новини й соцмережі ---------- */
+function linkSel(v){var known=LINKS.some(function(l){return l[0]===v&&l[0]!=="url"});var cur=v===""?"":known?v:"url";return {cur:cur,html:LINKS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===cur?' selected':'')+'>'+l[1]+'</option>'}).join("")}}
+function renderNews(){var N=D.news,h='<h2>Рядок угорі сайту</h2><div class="card"><label for="banner">Текст (до 80 символів, можна залишити порожнім)</label><input type="text" id="banner" maxlength="80" value="'+esc(N.banner)+'"><p class="hint">Наприклад: «31 грудня працюємо до 18:00».</p></div>';
+ h+='<h2>Новини <span class="badge">'+N.items.length+'</span><button class="btn small" type="button" id="addnews">+ Додати новину</button></h2>';
+ N.items.forEach(function(x,i){var s=imgSrc(x.img),ls=linkSel(x.link||"");h+='<div class="item" data-n="'+i+'">'+
+  '<button class="ph'+(s?'':' empty')+'" type="button" data-photo aria-label="Фото до новини">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
+  '<div><div class="row"><div><label for="nt'+i+'">Заголовок</label><input type="text" id="nt'+i+'" data-f="title" maxlength="80" value="'+esc(x.title)+'"></div><div class="price" style="flex-basis:160px"><label for="nd'+i+'">Дата</label><input type="date" id="nd'+i+'" data-f="date" value="'+esc(x.date)+'"></div></div>'+
+  '<label for="nx'+i+'">Текст</label><textarea id="nx'+i+'" data-f="text" maxlength="700" rows="3">'+esc(x.text)+'</textarea>'+
+  '<div class="row"><div><label for="nl'+i+'">Кнопка «Детальніше» веде на</label><select id="nl'+i+'" data-f="linksel">'+ls.html+'</select></div>'+(ls.cur==="url"?'<div><label for="nu'+i+'">Посилання</label><input type="url" id="nu'+i+'" data-f="link" placeholder="https://www.instagram.com/…" value="'+esc(x.link)+'"></div>':'')+'</div>'+
+  '<div class="tg">'+(x.img?'<button class="lnk" type="button" data-noimg>Прибрати фото</button>':'')+'<span class="acts"><button class="ib" type="button" data-del aria-label="Видалити новину">🗑</button></span></div></div></div>'});
+ h+='<h2>Instagram: дописи й рілси</h2><div class="card"><p class="hint" style="margin-top:0">В Instagram відкрийте допис чи рілс, натисніть ⋯ (або «Поділитися»), потім «Копіювати посилання», і вставте сюди. Найновіші ставте першими. До 12 штук.</p><div class="iglist" id="iglist">'+
+  N.instagram.map(function(u,i){return '<div class="r"><input type="url" data-ig="'+i+'" aria-label="Посилання на допис '+(i+1)+'" value="'+esc(u)+'"><button class="ib" type="button" data-igdel="'+i+'" aria-label="Прибрати">✕</button></div>'}).join("")+
+  '</div><button class="btn small ghost" type="button" id="addig"'+(N.instagram.length>=12?' disabled':'')+'>+ Додати допис чи рілс</button></div>';
+ h+='<h2>Facebook</h2><div class="card"><label for="fb">Адреса сторінки Facebook</label><input type="url" id="fb" value="'+esc(N.facebook)+'" placeholder="https://www.facebook.com/назва-сторінки"><p class="hint">Відкрийте свою сторінку у Facebook на комп’ютері й скопіюйте адресу з рядка браузера. З неї на сайті показується стрічка дописів.</p></div>';
+ $("#p-news").innerHTML=h}
+$("#p-news").addEventListener("input",function(e){var t=e.target,N=D.news;
+ if(t.id==="banner"){N.banner=t.value;return dirty("news")}if(t.id==="fb"){N.facebook=t.value.trim();return dirty("news")}
+ if(t.dataset.ig!=null){N.instagram[t.dataset.ig]=t.value.trim();return dirty("news")}
+ var it=t.closest(".item");if(!it)return;var x=N.items[it.dataset.n],f=t.dataset.f;
+ if(f==="title"||f==="text"||f==="date")x[f]=t.value;if(f==="link")x.link=t.value.trim();
+ if(f==="linksel"){x.link=t.value==="url"?"":t.value;dirty("news");renderNews();if(t.value==="url"){var u=document.getElementById("nu"+it.dataset.n);if(u)u.focus()}return}dirty("news")});
+$("#p-news").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var N=D.news;
+ if(b.id==="addnews"){N.items.unshift({id:uid("n"),date:today(),title:"",text:"",img:"",link:""});dirty("news");renderNews();$("#nt0").focus();return}
+ if(b.id==="addig"){N.instagram.push("");dirty("news");renderNews();var l=document.querySelectorAll("[data-ig]");l[l.length-1].focus();return}
+ if(b.dataset.igdel!=null){N.instagram.splice(Number(b.dataset.igdel),1);dirty("news");renderNews();return}
+ var it=b.closest(".item");if(!it)return;var i=Number(it.dataset.n),x=N.items[i];
+ if(b.hasAttribute("data-photo")){pickPhoto("novyna-"+translit(x.title||"foto"),function(k){x.img=k;dirty("news");renderNews()});return}
+ if(b.hasAttribute("data-noimg")){x.img="";dirty("news");renderNews();return}
+ if(b.hasAttribute("data-del")){if(!confirm("Видалити новину «"+(x.title||"без заголовка")+"»?"))return;N.items.splice(i,1);dirty("news");renderNews()}});
+
+/* ---------- Відгуки ---------- */
+function readPending(){var m=/[#&]rv=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;
+ try{var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var s=new TextDecoder().decode(Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}));var r=JSON.parse(s);
+  if(r&&typeof r.name==="string"&&typeof r.text==="string"&&r.stars>=1&&r.stars<=5)PENDING={name:r.name.slice(0,40),stars:Math.round(r.stars),likes:Array.isArray(r.likes)?r.likes.filter(function(l){return LIKES.indexOf(l)>-1}):[],text:r.text.slice(0,800),src:"Сайт"}}catch(x){}
+ if(PENDING){TAB="reviews";document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",String(x.dataset.t==="reviews"))});["menu","news","reviews"].forEach(function(t){$("#p-"+t).hidden=t!=="reviews"})}}
+function stars(n){return "🎂".repeat(n)+"▫️".repeat(5-n)}
+function rvHTML(r,i,pend){return '<div class="rv'+(pend?' pending':'')+'"'+(pend?'':' data-r="'+i+'"')+'><div class="h"><b>'+esc(r.name)+'</b><span class="stars" aria-label="'+r.stars+' з 5">'+stars(r.stars)+'</span><span class="badge">'+(r.src==="Google"?"Google":"Сайт")+'</span>'+
+ (pend?'':'<span class="acts"><button class="ib" type="button" data-mv="-1" aria-label="Вище">↑</button><button class="ib" type="button" data-mv="1" aria-label="Нижче">↓</button><button class="ib" type="button" data-del aria-label="Прибрати з сайту">🗑</button></span>')+'</div>'+
+ (r.likes&&r.likes.length?'<p class="hint">Сподобалось: '+esc(r.likes.join(", "))+'</p>':'')+'<p>'+esc(r.text)+'</p>'+
+ (pend?'<div class="tg"><button class="btn" type="button" id="pub">Опублікувати на сайті</button><button class="btn ghost" type="button" id="rej">Не публікувати</button></div>':'')+'</div>'}
+function renderReviews(){var R=D.reviews,h='';
+ if(PENDING)h+='<h2>Новий відгук на перевірку</h2><p class="hint">Цей відгук залишили на сайті. Публікуйте лише справжні й доречні відгуки. Текст не змінюємо.</p>'+rvHTML(PENDING,0,true);
+ h+='<h2>На сайті <span class="badge">'+R.list.length+'</span><button class="btn small" type="button" id="addrv">+ Додати вручну</button></h2><p class="hint">Перші 3 відгуки видно одразу, решту після кнопки «Показати всі». Стрілками можна змінити порядок.</p>';
+ h+='<div class="card" id="rvform" hidden><div class="row"><div><label for="rn">Ім’я (ім’я + перша літера прізвища)</label><input type="text" id="rn" maxlength="40"></div><div class="price"><label for="rs">Оцінка</label><select id="rs"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="price"><label for="rsrc">Звідки</label><select id="rsrc"><option>Google</option><option>Сайт</option></select></div></div><label for="rt">Текст відгуку</label><textarea id="rt" maxlength="800" rows="3"></textarea><div class="tg"><button class="btn small" type="button" id="rvok">Додати</button><button class="lnk" type="button" id="rvcancel">Скасувати</button><span class="err" id="rverr"></span></div></div>';
+ h+=R.list.map(function(r,i){return rvHTML(r,i,false)}).join("");$("#p-reviews").innerHTML=h}
+function clearHash(){if(/rv=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
+$("#p-reviews").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var L=D.reviews.list;
+ if(b.id==="pub"){L.unshift(PENDING);PENDING=null;clearHash();dirty("reviews");renderReviews();status("Відгук додано. Натисніть «Зберегти зміни», щоб він з’явився на сайті.");return}
+ if(b.id==="rej"){PENDING=null;clearHash();renderReviews();status("Відгук не опубліковано.");return}
+ if(b.id==="addrv"){$("#rvform").hidden=false;$("#rn").focus();return}
+ if(b.id==="rvcancel"){$("#rvform").hidden=true;return}
+ if(b.id==="rvok"){var n=$("#rn").value.trim(),t=$("#rt").value.trim();if(n.length<2||t.length<5){$("#rverr").textContent="Вкажіть ім’я і текст відгуку.";return}
+  L.unshift({name:n,stars:Number($("#rs").value),src:$("#rsrc").value,likes:[],text:t});dirty("reviews");renderReviews();return}
+ var r=b.closest(".rv");if(!r||r.dataset.r==null)return;var i=Number(r.dataset.r);
+ if(b.dataset.mv){var j=i+Number(b.dataset.mv);if(j<0||j>=L.length)return;var t2=L[i];L[i]=L[j];L[j]=t2;dirty("reviews");renderReviews();return}
+ if(b.hasAttribute("data-del")){if(!confirm("Прибрати відгук «"+L[i].name+"» з сайту?"))return;L.splice(i,1);dirty("reviews");renderReviews()}});
+
+window.addEventListener("hashchange",function(){if(D&&/rv=/.test(location.hash)){readPending();renderReviews();upd()}});
+initLogin();
+})();
+</script>
+</body>
+</html>

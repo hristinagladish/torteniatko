@@ -5,6 +5,12 @@ const { sendTelegram, clean } = require("../shared/telegram");
 
 const LIKES = ["Десерти", "Макарони", "Хліб", "Торти", "Кава", "Атмосфера", "Персонал", "Тортеня"];
 
+// Посилання на адмінку з уже заповненим відгуком (дані в частині після #, на сервер вони не йдуть).
+const ADMIN_URL = process.env.ADMIN_URL || "https://hristinagladish.github.io/torteniatko/admin.html";
+function publishLink(r) {
+  return ADMIN_URL + "#rv=" + Buffer.from(JSON.stringify(r), "utf8").toString("base64url");
+}
+
 function buildReview(b) {
   if (!b || typeof b !== "object") return { error: "Порожній відгук." };
   const name = clean(b.name, 40), text = clean(b.text, 800), stars = Number(b.stars);
@@ -14,10 +20,11 @@ function buildReview(b) {
   const likes = Array.isArray(b.likes) ? b.likes.filter((x) => LIKES.includes(x)).slice(0, LIKES.length) : [];
   const t = "🎂".repeat(stars) + "▫️".repeat(5 - stars) + " Новий відгук із сайту (на перевірку)\n\nІм’я: " + name +
     "\nОцінка: " + stars + " з 5" + (likes.length ? "\nСподобалось: " + likes.join(", ") : "") + "\nВідгук: " + text +
-    "\n\nЩоб показати його на сайті, додайте його у файл reviews.js.";
+    "\n\nПодобається? Опублікувати на сайті одним натиском: " + publishLink({ name, stars, likes, text });
   return { text: t, stars };
 }
 
+exports._buildReview = buildReview;
 exports.handler = async (e) => {
   const origin = originOf(e);
   if (e.httpMethod === "OPTIONS") return { statusCode: 204, headers: cors(origin), body: "" };

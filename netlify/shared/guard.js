@@ -16,8 +16,14 @@ function originOf(e) {
   return h.origin || h.Origin || "";
 }
 
+// Власний домен (задача G2) додається без зміни коду: у Netlify змінна ALLOWED_ORIGINS,
+// наприклад "https://tortenyatko.com.ua,https://www.tortenyatko.com.ua".
+function extra() {
+  return (process.env.ALLOWED_ORIGINS || "").split(",").map((x) => x.trim().replace(/\/$/, "")).filter((x) => /^https:\/\/[a-z0-9.-]+$/.test(x));
+}
+
 function allowed(origin) {
-  return ALLOWED.some((re) => re.test(origin));
+  return ALLOWED.some((re) => re.test(origin)) || extra().includes(origin);
 }
 
 function cors(origin) {
