@@ -1,0 +1,208 @@
+// Тести адмінки (netlify/functions/admin.js) і нових правил сервера (O6, Q4, I5).
+// Google і GitHub підміняються, тож нічого справжнього не змінюється.
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const guard = require("../netlify/shared/guard");
+const { readData, writeData } = require("../netlify/shared/datafile");
+
+process.env.TELEGRAM_TOKEN = "test-token";
+process.env.CHAT_ID = "123";
+process.env.GOOGLE_CLIENT_ID = "test-client.apps.googleusercontent.com";
+process.env.ADMIN_EMAILS = "mama@gmail.com, Tato@gmail.com";
+process.env.GITHUB_TOKEN = "test-gh";
+
+const ROOT = path.join(__dirname, "..");
+const SITE = "https://hristinagladish.github.io";
+let files, puts, tg, googleOk, branches;
+function reset() {
+  files = {}; puts = []; tg = []; googleOk = { email: "mama@gmail.com" }; branches = ["main", "api"];
+  for (const b of ["main", "api"]) for (const f of ["menu.js", "news.js", "reviews.js"]) files[b + ":" + f] = { text: fs.readFileSync(path.join(ROOT, f), "utf8"), sha: "sha-" + b + f };
+}
+global.fetch = async (url, opt = {}) => {
+  const u = String(url);
+  if (u.startsWith("https://oauth2.googleapis.com/tokeninfo")) {
+    if (!googleOk) return { ok: false, status: 400, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ aud: process.env.GOOGLE_CLIENT_ID, iss: "https://accounts.google.com", email_verified: "true", exp: String(Math.floor(Date.now() / 1000) + 3600), given_name: "Мар’яна", ...googleOk }) };
+  }
+  if (u.startsWith("https://api.github.com/")) {
+    assert.equal(opt.headers && opt.headers.Authorization, "Bearer test-gh");
+    let m = /\/branches\/(\w+)$/.exec(u);
+    if (m) return { ok: true, status: branches.includes(m[1]) ? 200 : 404, json: async () => ({}) };
+    m = /\/contents\/([^?]+)(\?ref=(\w+))?$/.exec(u);
+    const p = decodeURI(m[1]);
+    if ((opt.method || "GET") === "GET") {
+      const f = files[m[3] + ":" + p];
+      return f ? { ok: true, status: 200, json: async () => ({ sha: f.sha, content: Buffer.from(f.text).toString("base64") }) } : { ok: false, status: 404, json: async () => ({}) };
+    }
+    const b = JSON.parse(opt.body);
+    puts.push({ path: p, branch: b.branch, message: b.message, text: Buffer.from(b.content, "base64").toString("utf8") });
+    files[b.branch + ":" + p] = { text: Buffer.from(b.content, "base64").toString("utf8"), sha: "new" };
+    return { ok: true, status: 200, json: async () => ({}) };
+  }
+  if (u.startsWith("https://api.telegram.org/")) { tg.push(JSON.parse(opt.body)); return { ok: true, status: 200, json: async () => ({}) }; }
+  throw new Error("Неочікуваний запит " + u);
+};
+
+const admin = require("../netlify/functions/admin.js");
+const order = require("../netlify/functions/order.js");
+const review = require("../netlify/functions/review.js");
+const call = (fn, body, origin = SITE) => fn.handler({ httpMethod: "POST", headers: { origin, "x-nf-client-connection-ip": "9.9.9.9" }, body: JSON.stringify(body) });
+const res = async (p) => { const r = await p; return { status: r.statusCode, body: JSON.parse(r.body) }; };
+const TOKEN = "x".repeat(40);
+test.beforeEach(() => { reset(); guard._reset(); admin._reset(); });
+
+test("дані menu.js, news.js і reviews.js читаються і записуються без змін", () => {
+  for (const f of ["menu.js", "news.js", "reviews.js"]) {
+    const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.equal(writeData(src, readData(src)), src, f);
+  }
+});
+
+test("адмінка: без входу через Google нічого не можна", async () => {
+  const r = await res(call(admin, { action: "load" }));
+  assert.equal(r.status, 401);
+});
+
+test("адмінка: пошта не зі списку не має доступу", async () => {
+  googleOk = { email: "chuzhyi@gmail.com" };
+  const r = await res(call(admin, { token: TOKEN, action: "load" }));
+  assert.equal(r.status, 403); assert.match(r.body.error, /не має доступу/);
+});
+
+test("адмінка: квиток для чужого сайту не підходить", async () => {
+  googleOk = { email: "mama@gmail.com", aud: "inshyi.apps.googleusercontent.com" };
+  const r = await res(call(admin, { token: TOKEN, action: "load" }));
+  assert.equal(r.status, 401);
+});
+
+test("адмінка: чужий сайт не може звертатись", async () => {
+  const r = await res(call(admin, { token: TOKEN, action: "load" }, "https://evil.example"));
+  assert.equal(r.status, 403);
+});
+
+test("адмінка: власник бачить меню, новини й відгуки", async () => {
+  const r = await res(call(admin, { token: TOKEN, action: "load" }));
+  assert.equal(r.status, 200);
+  assert.ok(r.body.data.menu.desserts.length > 0);
+  assert.ok(Array.isArray(r.body.data.news.items));
+  assert.ok(r.body.data.reviews.list.length > 0);
+  const me = await res(call(admin, { token: TOKEN, action: "me" }));
+  assert.equal(me.body.email, "mama@gmail.com");
+});
+
+test("адмінка: нова ціна і «тимчасово немає» зберігаються в обидві гілки", async () => {
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.menu;
+  d.desserts[0].price = 95; d.desserts[1].off = true;
+  const r = await res(call(admin, { token: TOKEN, action: "save", kind: "menu", data: d }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(puts.map((p) => p.branch).sort(), ["api", "main"]);
+  const saved = readData(puts[0].text);
+  assert.equal(saved.desserts[0].price, 95); assert.equal(saved.desserts[1].off, true);
+  assert.equal(saved.limit, 1000, "ліміт адмінка змінити не може");
+  assert.match(puts[0].message, /mama@gmail.com/);
+});
+
+test("адмінка: гілки, якої немає, пропускає", async () => {
+  branches = ["main"];
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.menu;
+  d.bread[0].price = 50;
+  await res(call(admin, { token: TOKEN, action: "save", kind: "menu", data: d }));
+  assert.deepEqual(puts.map((p) => p.branch), ["main"]);
+});
+
+test("адмінка: неправильні дані не зберігаються", async () => {
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data;
+  const bad = [
+    ["menu", { ...d.menu, desserts: [{ ...d.menu.desserts[0], price: -5 }] }, /ціна/],
+    ["menu", { ...d.menu, desserts: [{ ...d.menu.desserts[0], name: "<script>" }] }, /< і >/],
+    ["menu", { ...d.menu, desserts: [d.menu.desserts[0], d.menu.desserts[0]] }, /уже є/],
+    ["news", { ...d.news, instagram: ["https://evil.example/p/abc"] }, /Instagram/],
+    ["news", { ...d.news, items: [{ id: "a", date: "2026-12-10", title: "Ок", text: "", link: "javascript:alert(1)" }] }, /посилання/],
+    ["reviews", { list: [{ name: "Оля", stars: 9, text: "Смачно дуже" }] }, /оцінка/],
+  ];
+  for (const [kind, data, re] of bad) {
+    const r = await res(call(admin, { token: TOKEN, action: "save", kind, data }));
+    assert.equal(r.status, 400, kind + " " + JSON.stringify(r.body)); assert.match(r.body.error, re);
+  }
+  assert.equal(puts.length, 0);
+});
+
+test("адмінка: новина і допис Instagram зберігаються лише в main", async () => {
+  branches = ["main", "api"];
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.news;
+  d.items.unshift({ id: "n9", date: "2026-12-20", title: "Святковий графік", text: "31 грудня працюємо до 18:00.", img: "", link: "" });
+  d.instagram = ["https://www.instagram.com/reel/ABCdef123/?igsh=xyz"];
+  const r = await res(call(admin, { token: TOKEN, action: "save", kind: "news", data: d }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const saved = readData(files["main:news.js"].text);
+  assert.equal(saved.items[0].title, "Святковий графік");
+  assert.deepEqual(saved.instagram, ["https://www.instagram.com/reel/ABCdef123/"]);
+});
+
+test("адмінка: фото завантажується в папку img", async () => {
+  const jpg = "data:image/jpeg;base64," + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(2000, 1)]).toString("base64");
+  const r = await res(call(admin, { token: TOKEN, action: "upload", name: "Tort Medovyk", image: jpg }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.match(r.body.img, /^u-tort-medovyk-[a-z0-9]+\.jpg$/);
+  assert.match(puts[0].path, /^img\/u-tort-medovyk-/);
+  const bad = await res(call(admin, { token: TOKEN, action: "upload", name: "x", image: "data:image/jpeg;base64," + Buffer.alloc(2000, 1).toString("base64") }));
+  assert.equal(bad.status, 400);
+});
+
+// ---------- I5 / O6 / Q4 на сервері замовлень ----------
+const future = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
+const good = { items: [{ id: "grusha", q: 1 }], name: "Оля", phone: "+380501234567", date: future, time: "12:00", how: "pickup" };
+
+test("O6: сервер не приймає час після 20:30 і раніше 9:00", async () => {
+  for (const t of ["21:00", "21:30", "8:30", "12:15"]) {
+    const r = await res(call(order, { ...good, time: t }));
+    assert.equal(r.status, 400, t); assert.match(r.body.error, /9:00 до 20:30/);
+  }
+  assert.equal((await res(call(order, { ...good, time: "20:30" }))).status, 200);
+});
+
+test("O6: на сьогодні лише щонайменше за годину від зараз", async () => {
+  order._now = () => new Date("2026-12-10T10:00:00Z"); // 12:00 у Києві
+  try {
+    const today = "2026-12-10";
+    assert.equal((await res(call(order, { ...good, date: today, time: "12:30" }))).status, 400);
+    assert.equal((await res(call(order, { ...good, date: today, time: "13:00" }))).status, 200);
+  } finally { delete order._now; }
+});
+
+test("I5: товар з позначкою «тимчасово немає» замовити не можна", async () => {
+  const MENU = require("../menu.js");
+  const x = MENU.desserts[0];
+  x.off = true;
+  delete require.cache[require.resolve("../netlify/functions/order.js")];
+  const order2 = require("../netlify/functions/order.js");
+  try {
+    const r = await res(call(order2, { ...good, items: [{ id: x.id, q: 1 }] }));
+    assert.equal(r.status, 400); assert.match(r.body.error, /тимчасово немає/);
+  } finally { delete x.off; }
+});
+
+test("Q4: якщо Telegram мовчить, сервер відповідає зрозуміло, а не падає", async () => {
+  const f = global.fetch;
+  global.fetch = async () => { throw new Error("timeout"); };
+  try {
+    const r = await res(call(order, good));
+    assert.equal(r.status, 502); assert.match(r.body.error, /Instagram/);
+  } finally { global.fetch = f; }
+});
+
+test("відгук у Telegram має посилання «Опублікувати» з даними для адмінки", async () => {
+  const r = await res(call(review, { name: "Оля", stars: 5, likes: ["Кава"], text: "Дуже смачно і затишно!" }));
+  assert.equal(r.status, 200);
+  const m = /admin\.html#rv=([A-Za-z0-9_-]+)/.exec(tg[0].text);
+  assert.ok(m, "є посилання");
+  assert.deepEqual(JSON.parse(Buffer.from(m[1], "base64url").toString("utf8")), { name: "Оля", stars: 5, likes: ["Кава"], text: "Дуже смачно і затишно!" });
+});
+
+test("G2: власний домен можна дозволити змінною ALLOWED_ORIGINS", () => {
+  assert.equal(guard.allowed("https://tortenyatko.com.ua"), false);
+  process.env.ALLOWED_ORIGINS = "https://tortenyatko.com.ua";
+  try { assert.equal(guard.allowed("https://tortenyatko.com.ua"), true); } finally { delete process.env.ALLOWED_ORIGINS; }
+});

@@ -494,6 +494,28 @@ input[type=date]{cursor:pointer}
  .steps li::before{grid-row:span 2;font-size:32px;margin:0;line-height:1}
  footer{padding-bottom:96px}
 }
+
+/* «Тимчасово немає» і сторінка «Новини» */
+.card.off .im img{filter:grayscale(.85);opacity:.6}.card.off h3,.card.off .price{color:var(--mut)}
+.card .im{position:relative}.offtag{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--bg);font:800 12px var(--sans);padding:5px 10px;border-radius:999px}
+.offnote{font:700 13px var(--sans);color:var(--mut)}
+.nwsec{margin:10px 0 56px}.nwhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:22px}.nwhead .h2{margin:0}
+.nwsec>.h2{margin-bottom:22px}
+.nwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.nw{background:var(--surf,#fff);border:1px solid var(--soft);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.nw .im{aspect-ratio:16/10;overflow:hidden;background:var(--cream)}.nw .im img{width:100%;height:100%;object-fit:cover;display:block}
+.nw .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.nw time{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--gtxt)}
+.nw h3{font:500 23px/1.2 var(--serif);margin:0}.nw p{margin:0;color:var(--mut);line-height:1.55}.nw .lnk{margin-top:auto;align-self:flex-start}
+.iggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}.iggrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important}
+.igempty,.fbbox{background:var(--cream);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}.igempty p,.fbbox p{margin:0;color:var(--ink)}
+.fbbox iframe{background:#fff;border-radius:8px}
+@media (max-width:760px){.nwgrid,.iggrid{grid-template-columns:1fr}.nw h3{font-size:21px}}
+
+/* 10 пунктів меню: на ноутбуках трохи щільніше, щоб усе влізло в рядок */
+@media (min-width:1181px) and (max-width:1420px){nav.main{letter-spacing:.015em;gap:clamp(8px,.9vw,14px)}.top{gap:clamp(12px,1.4vw,22px)}}
+
+/* M6: рівні цифри однієї висоти й у заголовковому шрифті Playfair Display */
+html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -505,6 +527,7 @@ input[type=date]{cursor:pointer}
    <nav class="main" id="nav" aria-label="Меню">
     <a href="#home" data-v="home">Головна</a>
     <a href="#about" data-v="about">Про нас</a>
+    <a href="#news" data-v="news">Новини</a>
     <a href="#desserts" data-v="desserts">Десерти</a>
     <a href="#bread" data-v="bread">Хліб</a>
     <a href="#party" data-v="party">На свято</a>
@@ -589,6 +612,14 @@ input[type=date]{cursor:pointer}
 </div></div>
 
 <!-- GALLERY -->
+<div class="view" id="v-news"><div class="wrap">
+ <div class="ph-head"><span class="label">Новини</span><h1>Що нового в <span class="acc">Тортенятку</span></h1><p>Наші новини, свіжі дописи й рілси з Instagram і Facebook.</p><div class="stk" data-tips="news"></div></div>
+ <section class="nwsec" aria-labelledby="nw-h"><h2 class="h2" id="nw-h">Наші <span class="acc">новини</span></h2><div class="nwgrid" id="nwlist"></div></section>
+ <section class="nwsec" aria-labelledby="ig-h"><div class="nwhead"><h2 class="h2" id="ig-h">З нашого <span class="acc">Instagram</span></h2><a class="btn ghost" href="https://www.instagram.com/torteniatko.bakery/" target="_blank" rel="noopener">Відкрити Instagram</a></div>
+  <div class="iggrid" id="iglist"></div></section>
+ <section class="nwsec" aria-labelledby="fb-h"><div class="nwhead"><h2 class="h2" id="fb-h">Стрічка <span class="acc">Facebook</span></h2><a class="btn ghost" id="fblink" href="https://www.facebook.com/share/1Lq1WyDKEd/" target="_blank" rel="noopener">Відкрити Facebook</a></div>
+  <div class="fbbox" id="fbbox"><p>Стрічка Facebook завантажується з сайту Facebook. Натисніть, щоб її показати.</p><button class="btn" type="button" id="fbshow">Показати стрічку</button></div></section>
+</div></div>
 <div class="view" id="v-gallery"><div class="wrap">
  <div class="ph-head"><span class="label">Галерея</span><h1>Наші <span class="acc">роботи</span></h1><p>Натисніть на фото, щоб збільшити.</p><div class="stk" data-tips="gallery"></div></div>
  <div class="gal big" id="gl" style="margin:34px 0 60px"></div>
@@ -604,13 +635,13 @@ input[type=date]{cursor:pointer}
    <span class="label">Наша історія</span>
    <h2 class="h2">Мар’яна і Микола <span class="acc">Гладиш</span></h2>
    <p>«Тортенятко» відкрили Мар’яна і Микола Гладиш <b>12 грудня 2021 року</b> у Стрию. Це сімейна справа: усе, від корпусних десертів у формі фруктів до бездріжджового хліба, готуємо самі, у власному виробництві.</p>
-   <p>Мар’яна — кондитерка з <b>13-річним досвідом</b>. За ці роки вона виготовила <b>понад 20 000 тортів</b> для днів народження, весіль, хрестин і звичайних родинних вечорів.</p>
-   <div class="facts"><div><b>20 000+</b>тортів зробила Мар’яна</div><div><b>13</b>років досвіду</div><div><b>2021</b>рік, коли відкрилось «Тортенятко»</div><div><b id="f-all">23</b>смаколики в меню щодня</div></div>
+   <p>Мар’яна — кондитерка з <b><span data-exp>13</span>-річним досвідом</b>. За ці роки вона виготовила <b>понад 20 000 тортів</b> для днів народження, весіль, хрестин і звичайних родинних вечорів.</p>
+   <div class="facts"><div><b>20 000+</b>тортів зробила Мар’яна</div><div><b data-exp>13</b><span data-expw>років</span> досвіду</div><div><b>2021</b>рік, коли відкрилось «Тортенятко»</div><div><b id="f-all">23</b>смаколики в меню щодня</div></div>
   </div>
  </section>
 
  <ol class="tl" aria-label="Історія «Тортенятка»">
-  <li><span>13 років тому</span><b>Перші торти</b>Мар’яна починає пекти й вчитися кондитерської справи.</li>
+  <li><span><span data-exp>13</span> <span data-expw>років</span> тому</span><b>Перші торти</b>Мар’яна починає пекти й вчитися кондитерської справи.</li>
   <li><span>20 000+</span><b>Тисячі тортів</b>На свята, весілля й дні народження.</li>
   <li><span>12.12.2021</span><b>Відкриття</b>Сімейна кондитерська «Тортенятко» з’являється у Стрию.</li>
   <li><span>Сьогодні</span><b>Тортенятко онлайн</b>Десерти, макарони, бездріжджовий хліб і замовлення на сайті.</li>
@@ -739,7 +770,7 @@ input[type=date]{cursor:pointer}
  <div class="cols">
   <div><span class="lg"></span><p>Сімейна кондитерська й виробництво.<br>вул. Б. Хмельницького, 68, м. Стрий</p></div>
   <div><h3>Меню</h3><a href="#about">Про нас</a><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#party">На свято</a><a href="#gallery">Галерея</a></div>
-  <div><h3>Інформація</h3><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
+  <div><h3>Інформація</h3><a href="#news">Новини</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
   <div><h3>Соцмережі</h3><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
@@ -769,14 +800,14 @@ input[type=date]{cursor:pointer}
 <form id="aif"><input type="text" id="q" placeholder="Запитайте про смаки чи замовлення" aria-label="Ваше питання"><button class="btn nox" type="submit" aria-label="Надіслати">→</button></form></div>
 <button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
+<script src="config.js"></script>
 <script src="menu.js"></script>
 <script src="reviews.js"></script>
+<script src="news.js"></script>
 <script>
-/* ТИМЧАСОВО: поки основна публікація Netlify на паузі (скінчились кредити), сервер працює з попереднього перегляду чорнового PR #5 (гілка api, див. PREVIEW.md).
-   Коли Netlify відновиться і опублікує main, поверни адресу https://tortenyatko.netlify.app (задача P4 у беклозі). */
-var API="https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/";
+/* Адреса сервера API записана в config.js (там же пояснення про тимчасовий сервер і задачу P4). */
 var ORDER_URL=API+"order",AI_URL=API+"ask",FB_URL=API+"feedback",REQ_URL=API+"request",REV_URL=API+"review";
-var IMG=function(k,e){return "img/"+k+"."+(e||"webp")};
+var IMG=function(k,e){return /\.(jpg|webp|png)$/.test(k)?"img/"+k:"img/"+k+"."+(e||"webp")};
 var D=MENU.desserts.map(function(x){return [x.id,x.name,x.price,x.img]});
 var M=MENU.macarons.map(function(x){return [x.id,x.name,x.img,x.desc,x.price]});
 var BP={};MENU.bread.forEach(function(x){BP[x.id]=x.price});
@@ -785,16 +816,20 @@ var Q={},ITEMS={};
 document.querySelectorAll("[data-menu]").forEach(function(e){var a=e.dataset.menu.split(":");e.textContent=a[0]==="min"?MENU.min(a[1]):MENU[a[1]].length});
 function $(s){return document.querySelector(s)}
 function qtyUI(id){return '<div class="qty"><button type="button" data-id="'+id+'" data-d="-1" aria-label="Менше">−</button><output data-q="'+id+'">0</output><button type="button" data-id="'+id+'" data-d="1" aria-label="Більше">+</button></div>'}
-function card(id,img,name,desc,price){ITEMS[id]={name:name,price:price,img:img};return '<article class="card"><div class="im"><img loading="lazy" src="'+img+'" alt="'+name+'"></div><h3>'+name+'</h3><p>'+desc+'</p><div class="buy"><span class="price">'+price+' грн</span>'+qtyUI(id)+'</div></article>'}
-$("#g-d").innerHTML=MENU.desserts.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
-$("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
-$("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price)}).join("");
-$("#hits").innerHTML=["grusha","mango","laym"].map(function(id){var x=ITEMS[id];return [id,x.name,x.price+" грн"]}).map(function(x){return '<a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="'+IMG(x[0])+'" alt="Десерт '+x[1]+'"></div><h3>'+x[1]+'</h3><div class="sub">'+x[2]+'</div></a>'}).join("");
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* off: «тимчасово немає» (позначається в адмінці): картка сіра, кнопки «+» немає */
+function card(id,img,name,desc,price,off){ITEMS[id]={name:name,price:price,img:img,off:!!off};return '<article class="card'+(off?' off':'')+'"><div class="im"><img loading="lazy" src="'+img+'" alt="'+esc(name)+'">'+(off?'<span class="offtag">Тимчасово немає</span>':'')+'</div><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p><div class="buy"><span class="price">'+price+' грн</span>'+(off?'<span class="offnote">Скоро буде знову</span>':qtyUI(id))+'</div></article>'}
+$("#g-d").innerHTML=MENU.desserts.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
+$("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
+$("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
+$("#hits").innerHTML=MENU.hits().map(function(x){return '<a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt="Десерт '+esc(x.name)+'"></div><h3>'+esc(x.name)+'</h3><div class="sub">'+x.price+' грн</div></a>'}).join("");
+/* рядок угорі сайту з адмінки */
+if(window.NEWS&&NEWS.banner){document.querySelectorAll(".topnote").forEach(function(e){e.textContent=NEWS.banner})}else document.querySelectorAll(".topnote").forEach(function(e){if(window.NEWS&&NEWS.banner==="")e.hidden=true});
 var TABS='<a href="#desserts" data-v="desserts">Десерти й макарони</a><a href="#bread" data-v="bread">Хліб</a>';
 document.querySelectorAll("[data-tabs]").forEach(function(t){t.innerHTML=TABS});
 document.querySelectorAll(".grps a").forEach(function(a){a.addEventListener("click",function(e){if(location.hash===a.getAttribute("href")){e.preventDefault();if(a.dataset.g==="grp-d")scrollTo({top:0,behavior:"smooth"});else document.getElementById(a.dataset.g).scrollIntoView({behavior:"smooth"})}})});
 
-function lines(){return Object.keys(Q).filter(function(k){return Q[k]>0}).map(function(k){return {id:k,n:ITEMS[k].name,q:Q[k],p:ITEMS[k].price,img:ITEMS[k].img}})}
+function lines(){return Object.keys(Q).filter(function(k){return Q[k]>0&&ITEMS[k]&&!ITEMS[k].off}).map(function(k){return {id:k,n:ITEMS[k].name,q:Q[k],p:ITEMS[k].price,img:ITEMS[k].img}})}
 function total(){var t=0;lines().forEach(function(l){t+=l.p*l.q});return t}
 function linesHTML(){var L=lines();if(!L.length)return '<p class="empty">Кошик порожній. Додайте десерти, макарони чи хліб кнопкою «+».</p>';var t=total();
  return '<ul class="lines">'+L.map(function(l){return '<li><img src="'+l.img+'" alt=""><div><div class="n">'+l.n+'</div><div class="s">'+l.p+' грн × '+l.q+' = '+l.p*l.q+' грн</div></div>'+qtyUI(l.id)+'</li>'}).join("")+'</ul><div class="tot"><span>Разом</span><span>'+t+' грн</span></div>'+(t>1000?'<p class="over">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.</p>':'')}
@@ -804,7 +839,7 @@ function render(){var h=linesHTML();$("#sum").innerHTML=h;$("#cartbd").innerHTML
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var id=b.dataset.id;Q[id]=Math.max(0,(Q[id]||0)+Number(b.dataset.d));render();
  if(Number(b.dataset.d)>0&&!b.closest("#cart,.sumbox")){var f=$("#fab");f.animate&&f.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:350})}});
 /* O2: кошик пам'ятається після оновлення сторінки */
-try{var sc=JSON.parse(localStorage.getItem("tt-cart")||"{}");Object.keys(sc).forEach(function(k){var n=Number(sc[k]);if(ITEMS[k]&&n>0&&n<=50)Q[k]=Math.floor(n)})}catch(x){}
+try{var sc=JSON.parse(localStorage.getItem("tt-cart")||"{}");Object.keys(sc).forEach(function(k){var n=Number(sc[k]);if(ITEMS[k]&&!ITEMS[k].off&&n>0&&n<=50)Q[k]=Math.floor(n)})}catch(x){}
 render();
 
 /* cart drawer */
@@ -845,6 +880,10 @@ document.querySelectorAll('input[type=date]').forEach(function(d){function op(){
 var di=$("#d"),z=function(n){return String(n).padStart(2,"0")};
 /* O1: київський час; на сьогодні не можна вибрати час, що вже минув (+1 година на приготування) */
 function kyivNow(){var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=x.value});return {date:o.year+"-"+o.month+"-"+o.day,min:Number(o.hour)*60+Number(o.minute)}}
+/* T8: роки досвіду Мар’яни рахуються самі від SINCE (config.js) */
+var EXP=(function(){var y=Number(kyivNow().date.slice(0,4)),n=y-(window.SINCE||2013);return n>0?n:13})();
+function yearsWord(n){var a=n%10,b=n%100;return a===1&&b!==11?"рік":a>=2&&a<=4&&(b<12||b>14)?"роки":"років"}
+document.querySelectorAll("[data-exp]").forEach(function(e){e.textContent=EXP});document.querySelectorAll("[data-expw]").forEach(function(e){e.textContent=yearsWord(EXP)});
 function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;
  document.querySelectorAll('#times input').forEach(function(r){var off=today&&Number(r.dataset.min)<k.min+60;r.disabled=off;if(off&&r.checked)r.checked=false;if(!off)left++});
  var n=$("#tnote");if(today&&!left){n.hidden=false;n.textContent="На сьогодні вільного часу вже немає: оберіть, будь ласка, завтрашню чи іншу дату."}else if(today){n.hidden=false;n.textContent="На сьогодні можна обрати час щонайменше за годину від зараз: нам треба встигнути все приготувати."}else n.hidden=true}
@@ -902,7 +941,7 @@ document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
 
 /* router */
-var TT={about:"Про нас",reviews:"Відгуки гостей",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
+var TT={about:"Про нас",news:"Новини",reviews:"Відгуки гостей",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
 function route(){var h=(location.hash||"#home").slice(1),sub=null;if(h==="macarons"){h="desserts";sub="grp-mac"}if(!document.getElementById("v-"+h))h="home";
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
  document.querySelectorAll("nav.main a,.tabs a").forEach(function(a){a.classList.toggle("cur",a.dataset.v===h)});
@@ -981,6 +1020,20 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
    .then(function(){er.textContent="Дякуємо! Відгук надіслано на перевірку: він з’явиться тут, щойно ми його прочитаємо. 🍒";$("#rvf").reset();setSt(0);document.querySelectorAll('#likes button').forEach(function(b){b.setAttribute("aria-pressed","false")})})
    .catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також залишити відгук на Google Картах."})});
 })();
+/* ===== Новини: наші новини, Instagram, Facebook (дані в news.js, змінюються в адмінці) ===== */
+(function(){if(!window.NEWS)return;var N=NEWS;
+ var MON=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+ function dt(d){var p=String(d).split("-");return Number(p[2])+" "+MON[Number(p[1])-1]+" "+p[0]}
+ var L=(N.items||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+ $("#nwlist").innerHTML=L.length?L.map(function(x){var ext=/^https:/.test(x.link||"");return '<article class="nw">'+(x.img?'<div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt=""></div>':'')+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
+ var ig=N.instagram||[],igLoaded=false;
+ $("#iglist").innerHTML=ig.length?ig.map(function(u){return '<blockquote class="instagram-media" data-instgrm-permalink="'+esc(u)+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+esc(u)+'" target="_blank" rel="noopener">Дивитися допис в Instagram</a></blockquote>'}).join(""):
+  '<div class="igempty"><p>Свіжі дописи, рілси й сторіс щодня в нашому Instagram <b>@torteniatko.bakery</b>.</p><a class="btn" href="https://www.instagram.com/torteniatko.bakery/" target="_blank" rel="noopener">Дивитися в Instagram</a></div>';
+ function loadIG(){if(igLoaded||!ig.length)return;igLoaded=true;var sc=document.createElement("script");sc.async=true;sc.src="https://www.instagram.com/embed.js";document.body.appendChild(sc)}
+ if(N.facebook)$("#fblink").href=N.facebook;
+ $("#fbshow").onclick=function(){var w=Math.min(500,$("#fbbox").clientWidth-4);$("#fbbox").innerHTML='<iframe title="Дописи Тортенятка у Facebook" src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(N.facebook||"")+'&tabs=timeline&width='+w+'&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=uk_UA" width="'+w+'" height="640" style="border:none;overflow:hidden;max-width:100%" loading="lazy" allow="encrypted-media"></iframe><p class="hint">Не бачите дописів? <a href="'+esc(N.facebook)+'" target="_blank" rel="noopener">Відкрийте нашу сторінку у Facebook</a>.</p>'};
+ window.addEventListener("hashchange",function(){if(location.hash==="#news")loadIG()});if(location.hash==="#news")loadIG();
+})();
 /* ===== Тортеня-наліпка: підказки на сторінках (натисни, щоб побачити наступну) ===== */
 var TIPS={
  home:["Псст! Груша — наш хіт. Спробуй, поки не розібрали 😉","Не знаєш, що обрати? Почни з манго: воно як літо 🥭","Натисни на мене ще раз, у мене багато порад!"],
@@ -988,6 +1041,7 @@ var TIPS={
  desserts:["Натисни «+», і десерт полетить у кошик!","Груша, манго, лайм… Збери цілий фруктовий кошик 🍐","Гортай нижче: там макарони! Візьми кілька різних смаків 😉","Ферреро Роше — мій улюблений макарон. Тільки нікому не кажи 🤫"],
  bread:["Увесь наш хліб без дріжджів!","Фромаж із сиром і цибулею найсмачніший ще теплим 🧀","На сніданок спробуй Фітнес з морквою 🥕"],
  party:["Плануєш свято? Залиш запит заздалегідь, і ми все встигнемо 🎉","У полі «Побажання» напиши кольори й смаки: врахуємо!","Це лише запит: платити нічого не треба"],
+ news:["Тут наші новини й оголошення. Заглядай частіше!","Натисни на допис з Instagram, щоб відкрити його повністю","Хочеш першим дізнаватися новини? Підпишись на наш Instagram 💛"],
  gallery:["Натисни на фото, щоб роздивитися ближче 🔍","Стрілками ← → можна гортати фото","Усе на цих фото ми спекли самі!"],
  about:["Мар’яна спекла понад 20 000 тортів! А ти скільки з’їв? 😄","Що про нас кажуть гості? Зазирни на сторінку «Відгуки» ⭐","12 грудня нам день народження! 🥳"],
  reviews:["Тут лише кілька відгуків. Натисни «Показати всі», щоб прочитати решту","Обери тег, наприклад «Макарони», і побачиш тільки ці відгуки","Унизу можна залишити свій відгук і оцінити нас тортиками 🎂"],
@@ -1002,7 +1056,7 @@ document.querySelectorAll(".stk[data-tips]").forEach(function(st){var L=TIPS[st.
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
 function faq(q){q=q.toLowerCase();
 if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Працюємо щодня, Пн–Нд, з 9:00 до 21:00. Заходьте по смаколики без запису 😉";
-if(/власник|засн|хто ви|історі|скільки рок|мар.ян|микол|гладиш|відкри/.test(q))return "«Тортенятко» відкрили Мар’яна і Микола Гладиш 12 грудня 2021 року у Стрию. Мар’яна — кондитерка з 13-річним досвідом, вона зробила понад 20 000 тортів! 🎂";
+if(/власник|засн|хто ви|історі|скільки рок|мар.ян|микол|гладиш|відкри/.test(q))return "«Тортенятко» відкрили Мар’яна і Микола Гладиш 12 грудня 2021 року у Стрию. Мар’яна — кондитерка з "+EXP+"-річним досвідом, вона зробила понад 20 000 тортів! 🎂";
 if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Порада від Тортеняти: скибочка зранку, а ввечері макарон для настрою 😄";
 if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Моя солодка порада дня: Груша, Манго чи Лайм. Виглядають як справжні фрукти, а на смак як свято 🍐🥭 До кави візьміть макарон, хоча б один. А на сніданок раджу бездріжджовий хліб Фітнес з морквою.";
 if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Шукайте нас тут: вул. Б. Хмельницького, 68, м. Стрий. Смаколики видаємо без черги 🧁";

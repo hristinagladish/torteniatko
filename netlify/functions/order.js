@@ -5,13 +5,22 @@
 // TELEGRAM_TOKEN і CHAT_ID. У код їх не вписуємо!
 
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
+const { sendTelegram } = require("../shared/telegram");
 
 // Прайс береться з menu.js: це єдине місце з цінами (задача P2).
 const MENU = require("../../menu.js");
 const PRICES = {};
-MENU.all().forEach((x) => { PRICES[x.id] = [MENU.prefix[x.cat] + x.name, x.price]; });
+MENU.all().forEach((x) => { PRICES[x.id] = [MENU.prefix[x.cat] + x.name, x.price, !!x.off]; });
 const LIMIT = MENU.limit;
-const TIME_RE = /^(1\d|2[0-1]|0?9):(00|30)$/;
+// O6: ті самі правила часу, що й на сайті: з 9:00 до 20:30 кожні пів години,
+// а на сьогодні щонайменше за годину від теперішнього київського часу.
+const FIRST = 9 * 60, LAST = 20 * 60 + 30, LEAD = 60;
+function slotMinutes(t) {
+  const m = /^(\d{1,2}):(00|30)$/.exec(t);
+  if (!m) return -1;
+  const v = Number(m[1]) * 60 + Number(m[2]);
+  return v >= FIRST && v <= LAST ? v : -1;
+}
 
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
@@ -22,7 +31,13 @@ function orderNumber() {
 }
 
 function kyivToday() {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  return kyivNow().date;
+}
+function kyivNow() {
+  const o = {};
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(exports._now ? exports._now() : new Date()).forEach((x) => { o[x.type] = x.value; });
+  return { date: o.year + "-" + o.month + "-" + o.day, min: Number(o.hour) * 60 + Number(o.minute) };
 }
 
 // Перевіряє дані й повертає {error} або {text, total}
@@ -35,6 +50,7 @@ function buildOrder(b) {
     const p = PRICES[it && it.id];
     const q = Number(it && it.q);
     if (!p || !Number.isInteger(q) || q < 1 || q > 50) return { error: "У кошику є товар, якого немає в меню. Оновіть сторінку й спробуйте ще раз." };
+    if (p[2]) return { error: "«" + p[0] + "» тимчасово немає. Приберіть його з кошика, будь ласка." };
     total += p[1] * q;
     lines.push("• " + p[0] + " × " + q + " = " + p[1] * q + " грн");
   }
@@ -45,7 +61,10 @@ function buildOrder(b) {
   if (name.length < 2) return { error: "Вкажіть ім’я." };
   if (phone.replace(/\D/g, "").length < 10) return { error: "Вкажіть номер телефону: мінімум 10 цифр." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < kyivToday()) return { error: "Оберіть дату, яка ще не минула." };
-  if (!TIME_RE.test(time)) return { error: "Оберіть час отримання." };
+  const tm = slotMinutes(time);
+  if (tm < 0) return { error: "Оберіть час отримання з 9:00 до 20:30." };
+  const now = kyivNow();
+  if (date === now.date && tm < now.min + LEAD) return { error: "На сьогодні можна обрати час щонайменше за годину від зараз." };
   if (!how) return { error: "Оберіть: самовивіз чи таксі." };
   if (how === "taxi" && address.length < 5) return { error: "Вкажіть адресу, куди відправити таксі." };
   const number = orderNumber();
@@ -69,10 +88,8 @@ exports.handler = async (e) => {
   const o = buildOrder(b);
   if (o.error) return json(400, origin, { error: o.error });
   if (!process.env.TELEGRAM_TOKEN || !process.env.CHAT_ID) return json(500, origin, { error: "Сервер замовлень не налаштований." });
-  const r = await fetch("https://api.telegram.org/bot" + process.env.TELEGRAM_TOKEN + "/sendMessage", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: process.env.CHAT_ID, text: o.text }),
-  });
-  return r.ok ? json(200, origin, { ok: true, total: o.total, number: o.number }) : json(502, origin, { error: "Telegram не відповів. Спробуйте ще раз." });
+  const r = await sendTelegram(o.text);
+  return r.ok ? json(200, origin, { ok: true, total: o.total, number: o.number })
+    : json(502, origin, { error: "Не вдалося надіслати замовлення. Спробуйте ще раз або напишіть нам в Instagram чи Facebook." });
 };
 exports._buildOrder = buildOrder;
