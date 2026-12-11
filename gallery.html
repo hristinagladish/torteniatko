@@ -523,6 +523,8 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 .nwc{position:absolute;right:10px;bottom:10px;background:rgba(40,25,15,.75);color:#fff;font:800 12px var(--sans);padding:5px 9px;border-radius:999px}
 .nwth{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 4px 0}.nwth .nwp{aspect-ratio:1;border-radius:6px;overflow:hidden}
 .nwth .nwp span{position:absolute;inset:0;background:rgba(40,25,15,.55);color:#fff;font:800 16px var(--sans);display:grid;place-items:center}
+
+.ts:empty{display:none}.ts{margin:6px 0}
 </style>
 </head>
 <body data-page="gallery">
@@ -682,7 +684,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
    <form id="rvf" novalidate>
     <h3 class="h2" style="font-size:clamp(26px,3vw,36px);margin-bottom:6px">Поділіться <span class="acc">враженнями</span></h3>
     <p class="hint">Щоб на сайті не було спаму, відгуки з’являються після того, як ми їх прочитаємо.</p>
-    <div class="hp" aria-hidden="true"><label for="rvweb">Не заповнюйте це поле</label><input id="rvweb" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="ts" data-ts="rev"></div><div class="hp" aria-hidden="true"><label for="rvweb">Не заповнюйте це поле</label><input id="rvweb" type="text" tabindex="-1" autocomplete="off"></div>
     <div><label for="rvn">Ваше ім’я *</label><input id="rvn" type="text" autocomplete="given-name" maxlength="40" required></div>
     <div><span class="lab" id="rvsl">Оцінка *</span>
      <div class="cherries" id="cherries" role="radiogroup" aria-labelledby="rvsl"></div>
@@ -726,7 +728,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
  <div class="order sec" style="padding-top:40px">
   <form id="rf" novalidate>
    <h2 class="h2" style="margin-bottom:22px">Запит на <span class="acc">свято</span></h2>
-   <div class="hp" aria-hidden="true"><label for="rweb">Не заповнюйте це поле</label><input id="rweb" type="text" tabindex="-1" autocomplete="off"></div>
+   <div class="ts" data-ts="req"></div><div class="hp" aria-hidden="true"><label for="rweb">Не заповнюйте це поле</label><input id="rweb" type="text" tabindex="-1" autocomplete="off"></div>
    <div><label for="rn">Ім’я *</label><input id="rn" type="text" autocomplete="name" required></div>
    <div><label for="rp">Телефон *</label><div class="telw"><select id="rpc" class="cc" aria-label="Країна (код номера)" autocomplete="tel-country-code"><option value="380">🇺🇦 +380 Україна</option><option value="48">🇵🇱 +48 Польща</option><option value="49">🇩🇪 +49 Німеччина</option><option value="420">🇨🇿 +420 Чехія</option><option value="421">🇸🇰 +421 Словаччина</option><option value="36">🇭🇺 +36 Угорщина</option><option value="40">🇷🇴 +40 Румунія</option><option value="373">🇲🇩 +373 Молдова</option><option value="370">🇱🇹 +370 Литва</option><option value="371">🇱🇻 +371 Латвія</option><option value="372">🇪🇪 +372 Естонія</option><option value="43">🇦🇹 +43 Австрія</option><option value="41">🇨🇭 +41 Швейцарія</option><option value="39">🇮🇹 +39 Італія</option><option value="34">🇪🇸 +34 Іспанія</option><option value="351">🇵🇹 +351 Португалія</option><option value="33">🇫🇷 +33 Франція</option><option value="32">🇧🇪 +32 Бельгія</option><option value="31">🇳🇱 +31 Нідерланди</option><option value="44">🇬🇧 +44 Велика Британія</option><option value="353">🇮🇪 +353 Ірландія</option><option value="45">🇩🇰 +45 Данія</option><option value="46">🇸🇪 +46 Швеція</option><option value="47">🇳🇴 +47 Норвегія</option><option value="358">🇫🇮 +358 Фінляндія</option><option value="995">🇬🇪 +995 Грузія</option><option value="90">🇹🇷 +90 Туреччина</option><option value="972">🇮🇱 +972 Ізраїль</option><option value="1">🇺🇸 +1 США / Канада</option></select><input id="rp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="50 123 45 67" required></div></div>
    <div><label for="rd">Дата свята *</label><input id="rd" type="date" required></div>
@@ -755,7 +757,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
    <div class="pick taxi"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/><path d="M10 6V4h4v2"/></svg></div><div><b>Або замовимо вам таксі</b><p>Власної доставки в нас немає, але ми можемо відправити замовлення таксі. Ціна доставки залежить від тарифу служби таксі: її ми узгодимо з вами особисто по телефону (<a href="tel:+380637259130">+380 63 725 91 30</a>) або в повідомленнях, якщо напишете нам самі: <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</p></div></div>
    <div class="warn">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> чи <a href="party.html">залиште запит на свято</a>.</div>
    <form id="f" novalidate>
-    <div class="hp" aria-hidden="true"><label for="website">Не заповнюйте це поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="ts" data-ts="order"></div><div class="hp" aria-hidden="true"><label for="website">Не заповнюйте це поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div><label for="n">Ім’я *</label><input id="n" type="text" autocomplete="name" required></div>
     <div><label for="p">Телефон *</label><div class="telw"><select id="pc" class="cc" aria-label="Країна (код номера)" autocomplete="tel-country-code"><option value="380">🇺🇦 +380 Україна</option><option value="48">🇵🇱 +48 Польща</option><option value="49">🇩🇪 +49 Німеччина</option><option value="420">🇨🇿 +420 Чехія</option><option value="421">🇸🇰 +421 Словаччина</option><option value="36">🇭🇺 +36 Угорщина</option><option value="40">🇷🇴 +40 Румунія</option><option value="373">🇲🇩 +373 Молдова</option><option value="370">🇱🇹 +370 Литва</option><option value="371">🇱🇻 +371 Латвія</option><option value="372">🇪🇪 +372 Естонія</option><option value="43">🇦🇹 +43 Австрія</option><option value="41">🇨🇭 +41 Швейцарія</option><option value="39">🇮🇹 +39 Італія</option><option value="34">🇪🇸 +34 Іспанія</option><option value="351">🇵🇹 +351 Португалія</option><option value="33">🇫🇷 +33 Франція</option><option value="32">🇧🇪 +32 Бельгія</option><option value="31">🇳🇱 +31 Нідерланди</option><option value="44">🇬🇧 +44 Велика Британія</option><option value="353">🇮🇪 +353 Ірландія</option><option value="45">🇩🇰 +45 Данія</option><option value="46">🇸🇪 +46 Швеція</option><option value="47">🇳🇴 +47 Норвегія</option><option value="358">🇫🇮 +358 Фінляндія</option><option value="995">🇬🇪 +995 Грузія</option><option value="90">🇹🇷 +90 Туреччина</option><option value="972">🇮🇱 +972 Ізраїль</option><option value="1">🇺🇸 +1 США / Канада</option></select><input id="p" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="50 123 45 67" required></div></div>
     <div><label for="d">Дата отримання *</label><input id="d" type="date" required></div>
@@ -902,8 +904,9 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
  er.textContent="Надсилаємо…";
- var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value};
- fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+ if(tsWait("order"))return er.textContent=TS_WAIT;
+ var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value,captcha:tsToken("order")};
+ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){tsReset("order");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
 /* таксі: віконце з адресою */
 var TD=$("#taxid");function taxiOpen(){$("#taerr").textContent="";if(TD.showModal&&!TD.open)TD.showModal();else TD.setAttribute("open","");setTimeout(function(){$("#ta").focus()},30)}
 function taxiSum(){var v=$("#ta").value.trim();$("#tasum").textContent=v||"ще не вказано";$("#taedit").textContent=v?"Змінити":"Вписати адресу"}
@@ -917,7 +920,8 @@ document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListe
  f.addEventListener("submit",function(e){e.preventDefault();var n=$("#rn").value.trim(),p=fullTel("#rpc","#rp"),d=rd.value,w=document.querySelector("input[name=rw]:checked"),wi=$("#rwish").value.trim();
   if(n.length<2)return er.textContent="Вкажіть ім’я.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: мінімум 10 цифр.";if(!d||d<kyivNow().date)return er.textContent="Оберіть дату свята.";if(!w)return er.textContent="Оберіть, що хочете замовити.";if(wi.length<5)return er.textContent="Розкажіть коротко про побажання.";
   er.textContent="Надсилаємо…";
-  fetch(REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:p,date:d,what:w.value,guests:$("#rg").value.trim(),wishes:wi,website:$("#rweb").value})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){er.textContent="Дякуємо! Запит надіслано. Ми зателефонуємо вам, щоб узгодити деталі й ціну.";f.reset()}).catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також написати нам в Instagram або Facebook."})})})();
+  if(tsWait("req"))return er.textContent=TS_WAIT;
+  fetch(REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:p,date:d,what:w.value,guests:$("#rg").value.trim(),wishes:wi,website:$("#rweb").value,captcha:tsToken("req")})}).then(function(r){tsReset("req");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){er.textContent="Дякуємо! Запит надіслано. Ми зателефонуємо вам, щоб узгодити деталі й ціну.";f.reset()}).catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також написати нам в Instagram або Facebook."})})})();
 $("#ol").textContent="Заповніть форму: замовлення надійде нам, і ми зв’яжемося з вами.";
 
 /* theme */
@@ -947,6 +951,16 @@ document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){
 /* open status */
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
 
+/* S10: невидима перевірка «я не робот» Cloudflare Turnstile. Вантажиться лише на сторінках із формою.
+   Зазвичай людина нічого не бачить; віконце з'являється, лише якщо Cloudflare щось насторожило. */
+var TS={};
+(function(){if(!window.TURNSTILE_SITEKEY)return;var els=document.querySelectorAll(".view.on [data-ts]");if(!els.length)return;
+ window.onTs=function(){els.forEach(function(el){try{TS[el.dataset.ts]=turnstile.render(el,{sitekey:TURNSTILE_SITEKEY,appearance:"interaction-only",size:"flexible",language:"uk"})}catch(x){}})};
+ var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTs";sc.async=true;sc.defer=true;document.head.appendChild(sc)})();
+function tsToken(k){try{return window.turnstile&&TS[k]!=null?turnstile.getResponse(TS[k])||"":""}catch(x){return ""}}
+function tsWait(k){return !!(window.turnstile&&TS[k]!=null&&!tsToken(k))}
+function tsReset(k){try{if(window.turnstile&&TS[k]!=null)turnstile.reset(TS[k])}catch(x){}}
+var TS_WAIT="Ще мить: перевіряємо, що ви не робот. Натисніть кнопку ще раз за секунду.";
 /* router */
 var TT={about:"Про нас",news:"Новини",reviews:"Відгуки гостей",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
 /* P1: кожна сторінка це окремий файл (about.html, desserts.html…), який робить tools/pages.js.
@@ -1029,7 +1043,8 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
  $("#rvf").addEventListener("submit",function(e){e.preventDefault();var er=$("#rverr"),n=$("#rvn").value.trim(),t=$("#rvt").value.trim();
   if(n.length<2)return er.textContent="Вкажіть, будь ласка, ваше ім’я.";if(!st)return er.textContent="Поставте оцінку від 1 до 5 тортиків.";if(t.length<10)return er.textContent="Напишіть кілька слів про свої враження (хоча б 10 букв).";
   var likes=[].map.call(document.querySelectorAll('#likes button[aria-pressed=true]'),function(b){return b.dataset.l});er.textContent="Надсилаємо…";
-  fetch(REV_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,stars:st,likes:likes,text:t,website:$("#rvweb").value})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})})
+  if(tsWait("rev"))return er.textContent=TS_WAIT;
+  fetch(REV_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,stars:st,likes:likes,text:t,website:$("#rvweb").value,captcha:tsToken("rev")})}).then(function(r){tsReset("rev");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})})
    .then(function(){er.textContent="Дякуємо! Відгук надіслано на перевірку: він з’явиться тут, щойно ми його прочитаємо. 🍒";$("#rvf").reset();setSt(0);document.querySelectorAll('#likes button').forEach(function(b){b.setAttribute("aria-pressed","false")})})
    .catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також залишити відгук на Google Картах."})});
 })();

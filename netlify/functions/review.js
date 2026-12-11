@@ -1,6 +1,7 @@
 // Новий відгук із сайту (задача I2). Не публікується сам: спершу приходить у Telegram на перевірку.
 // Якщо відгук гарний і справжній, його додають у reviews.js, і він з'являється на сайті.
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
+const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
 const { sendTelegram, clean } = require("../shared/telegram");
 
 const LIKES = ["Десерти", "Макарони", "Хліб", "Торти", "Кава", "Атмосфера", "Персонал", "Тортеня"];
@@ -35,6 +36,7 @@ exports.handler = async (e) => {
   try { b = JSON.parse(e.body || "{}"); } catch (x) { return json(400, origin, { error: "Помилка в даних відгуку." }); }
   if (b && b.website) return json(200, origin, { ok: true }); // пастка для ботів
   if (!rateOk("rev:" + ipOf(e), 3, 60 * 60 * 1000)) return json(429, origin, { error: "Забагато відгуків за годину. Спробуйте пізніше." });
+  if (!(await captchaOk(b.captcha, ipOf(e)))) return json(403, origin, { error: CAPTCHA_ERROR });
   const o = buildReview(b);
   if (o.error) return json(400, origin, { error: o.error });
   const r = await sendTelegram(o.text);

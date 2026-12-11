@@ -1,6 +1,7 @@
 // I1: запит на торт чи святковий набір (без оплати, лише запит).
 // Приходить у Telegram з позначкою «ВЕЛИКЕ ЗАМОВЛЕННЯ», далі з покупцем домовляються особисто.
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
+const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
 const { sendTelegram, clean } = require("../shared/telegram");
 
 function kyivToday() {
@@ -32,6 +33,7 @@ exports.handler = async (e) => {
   try { b = JSON.parse(e.body || "{}"); } catch (x) { return json(400, origin, { error: "Помилка в даних запиту." }); }
   if (b && b.website) return json(200, origin, { ok: true }); // пастка для ботів
   if (!rateOk("req:" + ipOf(e), 3, 30 * 60 * 1000)) return json(429, origin, { error: "Забагато спроб. Спробуйте пізніше або напишіть нам в Instagram." });
+  if (!(await captchaOk(b.captcha, ipOf(e)))) return json(403, origin, { error: CAPTCHA_ERROR });
   const o = buildRequest(b);
   if (o.error) return json(400, origin, { error: o.error });
   const r = await sendTelegram(o.text);

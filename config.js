@@ -9,3 +9,6 @@ var GOOGLE_CLIENT_ID = "144885938251-vk7cavv909v6pta4lr5sl95rr3a2cfeo.apps.googl
 // Рік, коли Мар’яна почала пекти (T8). Звідси сайт сам рахує «N років досвіду».
 // Те саме число записане в netlify/functions/ask.js (SINCE), щоб Тортеня казав так само.
 var SINCE = 2013;
+// S10: публічний ключ сайту для перевірки «я не робот» Cloudflare Turnstile (НЕ секрет).
+// Секретна пара до нього лежить лише в Netlify (TURNSTILE_SECRET).
+var TURNSTILE_SITEKEY = "0x4AAAAAAGrO1J7sBahjDE-o";
