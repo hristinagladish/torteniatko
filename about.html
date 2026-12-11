@@ -517,6 +517,12 @@ input[type=date]{cursor:pointer}
 
 /* M6: рівні цифри однієї висоти й у заголовковому шрифті Playfair Display */
 html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nums}
+
+/* новини з кількома фото */
+.nw .im{position:relative}.nwp{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.nwp img{width:100%;height:100%;object-fit:cover;display:block}
+.nwc{position:absolute;right:10px;bottom:10px;background:rgba(40,25,15,.75);color:#fff;font:800 12px var(--sans);padding:5px 9px;border-radius:999px}
+.nwth{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 4px 0}.nwth .nwp{aspect-ratio:1;border-radius:6px;overflow:hidden}
+.nwth .nwp span{position:absolute;inset:0;background:rgba(40,25,15,.55);color:#fff;font:800 16px var(--sans);display:grid;place-items:center}
 </style>
 </head>
 <body data-page="about">
@@ -929,9 +935,9 @@ function gal(idx){return idx.map(function(i){var g=GAL[i];return '<button class=
 $("#gl").innerHTML=gal(GAL.map(function(_,i){return i}));$("#gt").innerHTML=gal([1,8,6,13,3,10,20,2]);
 var lb=$("#lb");
 /* M2: переглядач фото з кнопками «Закрити», «‹ ›», клавішами ← → Esc і поверненням фокусу */
-var lbi=0,lbFrom=null;
-function lbShow(k){lbi=(k+GAL.length)%GAL.length;var d=GAL[lbi];lb.querySelector("img").src=d[0];lb.querySelector("img").alt=d[1];lb.querySelector("p").textContent=d[1]+" ("+(lbi+1)+" з "+GAL.length+")"}
-function lbOpen(k,from){lbFrom=from;lbShow(k);lb.classList.add("on");$("#lbx").focus()}
+var lbi=0,lbFrom=null,LBL=GAL;
+function lbShow(k){lbi=(k+LBL.length)%LBL.length;var d=LBL[lbi];lb.querySelector("img").src=d[0];lb.querySelector("img").alt=d[1];lb.querySelector("p").textContent=d[1]+(LBL.length>1?" ("+(lbi+1)+" з "+LBL.length+")":"")}
+function lbOpen(k,from,list){LBL=list||GAL;lbFrom=from;lbShow(k);lb.classList.add("on");$("#lbx").focus()}
 function lbClose(){if(!lb.classList.contains("on"))return;lb.classList.remove("on");if(lbFrom)lbFrom.focus()}
 document.addEventListener("click",function(e){var g=e.target.closest(".gi");if(g){lbOpen(Number(g.dataset.i),g);return}
  if(e.target.closest("#lbp")){lbShow(lbi-1);return}if(e.target.closest("#lbn")){lbShow(lbi+1);return}
@@ -1032,7 +1038,11 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
  var MON=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
  function dt(d){var p=String(d).split("-");return Number(p[2])+" "+MON[Number(p[1])-1]+" "+p[0]}
  var L=(N.items||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
- $("#nwlist").innerHTML=L.length?L.map(function(x){var ext=/^https:/.test(x.link||"");return '<article class="nw">'+(x.img?'<div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt=""></div>':'')+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(/^#[a-z]+$/.test(x.link)?(x.link==="#macarons"?"desserts.html#macarons":x.link==="#home"?"./":x.link.slice(1)+".html"):x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
+ function pics(x){return x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[])}
+ function picsHTML(x,n){var P=pics(x);if(!P.length)return "";var h='<div class="im"><button class="nwp" type="button" data-nw="'+n+'" data-k="0" aria-label="Відкрити фото до новини «'+esc(x.title)+'»"><img loading="lazy" src="'+IMG(P[0])+'" alt="">'+(P.length>1?'<span class="nwc">📷 '+P.length+'</span>':'')+'</button></div>';
+  if(P.length>1)h+='<div class="nwth">'+P.slice(1,5).map(function(k,i){return '<button class="nwp" type="button" data-nw="'+n+'" data-k="'+(i+1)+'" aria-label="Фото '+(i+2)+' з '+P.length+'"><img loading="lazy" src="'+IMG(k)+'" alt="">'+(i===3&&P.length>5?'<span>+'+(P.length-5)+'</span>':'')+'</button>'}).join("")+'</div>';return h}
+ $("#nwlist").innerHTML=L.length?L.map(function(x,n){var ext=/^https:/.test(x.link||"");return '<article class="nw">'+picsHTML(x,n)+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(/^#[a-z]+$/.test(x.link)?(x.link==="#macarons"?"desserts.html#macarons":x.link==="#home"?"./":x.link.slice(1)+".html"):x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
+ $("#nwlist").addEventListener("click",function(e){var b=e.target.closest(".nwp");if(!b)return;var x=L[Number(b.dataset.nw)];lbOpen(Number(b.dataset.k),b,pics(x).map(function(k){return [IMG(k),x.title]}))});
  var ig=N.instagram||[],igLoaded=false;
  $("#iglist").innerHTML=ig.length?ig.map(function(u){return '<blockquote class="instagram-media" data-instgrm-permalink="'+esc(u)+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+esc(u)+'" target="_blank" rel="noopener">Дивитися допис в Instagram</a></blockquote>'}).join(""):
   '<div class="igempty"><p>Свіжі дописи, рілси й сторіс щодня в нашому Instagram <b>@torteniatko.bakery</b>.</p><a class="btn" href="https://www.instagram.com/torteniatko.bakery/" target="_blank" rel="noopener">Дивитися в Instagram</a></div>';

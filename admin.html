@@ -57,6 +57,12 @@ textarea{resize:vertical;min-height:64px}
 .pending{border:2px solid var(--gold);background:#fffaf2}
 .iglist .r{display:flex;gap:8px;margin-bottom:8px}.iglist input{flex:1}
 .err{color:var(--bad);font-weight:700}
+.item.one{grid-template-columns:1fr}
+.pg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.pgi{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;background:var(--cream)}.pgi img{width:100%;height:100%;object-fit:cover;display:block}
+.pgb{position:absolute;top:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(40,25,15,.75);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center}
+.pgb.del{right:4px}.pgb.first{left:4px}.cov{position:absolute;left:0;right:0;bottom:0;background:rgba(40,25,15,.75);color:#fff;font:800 10px var(--sans);padding:3px;text-align:center}
+.pgadd{width:86px;height:86px;border-radius:10px;border:2px dashed var(--soft);background:#fff;color:var(--mut);font:800 13px var(--sans);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.pgadd small{font:600 10px var(--sans)}
 @media (max-width:560px){.item{grid-template-columns:72px 1fr;gap:10px;padding:12px}.ph{width:72px;height:72px}.top h1 small{display:none}.sec h2{font-size:22px}}
 </style>
 </head>
@@ -84,6 +90,7 @@ textarea{resize:vertical;min-height:64px}
 </main>
 <div class="bar" id="bar" hidden><p id="st" role="status" aria-live="polite">Змін немає.</p><button class="btn" type="button" id="save" disabled>Зберегти</button></div>
 <input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="files" accept="image/*" multiple hidden>
 
 <script src="config.js"></script>
 <script>
@@ -134,14 +141,26 @@ function renderAll(){render("menu");render("news");render("reviews");upd()}
 function render(k){if(k==="menu")renderMenu();if(k==="news")renderNews();if(k==="reviews")renderReviews()}
 
 /* ---------- фото: зменшуємо в браузері й завантажуємо ---------- */
-var photoCb=null;
+var photoCb=null,photosCb=null;
 function pickPhoto(name,cb){photoCb={name:name,cb:cb};$("#file").value="";$("#file").click()}
-$("#file").onchange=function(){var f=this.files[0];if(!f||!photoCb)return;var job=photoCb;status("Готую фото…");
+/* кілька фото за раз (для новин): завантажуємо по черзі, cb(ключ) для кожного */
+function pickPhotos(name,max,cb,done){photosCb={name:name,max:max,cb:cb,done:done};$("#files").value="";$("#files").click()}
+$("#files").onchange=function(){var job=photosCb,F=[].slice.call(this.files||[]);if(!job||!F.length)return;
+ if(F.length>job.max){status("Можна додати ще "+job.max+" фото: беру перші "+job.max+".","err");F=F.slice(0,job.max)}
+ var i=0;(function next(){if(i>=F.length){job.done&&job.done();status("Фото завантажено ("+F.length+"). Не забудьте опублікувати чи зберегти.");return}
+  var f=F[i++];uploadOne(f,job.name+"-"+i,"Завантажую фото "+i+" з "+F.length+"…",function(k){job.cb(k);next()},function(){job.done&&job.done()})})()};
+$("#file").onchange=function(){var f=this.files[0];if(!f||!photoCb)return;var job=photoCb;uploadOne(f,job.name,"Завантажую фото…",job.cb)};
+function uploadOne(f,name,msg,cb,fail){var job={name:name,cb:cb};status("Готую фото…");
  var img=new Image();img.onload=function(){var max=1100,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
   var data=c.toDataURL("image/webp",.8);if(data.indexOf("data:image/webp")!==0)data=c.toDataURL("image/jpeg",.82);
   var q=.82;while(data.length>900000&&q>.4){q-=.12;data=c.toDataURL(data.indexOf("webp")>0?"image/webp":"image/jpeg",q)}
-  status("Завантажую фото…");api({action:"upload",name:job.name,image:data}).then(function(j){PREV[j.img]=data;job.cb(j.img);status("Фото завантажено. Не забудьте натиснути «Зберегти зміни».")}).catch(function(e){status(e.message,"err")})};
- img.onerror=function(){status("Не вдалося відкрити це фото. Спробуйте інше (JPG чи PNG).","err")};img.src=URL.createObjectURL(f)};
+  status(msg);api({action:"upload",name:job.name,image:data}).then(function(j){PREV[j.img]=data;status("Фото завантажено. Не забудьте натиснути «Зберегти зміни».");job.cb(j.img)}).catch(function(e){status(e.message,"err");fail&&fail()})};
+ img.onerror=function(){status("Не вдалося відкрити фото «"+f.name+"». Спробуйте інше (JPG чи PNG).","err");fail&&fail()};img.src=URL.createObjectURL(f)}
+function photosOf(x){return x.imgs&&x.imgs.length?x.imgs.slice():(x.img?[x.img]:[])}
+function setPhotos(x,a){a=a.slice(0,10);x.img=a[0]||"";if(a.length>1)x.imgs=a;else delete x.imgs}
+/* сітка фото новини: перше = обкладинка; ← зробити першим, ✕ прибрати */
+function photoGrid(x,key){var P=photosOf(x);return '<div class="pg" data-pg="'+key+'">'+P.map(function(k,i){return '<div class="pgi"><img src="'+esc(imgSrc(k))+'" alt="">'+(i===0?'<span class="cov">Обкладинка</span>':'<button type="button" class="pgb first" data-first="'+i+'" aria-label="Зробити обкладинкою">★</button>')+'<button type="button" class="pgb del" data-pdel="'+i+'" aria-label="Прибрати фото">✕</button></div>'}).join("")+
+ (P.length<10?'<button type="button" class="pgadd" data-padd="'+key+'">+ Фото<small>можна кілька</small></button>':'')+'</div>'}
 function translit(s){var m={а:"a",б:"b",в:"v",г:"h",ґ:"g",д:"d",е:"e",є:"ie",ж:"zh",з:"z",и:"y",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ь:"",ю:"iu",я:"ia"};return String(s).toLowerCase().split("").map(function(c){return m[c]!=null?m[c]:c}).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"foto"}
 
 /* ---------- Меню ---------- */
@@ -168,20 +187,19 @@ $("#p-menu").addEventListener("click",function(e){var b=e.target.closest("button
 /* ---------- Новини й соцмережі ---------- */
 function linkSel(v){var known=LINKS.some(function(l){return l[0]===v&&l[0]!=="url"});var cur=v===""?"":known?v:"url";return {cur:cur,html:LINKS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===cur?' selected':'')+'>'+l[1]+'</option>'}).join("")}}
 var NN={title:"",text:"",img:"",link:""};
-function newsForm(){var s=imgSrc(NN.img),ls=linkSel(NN.link);return '<h2>📰 Нова новина</h2><div class="card newnews"><p class="hint" style="margin-top:0">Напишіть заголовок і текст, за бажанням додайте фото, і натисніть «Опублікувати». Новина одразу з’явиться на сторінці «Новини» (за 1–2 хвилини).</p>'+
- '<div class="item" style="box-shadow:none;padding:0;margin:12px 0 0"><button class="ph'+(s?'':' empty')+'" type="button" id="nn-ph" aria-label="Фото до новини">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
- '<div><label for="nn-t">Заголовок *</label><input type="text" id="nn-t" maxlength="80" placeholder="Наприклад: Святковий графік роботи" value="'+esc(NN.title)+'">'+
+function newsForm(){var ls=linkSel(NN.link);return '<h2>📰 Нова новина</h2><div class="card newnews"><p class="hint" style="margin-top:0">Напишіть заголовок і текст, за бажанням додайте фото, і натисніть «Опублікувати». Новина одразу з’явиться на сторінці «Новини» (за 1–2 хвилини).</p>'+
+ '<div><label>Фото (до 10, перше буде обкладинкою)</label>'+photoGrid(NN,"new")+'<label for="nn-t">Заголовок *</label><input type="text" id="nn-t" maxlength="80" placeholder="Наприклад: Святковий графік роботи" value="'+esc(NN.title)+'">'+
  '<label for="nn-x">Текст</label><textarea id="nn-x" maxlength="700" rows="4" placeholder="Що хочете розповісти гостям?">'+esc(NN.text)+'</textarea>'+
- '<label for="nn-l">Кнопка «Детальніше» веде на</label><select id="nn-l">'+ls.html.replace(/<option value="url"[^<]*<\/option>/,"")+'</select></div></div>'+
+ '<label for="nn-l">Кнопка «Детальніше» веде на</label><select id="nn-l">'+ls.html.replace(/<option value="url"[^<]*<\/option>/,"")+'</select></div>'+
  '<div class="tg"><button class="btn" type="button" id="nn-go">Опублікувати новину</button><span class="err" id="nn-err" role="alert"></span></div></div>'}
 function renderNews(){var N=D.news,h=newsForm()+'<h2>Рядок угорі сайту</h2><div class="card"><label for="banner">Текст (до 80 символів, можна залишити порожнім)</label><input type="text" id="banner" maxlength="80" value="'+esc(N.banner)+'"><p class="hint">Наприклад: «31 грудня працюємо до 18:00».</p></div>';
  h+='<h2>Усі новини <span class="badge">'+N.items.length+'</span></h2><p class="hint">Тут можна змінити чи видалити опубліковані новини. Після змін натисніть «Зберегти» внизу.</p>';
- N.items.forEach(function(x,i){var s=imgSrc(x.img),ls=linkSel(x.link||"");h+='<div class="item" data-n="'+i+'">'+
-  '<button class="ph'+(s?'':' empty')+'" type="button" data-photo aria-label="Фото до новини">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
+ N.items.forEach(function(x,i){var ls=linkSel(x.link||"");h+='<div class="item one" data-n="'+i+'">'+
   '<div><div class="row"><div><label for="nt'+i+'">Заголовок</label><input type="text" id="nt'+i+'" data-f="title" maxlength="80" value="'+esc(x.title)+'"></div><div class="price" style="flex-basis:160px"><label for="nd'+i+'">Дата</label><input type="date" id="nd'+i+'" data-f="date" value="'+esc(x.date)+'"></div></div>'+
   '<label for="nx'+i+'">Текст</label><textarea id="nx'+i+'" data-f="text" maxlength="700" rows="3">'+esc(x.text)+'</textarea>'+
+  '<label>Фото</label>'+photoGrid(x,String(i))+
   '<div class="row"><div><label for="nl'+i+'">Кнопка «Детальніше» веде на</label><select id="nl'+i+'" data-f="linksel">'+ls.html+'</select></div>'+(ls.cur==="url"?'<div><label for="nu'+i+'">Посилання</label><input type="url" id="nu'+i+'" data-f="link" placeholder="https://www.instagram.com/…" value="'+esc(x.link)+'"></div>':'')+'</div>'+
-  '<div class="tg">'+(x.img?'<button class="lnk" type="button" data-noimg>Прибрати фото</button>':'')+'<span class="acts"><button class="ib" type="button" data-del aria-label="Видалити новину">🗑</button></span></div></div></div>'});
+  '<div class="tg"><span class="acts"><button class="ib" type="button" data-del aria-label="Видалити новину">🗑</button></span></div></div></div>'});
  h+='<h2>Instagram: дописи й рілси</h2><div class="card"><p class="hint" style="margin-top:0">В Instagram відкрийте допис чи рілс, натисніть ⋯ (або «Поділитися»), потім «Копіювати посилання», і вставте сюди. Найновіші ставте першими. До 12 штук.</p><div class="iglist" id="iglist">'+
   N.instagram.map(function(u,i){return '<div class="r"><input type="url" data-ig="'+i+'" aria-label="Посилання на допис '+(i+1)+'" value="'+esc(u)+'"><button class="ib" type="button" data-igdel="'+i+'" aria-label="Прибрати">✕</button></div>'}).join("")+
   '</div><button class="btn small ghost" type="button" id="addig"'+(N.instagram.length>=12?' disabled':'')+'>+ Додати допис чи рілс</button></div>';
@@ -196,9 +214,12 @@ $("#p-news").addEventListener("input",function(e){var t=e.target,N=D.news;
  if(f==="linksel"){x.link=t.value==="url"?"":t.value;dirty("news");renderNews();if(t.value==="url"){var u=document.getElementById("nu"+it.dataset.n);if(u)u.focus()}return}dirty("news")});
 $("#p-news").addEventListener("change",function(e){if(e.target.id==="nn-l")NN.link=e.target.value});
 $("#p-news").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var N=D.news;
- if(b.id==="nn-ph"){pickPhoto("novyna-"+translit(NN.title||"foto"),function(k){NN.img=k;renderNews()});return}
+ var pg=b.closest("[data-pg]");if(pg){var key=pg.dataset.pg,x=key==="new"?NN:N.items[Number(key)],P=photosOf(x),mark=function(){if(key!=="new")dirty("news")};
+  if(b.dataset.padd!=null){pickPhotos("novyna-"+translit(x.title||"foto"),10-P.length,function(k){var a=photosOf(x);a.push(k);setPhotos(x,a);mark();renderNews()});return}
+  if(b.dataset.pdel!=null){P.splice(Number(b.dataset.pdel),1);setPhotos(x,P);mark();renderNews();return}
+  if(b.dataset.first!=null){var k=P.splice(Number(b.dataset.first),1)[0];P.unshift(k);setPhotos(x,P);mark();renderNews();return}}
  if(b.id==="nn-go"){if(NN.title.trim().length<2){$("#nn-err").textContent="Напишіть заголовок новини.";$("#nn-t").focus();return}
-  var item={id:uid("n"),date:today(),title:NN.title.trim(),text:NN.text.trim(),img:NN.img,link:NN.link};var before=N.items.slice();N.items.unshift(item);b.disabled=true;status("Публікую новину…");
+  var item={id:uid("n"),date:today(),title:NN.title.trim(),text:NN.text.trim(),img:NN.img||"",link:NN.link};if(NN.imgs)item.imgs=NN.imgs.slice();var before=N.items.slice();N.items.unshift(item);b.disabled=true;status("Публікую новину…");
   api({action:"save",kind:"news",data:N}).then(function(j){D.news=j.data;DIRTY.news=false;NN={title:"",text:"",img:"",link:""};renderNews();upd();status("Новину «"+item.title+"» опубліковано! На сайті вона з’явиться за 1–2 хвилини.","ok")})
   .catch(function(er){N.items=before;b.disabled=false;$("#nn-err").textContent=er.message;status(er.message,"err")});return}
  if(b.id==="addnews"){N.items.unshift({id:uid("n"),date:today(),title:"",text:"",img:"",link:""});dirty("news");renderNews();$("#nt0").focus();return}

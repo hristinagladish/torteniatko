@@ -146,7 +146,12 @@ function checkNews(d) {
     ids.add(id);
     const date = String(x.date || "");
     if (!/^20\d\d-\d\d-\d\d$/.test(date)) throw new Error(where + ": оберіть дату.");
-    const o = { id, date, title: str(x.title, 2, 80, where + " (заголовок)"), text: str(x.text, 0, 700, where + " (текст)"), img: img(x.img, where) };
+    // Кілька фото: imgs (до 10). img = перше фото, для старих частин сайту.
+    const list = Array.isArray(x.imgs) ? x.imgs : (x.img ? [x.img] : []);
+    if (list.length > 10) throw new Error(where + ": не більше 10 фото.");
+    const imgs = list.map((k) => img(k, where)).filter(Boolean);
+    const o = { id, date, title: str(x.title, 2, 80, where + " (заголовок)"), text: str(x.text, 0, 700, where + " (текст)"), img: imgs[0] || "" };
+    if (imgs.length > 1) o.imgs = imgs;
     const link = String(x.link || "").trim();
     if (link && !/^(#[a-z]{2,20}|https:\/\/[^\s<>"']{4,300})$/.test(link)) throw new Error(where + ": посилання має починатися з https:// або бути сторінкою сайту, як #desserts.");
     o.link = link;
