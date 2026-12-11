@@ -953,7 +953,7 @@ try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23
 /* S10: невидима перевірка «я не робот» Cloudflare Turnstile. Вантажиться лише на сторінках із формою.
    Зазвичай людина нічого не бачить; віконце з'являється, лише якщо Cloudflare щось насторожило. */
 var TS={};
-(function(){if(!window.TURNSTILE_SITEKEY)return;var els=document.querySelectorAll(".view.on [data-ts]");if(!els.length)return;
+(function(){if(!window.TURNSTILE_SITEKEY)return;var els=document.querySelectorAll("#v-"+(document.body.dataset.page||"home")+" [data-ts]");if(!els.length)return;
  window.onTs=function(){els.forEach(function(el){try{TS[el.dataset.ts]=turnstile.render(el,{sitekey:TURNSTILE_SITEKEY,appearance:"interaction-only",size:"flexible",language:"uk"})}catch(x){}})};
  var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTs";sc.async=true;sc.defer=true;document.head.appendChild(sc)})();
 function tsToken(k){try{return window.turnstile&&TS[k]!=null?turnstile.getResponse(TS[k])||"":""}catch(x){return ""}}
