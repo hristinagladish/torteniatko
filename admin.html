@@ -134,7 +134,7 @@ function anyDirty(){return DIRTY.menu||DIRTY.news||DIRTY.reviews}
 function dirty(k){DIRTY[k]=true;upd()}
 function upd(){var d=DIRTY[TAB];$("#save").disabled=!d;$("#save").textContent=d?"Зберегти зміни":"Збережено";if(d)status("Є незбережені зміни в цьому розділі.");else if(!/ok|err/.test($("#st").className))status("Змін немає.")}
 $("#save").onclick=function(){var k=TAB,b=$("#save");b.disabled=true;status("Зберігаю…");
- api({action:"save",kind:k,data:D[k]}).then(function(j){D[k]=j.data;DIRTY[k]=false;render(k);upd();status(j.changed?"Збережено! На сайті зміни з’являться за 1–2 хвилини.":"Збережено (нічого не змінилось).","ok")})
+ api({action:"save",kind:k,data:D[k]}).then(function(j){D[k]=j.data;DIRTY[k]=false;render(k);upd();status(j.changed?"Збережено! На сайті зміни з’являться за 1–2 хвилини: потім оновіть сторінку сайту.":"Збережено (нічого не змінилось).","ok")})
  .catch(function(e){b.disabled=false;status(e.message,"err")})};
 window.addEventListener("beforeunload",function(e){if(anyDirty()){e.preventDefault();e.returnValue=""}});
 function renderAll(){render("menu");render("news");render("reviews");upd()}
@@ -220,7 +220,7 @@ $("#p-news").addEventListener("click",function(e){var b=e.target.closest("button
   if(b.dataset.first!=null){var k=P.splice(Number(b.dataset.first),1)[0];P.unshift(k);setPhotos(x,P);mark();renderNews();return}}
  if(b.id==="nn-go"){if(NN.title.trim().length<2){$("#nn-err").textContent="Напишіть заголовок новини.";$("#nn-t").focus();return}
   var item={id:uid("n"),date:today(),title:NN.title.trim(),text:NN.text.trim(),img:NN.img||"",link:NN.link};if(NN.imgs)item.imgs=NN.imgs.slice();var before=N.items.slice();N.items.unshift(item);b.disabled=true;status("Публікую новину…");
-  api({action:"save",kind:"news",data:N}).then(function(j){D.news=j.data;DIRTY.news=false;NN={title:"",text:"",img:"",link:""};renderNews();upd();status("Новину «"+item.title+"» опубліковано! На сайті вона з’явиться за 1–2 хвилини.","ok")})
+  api({action:"save",kind:"news",data:N}).then(function(j){D.news=j.data;DIRTY.news=false;NN={title:"",text:"",img:"",link:""};renderNews();upd();status("Новину «"+item.title+"» опубліковано! На сайті вона з’явиться за 1–2 хвилини: потім оновіть сторінку «Новини».","ok")})
   .catch(function(er){N.items=before;b.disabled=false;$("#nn-err").textContent=er.message;status(er.message,"err")});return}
  if(b.id==="addnews"){N.items.unshift({id:uid("n"),date:today(),title:"",text:"",img:"",link:""});dirty("news");renderNews();$("#nt0").focus();return}
  if(b.id==="addig"){N.instagram.push("");dirty("news");renderNews();var l=document.querySelectorAll("[data-ig]");l[l.length-1].focus();return}

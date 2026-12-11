@@ -810,9 +810,11 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 <button class="btn" id="aib" type="button" aria-label="Відкрити чат із Тортенятком"><span class="av" data-m="wave"></span><span class="t"><b>Тортеня</b><small>порадить смаколик</small></span></button></div>
 
 <script src="config.js"></script>
-<script src="menu.js"></script>
-<script src="reviews.js"></script>
-<script src="news.js"></script>
+<script>
+/* Меню, відгуки й новини змінюються в адмінці. Щоб браузер не показував стару копію
+   (GitHub Pages дозволяє кешувати файли до 10 хвилин), додаємо до адреси номер хвилини. */
+(function(){var v=Math.floor(Date.now()/60000);["menu.js","reviews.js","news.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>')})})();
+</script>
 <script>
 /* Адреса сервера API записана в config.js (там же пояснення про тимчасовий сервер і задачу P4). */
 var ORDER_URL=API+"order",AI_URL=API+"ask",FB_URL=API+"feedback",REQ_URL=API+"request",REV_URL=API+"review";
