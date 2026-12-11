@@ -27,6 +27,15 @@
 - Не використовуй довгих тире, лише короткий дефіс (-) або двокрапку.
 - `why` пояснює користь для кондитерської чи покупців, `steps` це короткі кроки, `check` це як переконатися, що вийшло, `ai` це готова підказка для ШІ-помічника.
 
+## Сайт має окремі сторінки (P1)
+
+`about.html`, `news.html`, `desserts.html`, `bread.html`, `party.html`, `gallery.html`, `reviews.html`, `contacts.html`, `order.html` **згенеровані** з `index.html` скриптом `tools/pages.js`. Не змінюй їх руками:
+- змінюй `index.html`;
+- потім запусти `node tools/pages.js` і закоміть усі файли разом;
+- тест `tests/pages.test.js` впаде, якщо забути.
+
+Посилання між сторінками пиши як `desserts.html`, а не `#desserts`.
+
 ## Дані сайту змінює і адмінка
 
 `menu.js`, `news.js` і `reviews.js` мають блок даних `= /*ДАНІ*/{…}/*КІНЕЦЬ*/` зі звичайним JSON. Його переписує адмінка (`admin.html` → `netlify/functions/admin.js`), тож:

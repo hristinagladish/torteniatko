@@ -27,6 +27,14 @@ test.before(async () => {
 test.after(async () => { await browser.close(); server.close(); });
 
 // Нова сторінка з підміненим сервером. orders збирає те, що сайт «надіслав».
+
+// P1: сторінки тепер окремі файли. U("#desserts") -> "desserts.html", U("#macarons") -> "desserts.html#macarons".
+function U(h) {
+  if (!h) return "";
+  if (h === "#macarons") return "desserts.html#macarons";
+  if (h === "#home") return "";
+  return /^#[a-z]+$/.test(h) ? h.slice(1) + ".html" : h;
+}
 async function open(hash = "", opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
@@ -46,13 +54,13 @@ async function open(hash = "", opts = {}) {
   await page.route(/\/functions\/review/, (r) => { reviews.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
   await page.route(/\/functions\/request/, (r) => { requests.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":true}" }); });
   await page.route(/\/functions\/ask/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ text: "[[DIRECT]]" }) }));
-  await page.goto(base + hash);
+  await page.goto(base + U(hash));
   return { page, ctx, orders, errors };
 }
 const plus = (page, id) => page.click(`#g-${id.startsWith("m") ? "m" : id.startsWith("b") ? "b" : "d"} button[data-id="${id}"][data-d="1"]`);
 const future = () => { const d = new Date(Date.now() + 3 * 864e5); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 async function fillForm(page, how = "pickup") {
-  await page.goto(page.url().split("#")[0] + "#order");
+  await page.goto(base + "order.html");
   await page.fill("#n", "Тест");
   await page.fill("#p", "+380501234567");
   await page.fill("#d", future());
@@ -171,7 +179,7 @@ test("сайт зручний на телефоні, планшеті й ком�
     const page = await ctx.newPage();
     await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
     for (const hash of ["", "#desserts", "#party", "#gallery", "#about", "#news", "#reviews", "#contacts", "#order"]) {
-      await page.goto(base + hash);
+      await page.goto(base + U(hash));
       const r = await page.evaluate(() => ({
         sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, ...[...document.querySelectorAll("header *")].map((e) => Math.ceil(e.getBoundingClientRect().right))),
         vw: document.documentElement.clientWidth,
@@ -246,7 +254,7 @@ test("Тортеня-наліпка з підказками є на сторін
   const second = await st.locator(".stk-b").textContent();
   assert.notEqual(first, second);
   for (const h of ["#macarons", "#bread", "#party", "#gallery", "#about", "#reviews", "#contacts", "#order"]) {
-    await page.goto(page.url().split("#")[0] + h);
+    await page.goto(base + U(h));
     assert.ok(await page.isVisible(".view.on .stk .stk-b"), h + ": наліпка видна");
   }
   assert.deepEqual(errors, []);
@@ -260,7 +268,7 @@ test("макарони на сторінці «Десерти», країна д
   assert.deepEqual(nav.slice(0, 4), ["Головна", "Про нас", "Новини", "Десерти"]);
   assert.ok(!nav.includes("Макарони"));
   assert.equal(await page.evaluate(() => { document.querySelector("#p").value = "0501234567"; return fullTel("#pc", "#p"); }), "+380 501234567");
-  await page.goto(page.url().split("#")[0] + "#order");
+  await page.goto(base + "order.html");
   await page.selectOption("#pc", "48");
   assert.equal(await page.evaluate(() => { document.querySelector("#p").value = "501234567"; return fullTel("#pc", "#p"); }), "+48 501234567");
   assert.deepEqual(errors, []);
@@ -272,7 +280,7 @@ test("на телефоні підказка Тортеняти — широка
   const page = await ctx.newPage();
   await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
   for (const h of ["", "#desserts", "#about", "#reviews", "#order"]) {
-    await page.goto(base + h);
+    await page.goto(base + U(h));
     for (const st of await page.$$(".view.on .stk")) {
       const r = await st.evaluate((e) => { const b = e.querySelector(".stk-b").getBoundingClientRect(); return { w: b.width, h: b.height }; });
       assert.ok(r.w >= 200, `${h || "#home"}: хмаринка завузька (${Math.round(r.w)}px)`);
@@ -323,16 +331,23 @@ test("адмінка: зміна ціни і «немає в наявності�
 test("адмінка: нова новина і допис Instagram", async () => {
   const { page, ctx, errors } = await openAdmin();
   await page.click('.tabs button[data-t="news"]');
-  await page.click("#addnews");
-  await page.fill("#nt0", "Святковий графік");
-  await page.fill("#nx0", "31 грудня працюємо до 18:00.");
+  await page.click("#nn-go");
+  assert.match(await page.textContent("#nn-err"), /заголовок/);
+  assert.equal(page.saves.length, 0);
+  await page.fill("#nn-t", "Святковий графік");
+  await page.fill("#nn-x", "31 грудня працюємо до 18:00.");
+  await page.selectOption("#nn-l", "#order");
+  await page.click("#nn-go");
+  await page.waitForFunction(() => /опубліковано/.test(document.querySelector("#st").textContent));
+  const n = page.saves[0].data;
+  assert.equal(n.items[0].title, "Святковий графік");
+  assert.equal(n.items[0].link, "#order");
+  assert.equal(await page.inputValue("#nn-t"), "", "форма очищається після публікації");
   await page.click("#addig");
   await page.fill('[data-ig="0"]', "https://www.instagram.com/reel/ABCdef123/");
   await page.click("#save");
   await page.waitForFunction(() => /Збережено/.test(document.querySelector("#st").textContent));
-  const n = page.saves[0].data;
-  assert.equal(n.items[0].title, "Святковий графік");
-  assert.deepEqual(n.instagram, ["https://www.instagram.com/reel/ABCdef123/"]);
+  assert.deepEqual(page.saves[1].data.instagram, ["https://www.instagram.com/reel/ABCdef123/"]);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -360,16 +375,32 @@ test("сайт: «тимчасово немає» — сіра картка бе
     r.fulfill({ status: 200, contentType: "text/javascript", body: src });
   });
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(base + "#desserts");
+  await page.goto(base + "desserts.html");
   const kava = page.locator("#g-d .card").first();
   assert.match(await kava.getAttribute("class"), /off/);
   assert.match(await kava.textContent(), /Тимчасово немає/);
   assert.equal(await kava.locator("button[data-d]").count(), 0);
-  await page.goto(base + "#news");
+  await page.goto(base + "news.html");
   const NEWS = require("../news.js");
   assert.equal(await page.locator("#nwlist .nw").count(), NEWS.items.length);
   assert.ok(await page.isVisible("#fbshow"));
   assert.match(await page.textContent(".topnote"), new RegExp(NEWS.banner.slice(0, 10)));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("P1: меню веде на окремі сторінки, а старі адреси з # перекидають", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.click('nav.main a[data-v="about"]');
+  await page.waitForURL(/about\.html$/);
+  assert.ok(await page.isVisible("#v-about"));
+  assert.match(await page.title(), /^Про нас/);
+  await page.goto(base + "#reviews");
+  await page.waitForURL(/reviews\.html$/);
+  assert.ok(await page.isVisible("#v-reviews"));
+  await page.goto(base + "#macarons");
+  await page.waitForURL(/desserts\.html#macarons$/);
+  assert.ok(await page.isVisible("#grp-mac"));
   assert.deepEqual(errors, []);
   await ctx.close();
 });

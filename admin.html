@@ -167,8 +167,15 @@ $("#p-menu").addEventListener("click",function(e){var b=e.target.closest("button
 
 /* ---------- Новини й соцмережі ---------- */
 function linkSel(v){var known=LINKS.some(function(l){return l[0]===v&&l[0]!=="url"});var cur=v===""?"":known?v:"url";return {cur:cur,html:LINKS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===cur?' selected':'')+'>'+l[1]+'</option>'}).join("")}}
-function renderNews(){var N=D.news,h='<h2>Рядок угорі сайту</h2><div class="card"><label for="banner">Текст (до 80 символів, можна залишити порожнім)</label><input type="text" id="banner" maxlength="80" value="'+esc(N.banner)+'"><p class="hint">Наприклад: «31 грудня працюємо до 18:00».</p></div>';
- h+='<h2>Новини <span class="badge">'+N.items.length+'</span><button class="btn small" type="button" id="addnews">+ Додати новину</button></h2>';
+var NN={title:"",text:"",img:"",link:""};
+function newsForm(){var s=imgSrc(NN.img),ls=linkSel(NN.link);return '<h2>📰 Нова новина</h2><div class="card newnews"><p class="hint" style="margin-top:0">Напишіть заголовок і текст, за бажанням додайте фото, і натисніть «Опублікувати». Новина одразу з’явиться на сторінці «Новини» (за 1–2 хвилини).</p>'+
+ '<div class="item" style="box-shadow:none;padding:0;margin:12px 0 0"><button class="ph'+(s?'':' empty')+'" type="button" id="nn-ph" aria-label="Фото до новини">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
+ '<div><label for="nn-t">Заголовок *</label><input type="text" id="nn-t" maxlength="80" placeholder="Наприклад: Святковий графік роботи" value="'+esc(NN.title)+'">'+
+ '<label for="nn-x">Текст</label><textarea id="nn-x" maxlength="700" rows="4" placeholder="Що хочете розповісти гостям?">'+esc(NN.text)+'</textarea>'+
+ '<label for="nn-l">Кнопка «Детальніше» веде на</label><select id="nn-l">'+ls.html.replace(/<option value="url"[^<]*<\/option>/,"")+'</select></div></div>'+
+ '<div class="tg"><button class="btn" type="button" id="nn-go">Опублікувати новину</button><span class="err" id="nn-err" role="alert"></span></div></div>'}
+function renderNews(){var N=D.news,h=newsForm()+'<h2>Рядок угорі сайту</h2><div class="card"><label for="banner">Текст (до 80 символів, можна залишити порожнім)</label><input type="text" id="banner" maxlength="80" value="'+esc(N.banner)+'"><p class="hint">Наприклад: «31 грудня працюємо до 18:00».</p></div>';
+ h+='<h2>Усі новини <span class="badge">'+N.items.length+'</span></h2><p class="hint">Тут можна змінити чи видалити опубліковані новини. Після змін натисніть «Зберегти» внизу.</p>';
  N.items.forEach(function(x,i){var s=imgSrc(x.img),ls=linkSel(x.link||"");h+='<div class="item" data-n="'+i+'">'+
   '<button class="ph'+(s?'':' empty')+'" type="button" data-photo aria-label="Фото до новини">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
   '<div><div class="row"><div><label for="nt'+i+'">Заголовок</label><input type="text" id="nt'+i+'" data-f="title" maxlength="80" value="'+esc(x.title)+'"></div><div class="price" style="flex-basis:160px"><label for="nd'+i+'">Дата</label><input type="date" id="nd'+i+'" data-f="date" value="'+esc(x.date)+'"></div></div>'+
@@ -181,12 +188,19 @@ function renderNews(){var N=D.news,h='<h2>Рядок угорі сайту</h2><
  h+='<h2>Facebook</h2><div class="card"><label for="fb">Адреса сторінки Facebook</label><input type="url" id="fb" value="'+esc(N.facebook)+'" placeholder="https://www.facebook.com/назва-сторінки"><p class="hint">Відкрийте свою сторінку у Facebook на комп’ютері й скопіюйте адресу з рядка браузера. З неї на сайті показується стрічка дописів.</p></div>';
  $("#p-news").innerHTML=h}
 $("#p-news").addEventListener("input",function(e){var t=e.target,N=D.news;
+ if(t.id==="nn-t"){NN.title=t.value;return}if(t.id==="nn-x"){NN.text=t.value;return}if(t.id==="nn-l"){NN.link=t.value;return}
  if(t.id==="banner"){N.banner=t.value;return dirty("news")}if(t.id==="fb"){N.facebook=t.value.trim();return dirty("news")}
  if(t.dataset.ig!=null){N.instagram[t.dataset.ig]=t.value.trim();return dirty("news")}
  var it=t.closest(".item");if(!it)return;var x=N.items[it.dataset.n],f=t.dataset.f;
  if(f==="title"||f==="text"||f==="date")x[f]=t.value;if(f==="link")x.link=t.value.trim();
  if(f==="linksel"){x.link=t.value==="url"?"":t.value;dirty("news");renderNews();if(t.value==="url"){var u=document.getElementById("nu"+it.dataset.n);if(u)u.focus()}return}dirty("news")});
+$("#p-news").addEventListener("change",function(e){if(e.target.id==="nn-l")NN.link=e.target.value});
 $("#p-news").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var N=D.news;
+ if(b.id==="nn-ph"){pickPhoto("novyna-"+translit(NN.title||"foto"),function(k){NN.img=k;renderNews()});return}
+ if(b.id==="nn-go"){if(NN.title.trim().length<2){$("#nn-err").textContent="Напишіть заголовок новини.";$("#nn-t").focus();return}
+  var item={id:uid("n"),date:today(),title:NN.title.trim(),text:NN.text.trim(),img:NN.img,link:NN.link};var before=N.items.slice();N.items.unshift(item);b.disabled=true;status("Публікую новину…");
+  api({action:"save",kind:"news",data:N}).then(function(j){D.news=j.data;DIRTY.news=false;NN={title:"",text:"",img:"",link:""};renderNews();upd();status("Новину «"+item.title+"» опубліковано! На сайті вона з’явиться за 1–2 хвилини.","ok")})
+  .catch(function(er){N.items=before;b.disabled=false;$("#nn-err").textContent=er.message;status(er.message,"err")});return}
  if(b.id==="addnews"){N.items.unshift({id:uid("n"),date:today(),title:"",text:"",img:"",link:""});dirty("news");renderNews();$("#nt0").focus();return}
  if(b.id==="addig"){N.instagram.push("");dirty("news");renderNews();var l=document.querySelectorAll("[data-ig]");l[l.length-1].focus();return}
  if(b.dataset.igdel!=null){N.instagram.splice(Number(b.dataset.igdel),1);dirty("news");renderNews();return}
