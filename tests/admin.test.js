@@ -219,3 +219,41 @@ test("G2: власний домен можна дозволити змінною
   process.env.ALLOWED_ORIGINS = "https://tortenyatko.com.ua";
   try { assert.equal(guard.allowed("https://tortenyatko.com.ua"), true); } finally { delete process.env.ALLOWED_ORIGINS; }
 });
+
+test("S10: з TURNSTILE_SECRET сервер не пропускає форми без перевірки «я не робот»", async () => {
+  const f = global.fetch;
+  const verified = [];
+  global.fetch = async (url, opt) => {
+    if (String(url).startsWith("https://challenges.cloudflare.com/turnstile/v0/siteverify")) {
+      const p = new URLSearchParams(String(opt.body));
+      verified.push(p.get("response"));
+      return { ok: true, status: 200, json: async () => ({ success: p.get("response") === "good-token-1234567" && p.get("secret") === "ts-secret" }) };
+    }
+    return f(url, opt);
+  };
+  process.env.TURNSTILE_SECRET = "ts-secret";
+  try {
+    let r = await res(call(order, good));
+    assert.equal(r.status, 403, "без токена"); assert.match(r.body.error, /не робот/);
+    r = await res(call(order, { ...good, captcha: "bad-token-12345678" }));
+    assert.equal(r.status, 403, "з поганим токеном");
+    r = await res(call(order, { ...good, captcha: "good-token-1234567" }));
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    r = await res(call(review, { name: "Оля", stars: 5, likes: [], text: "Дуже смачно!", captcha: "good-token-1234567" }));
+    assert.equal(r.status, 200);
+    assert.ok(verified.length >= 3);
+  } finally { delete process.env.TURNSTILE_SECRET; global.fetch = f; }
+});
+
+test("S10: якщо Cloudflare не відповідає, замовлення не губиться", async () => {
+  const f = global.fetch;
+  global.fetch = async (url, opt) => {
+    if (String(url).includes("challenges.cloudflare.com")) throw new Error("timeout");
+    return f(url, opt);
+  };
+  process.env.TURNSTILE_SECRET = "ts-secret";
+  try {
+    const r = await res(call(order, { ...good, captcha: "some-token-123456" }));
+    assert.equal(r.status, 200);
+  } finally { delete process.env.TURNSTILE_SECRET; global.fetch = f; }
+});

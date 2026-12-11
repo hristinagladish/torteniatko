@@ -5,6 +5,7 @@
 // TELEGRAM_TOKEN і CHAT_ID. У код їх не вписуємо!
 
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
+const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
 const { sendTelegram } = require("../shared/telegram");
 
 // Прайс береться з menu.js: це єдине місце з цінами (задача P2).
@@ -85,6 +86,7 @@ exports.handler = async (e) => {
   // Пастка для ботів: людина не бачить поле website, бот його заповнює.
   if (b && b.website) return json(200, origin, { ok: true });
   if (!rateOk("order:" + ipOf(e), 5, 10 * 60 * 1000)) return json(429, origin, { error: "Забагато спроб. Спробуйте за кілька хвилин або напишіть нам в Instagram." });
+  if (!(await captchaOk(b.captcha, ipOf(e)))) return json(403, origin, { error: CAPTCHA_ERROR });
   const o = buildOrder(b);
   if (o.error) return json(400, origin, { error: o.error });
   if (!process.env.TELEGRAM_TOKEN || !process.env.CHAT_ID) return json(500, origin, { error: "Сервер замовлень не налаштований." });
