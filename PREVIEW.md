@@ -7,3 +7,5 @@
 - Коли Netlify відновиться: поверни в `index.html` адресу `https://tortenyatko.netlify.app/.netlify/functions/`, закрий цей pull request і видали гілку `api` (задача P4 у беклозі).
 
 Не зливай цей pull request у `main`.
+
+<!-- перезбірка 2026-12-11: нові ключі адмінки -->
