@@ -1,6 +1,7 @@
 // S10: перевірка «я не робот» Cloudflare Turnstile на сервері.
 // Секретний ключ лише в Netlify: змінна TURNSTILE_SECRET (у код його не вписуємо!).
 // Поки змінної немає, перевірка вимкнена, і форми працюють як раніше.
+// Після додавання чи зміни TURNSTILE_SECRET сервер треба перезібрати.
 // Якщо Cloudflare не відповідає, замовлення не губимо: пропускаємо (захищають ще пастка й ліміт запитів).
 async function captchaOk(token, ip) {
   if (!process.env.TURNSTILE_SECRET) return true;
