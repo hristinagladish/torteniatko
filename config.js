@@ -5,7 +5,7 @@
 var API = "https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/";
 // Вхід через Google для адмінки: ідентифікатор клієнта (НЕ секрет, його бачить кожен браузер).
 // Створюється в Google Cloud Console → APIs & Services → Credentials (див. ADMIN.md).
-var GOOGLE_CLIENT_ID = "";
+var GOOGLE_CLIENT_ID = "144885938251-vk7cavv909v6pta4lr5sl95rr3a2cfeo.apps.googleusercontent.com";
 // Рік, коли Мар’яна почала пекти (T8). Звідси сайт сам рахує «N років досвіду».
 // Те саме число записане в netlify/functions/ask.js (SINCE), щоб Тортеня казав так само.
 var SINCE = 2013;
