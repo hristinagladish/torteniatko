@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Сторінку не знайдено — Тортенятко</title>
+<link rel="icon" href="/torteniatko/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF3E8;--ink:#3B2A20;--mut:#7A6656;--acc:#4A3428;--gtxt:#8C5E2E}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Nunito","Segoe UI",Arial,sans-serif;padding:24px;text-align:center}
+main{max-width:520px}.m{width:150px;height:150px;margin:0 auto 10px;transform:rotate(-6deg);filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 12px rgba(60,35,20,.2))}
+.m svg{width:100%;height:100%}
+h1{font:500 clamp(30px,6vw,44px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 10px}h1 em{color:var(--gtxt)}
+p{color:var(--mut);margin:0 0 22px}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+a{display:inline-flex;padding:12px 20px;border-radius:40px;font:800 14px/1 "Nunito",sans-serif;text-decoration:none;background:var(--acc);color:#fff}
+a.g{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+</style>
+</head>
+<body>
+<main>
+ <div class="m" id="m" aria-hidden="true"></div>
+ <h1>Ой, цієї сторінки <em>немає</em></h1>
+ <p>Тортеня шукало всюди, навіть у кошику з макаронами, але такої сторінки не знайшло. Можливо, адреса змінилась.</p>
+ <nav><a href="/torteniatko/">На головну</a><a class="g" href="/torteniatko/desserts.html">Десерти</a><a class="g" href="/torteniatko/order.html">Замовити</a></nav>
+</main>
+<script>
+/* Старі адреси на кшталт /torteniatko/#desserts GitHub віддає як звичайну сторінку, а сюди потрапляють лише справді неіснуючі. */
+function mascot(mode,vb){ // mode: 'wave' | 'point'
+ var arms = mode==='point'
+  ? '<path d="M96 76 Q108 74 114 70" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round" fill="none"/><g class="fing"><circle cx="115" cy="69" r="5.5" fill="#F6E2C4" stroke="#7A4E2D" stroke-width="2.5"/><path d="M119 68 L127 66" stroke="#7A4E2D" stroke-width="4.5" stroke-linecap="round"/></g>'
+  : '<g class="wav"><path d="M96 74 Q108 64 110 52" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="110" cy="49" r="6" fill="#F6E2C4" stroke="#7A4E2D" stroke-width="2.5"/></g>';
+ return '<svg viewBox="'+(vb||"0 0 132 132")+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+ +'<ellipse cx="60" cy="121" rx="40" ry="6" fill="#000" opacity=".12"/>'
+ // legs
+ +'<path d="M46 104 v10 M74 104 v10" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="116" rx="7" ry="4" fill="#7A4E2D"/><ellipse cx="76" cy="116" rx="7" ry="4" fill="#7A4E2D"/>'
+ // left arm
+ +'<path d="M24 78 Q14 84 12 94" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="12" cy="96" r="5.5" fill="#F6E2C4" stroke="#7A4E2D" stroke-width="2.5"/>'
+ + arms
+ // body sponge
+ +'<rect x="20" y="50" width="80" height="56" rx="18" fill="#F3D3A3" stroke="#7A4E2D" stroke-width="3"/>'
+ // chocolate layer
+ +'<path d="M21 99 H99" stroke="#A0673E" stroke-width="6"/>'
+  // cream top with drips
+ +'<path d="M20 64 V58 Q20 44 36 44 H84 Q100 44 100 58 V64 Q96 72 92 64 Q88 56 84 66 Q80 76 76 64 Q72 56 66 64 Q60 72 56 64 Q52 56 46 66 Q42 74 38 64 Q34 56 28 66 Q24 72 20 64 Z" fill="#FFF8EE" stroke="#7A4E2D" stroke-width="3" stroke-linejoin="round"/>'
+ // sprinkles
+ +'<path d="M38 52 l5 -2 M58 49 l4 3 M76 52 l5 -1 M48 56 l3 3" stroke="#E07A8B" stroke-width="2.6" stroke-linecap="round"/><path d="M68 54 l4 -2 M30 55 l3 2" stroke="#7CC1B5" stroke-width="2.6" stroke-linecap="round"/>'
+ // cherry
+ +'<path d="M62 30 Q66 18 76 14" stroke="#5B7B3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 16 q8 -6 12 2 q-8 4 -12 -2z" fill="#7BA84A"/>'
+ +'<circle cx="60" cy="36" r="10" fill="#D93E4C" stroke="#7A4E2D" stroke-width="3"/><circle cx="56" cy="32" r="3" fill="#fff" opacity=".75"/>'
+ // face
+ +'<g class="eyes"><ellipse cx="47" cy="77" rx="5" ry="6" fill="#3B2A20"/><ellipse cx="73" cy="77" rx="5" ry="6" fill="#3B2A20"/><circle cx="49" cy="75" r="1.8" fill="#fff"/><circle cx="75" cy="75" r="1.8" fill="#fff"/></g>'
+ +'<ellipse cx="38" cy="90" rx="6" ry="3.5" fill="#F28C9B" opacity=".7"/><ellipse cx="82" cy="90" rx="6" ry="3.5" fill="#F28C9B" opacity=".7"/>'
+ +'<path d="M53 88 Q60 96 67 88" stroke="#3B2A20" stroke-width="3" fill="#C9505E" stroke-linecap="round" stroke-linejoin="round"/>'
+ +'</svg>';
+}
+document.getElementById("m").innerHTML=mascot("wave");
+</script>
+</body>
+</html>

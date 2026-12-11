@@ -469,3 +469,23 @@ test("S10: на сторінках із формами вантажиться п
     await ctx.close();
   }
 });
+
+test("швидкість: сторінки на телефоні не «стрибають» під час завантаження (CLS < 0.1)", async () => {
+  for (const file of ["", "about.html", "gallery.html", "desserts.html", "order.html", "reviews.html"]) {
+    const ctx = await browser.newContext({ viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); });
+    await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps|cloudflare/, (r) => r.abort());
+    await page.goto(base + file);
+    await page.waitForTimeout(800);
+    const cls = await page.evaluate(() => window.__cls);
+    assert.ok(cls < 0.1, (file || "головна") + ": зсув " + cls.toFixed(3));
+    await ctx.close();
+  }
+});
+
+test("сторінка 404 існує і веде на головну", () => {
+  const html = fs.readFileSync(path.join(ROOT, "404.html"), "utf8");
+  assert.match(html, /href="\/torteniatko\/"/);
+  assert.match(html, /noindex/);
+});
