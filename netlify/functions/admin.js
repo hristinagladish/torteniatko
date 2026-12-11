@@ -12,6 +12,7 @@
 //   GITHUB_TOKEN      ключ GitHub з правом змінювати лише цей репозиторій (Contents: Read and write)
 //   GITHUB_REPO       необов'язково, за замовчуванням hristinagladish/torteniatko
 //   GITHUB_BRANCHES   необов'язково, за замовчуванням "main,api" (гілки, яких немає, пропускаються)
+// Після зміни цих змінних сервер треба перезібрати: Netlify бачить нові значення лише в новій збірці.
 
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 const { readData, writeData } = require("../shared/datafile");
