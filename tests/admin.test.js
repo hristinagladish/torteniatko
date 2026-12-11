@@ -141,6 +141,19 @@ test("адмінка: новина і допис Instagram зберігають�
   assert.deepEqual(saved.instagram, ["https://www.instagram.com/reel/ABCdef123/"]);
 });
 
+test("адмінка: новина з кількома фото (до 10)", async () => {
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.news;
+  d.items.unshift({ id: "n10", date: "2026-12-20", title: "Наш день народження", text: "Дякуємо!", img: "", imgs: ["u-a-1.jpg", "u-b-2", "u-c-3.jpg"], link: "" });
+  const r = await res(call(admin, { token: TOKEN, action: "save", kind: "news", data: d }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const saved = readData(files["main:news.js"].text).items[0];
+  assert.deepEqual(saved.imgs, ["u-a-1.jpg", "u-b-2", "u-c-3.jpg"]);
+  assert.equal(saved.img, "u-a-1.jpg", "перше фото = обкладинка");
+  d.items[0].imgs = Array.from({ length: 11 }, (_, i) => "u-x-" + i);
+  const bad = await res(call(admin, { token: TOKEN, action: "save", kind: "news", data: d }));
+  assert.equal(bad.status, 400); assert.match(bad.body.error, /10 фото/);
+});
+
 test("адмінка: фото завантажується в папку img", async () => {
   const jpg = "data:image/jpeg;base64," + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(2000, 1)]).toString("base64");
   const r = await res(call(admin, { token: TOKEN, action: "upload", name: "Tort Medovyk", image: jpg }));

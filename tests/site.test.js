@@ -404,3 +404,51 @@ test("P1: меню веде на окремі сторінки, а старі а
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("адмінка: до нової новини можна додати кілька фото одразу", async () => {
+  const { page, ctx, errors } = await openAdmin();
+  let n = 0;
+  await page.unroute(/\/functions\/admin/);
+  const { readData } = require("../netlify/shared/datafile");
+  const data = { menu: readData(fs.readFileSync(path.join(ROOT, "menu.js"), "utf8")), news: readData(fs.readFileSync(path.join(ROOT, "news.js"), "utf8")), reviews: readData(fs.readFileSync(path.join(ROOT, "reviews.js"), "utf8")) };
+  const saves = [];
+  await page.route(/\/functions\/admin/, (r) => {
+    const b = JSON.parse(r.request().postData());
+    const ok = (o) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify(o) });
+    if (b.action === "upload") return ok({ ok: true, img: "u-foto-" + (++n) + ".jpg" });
+    if (b.action === "save") { saves.push(b); return ok({ ok: true, changed: true, data: b.data }); }
+    return ok({ ok: true, data });
+  });
+  await page.click('.tabs button[data-t="news"]');
+  const img = fs.readFileSync(path.join(ROOT, "img", "icon.png"));
+  const [fc] = await Promise.all([page.waitForEvent("filechooser"), page.click('[data-padd="new"]')]);
+  await fc.setFiles([1, 2, 3].map((i) => ({ name: "f" + i + ".png", mimeType: "image/png", buffer: img })));
+  await page.waitForFunction(() => document.querySelectorAll('[data-pg="new"] .pgi').length === 3);
+  await page.click('[data-pg="new"] [data-first="2"]');
+  await page.fill("#nn-t", "Фотозвіт зі свята");
+  await page.click("#nn-go");
+  await page.waitForFunction(() => /опубліковано/.test(document.querySelector("#st").textContent));
+  const it = saves[0].data.items[0];
+  assert.deepEqual(it.imgs, ["u-foto-3.jpg", "u-foto-1.jpg", "u-foto-2.jpg"]);
+  assert.equal(it.img, "u-foto-3.jpg");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("сайт: новина з кількома фото показує мініатюри й відкриває їх на весь екран", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps|instagram\.com|facebook\.com/, (r) => r.abort());
+  await page.route(/\/news\.js$/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: 'var NEWS={"banner":"","facebook":"","instagram":[],"items":[{"id":"a","date":"2026-12-20","title":"Свято","text":"Фото","img":"grusha","imgs":["grusha","mango","laym","kava","malyna","ferrero"],"link":""}]};' }));
+  const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(base + "news.html");
+  assert.equal(await page.locator("#nwlist .nwth .nwp").count(), 4);
+  assert.match(await page.textContent("#nwlist .nwc"), /6/);
+  await page.click('#nwlist .nwth .nwp[data-k="2"]');
+  assert.ok(await page.isVisible("#lb"));
+  assert.match(await page.textContent("#lb p"), /3 з 6/);
+  await page.keyboard.press("ArrowRight");
+  assert.match(await page.textContent("#lb p"), /4 з 6/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
