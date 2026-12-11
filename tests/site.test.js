@@ -452,3 +452,20 @@ test("сайт: новина з кількома фото показує мін�
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("S10: на сторінках із формами вантажиться перевірка «я не робот» і рендериться в кожну форму", async () => {
+  for (const [file, key] of [["order.html", "order"], ["party.html", "req"], ["reviews.html", "rev"]]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps|cloudflareinsights/, (r) => r.abort());
+    // підміняємо скрипт Cloudflare: фіксуємо, куди він малює перевірку
+    await page.route(/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript",
+      body: "window.turnstile={render:function(el,o){window.__ts=(window.__ts||[]).concat(el.dataset.ts+':'+o.sitekey);return 1},getResponse:function(){return 'tok-1234567890'},reset:function(){}};window.onTs&&window.onTs();" }));
+    await page.goto(base + file);
+    await page.waitForFunction(() => window.__ts && window.__ts.length > 0);
+    const r = await page.evaluate(() => window.__ts);
+    assert.deepEqual(r, [key + ":" + (await page.evaluate(() => TURNSTILE_SITEKEY))], file);
+    assert.equal(await page.evaluate((k) => tsToken(k), key), "tok-1234567890");
+    await ctx.close();
+  }
+});
