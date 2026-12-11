@@ -518,27 +518,27 @@ input[type=date]{cursor:pointer}
 html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nums}
 </style>
 </head>
-<body>
+<body data-page="home">
 <div class="topnote">Онлайн-замовлення до 1000 грн за раз</div>
 <header>
  <div class="wrap">
   <div class="top">
-   <a class="logo" href="#home" aria-label="Тортенятко, на головну"><span class="lg"></span></a>
+   <a class="logo" href="./" aria-label="Тортенятко, на головну"><span class="lg"></span></a>
    <nav class="main" id="nav" aria-label="Меню">
-    <a href="#home" data-v="home">Головна</a>
-    <a href="#about" data-v="about">Про нас</a>
-    <a href="#news" data-v="news">Новини</a>
-    <a href="#desserts" data-v="desserts">Десерти</a>
-    <a href="#bread" data-v="bread">Хліб</a>
-    <a href="#party" data-v="party">На свято</a>
-    <a href="#gallery" data-v="gallery">Галерея</a>
-    <a href="#reviews" data-v="reviews">Відгуки</a>
-    <a href="#contacts" data-v="contacts">Контакти</a>
-    <a href="#order" data-v="order">Замовлення</a>
+    <a href="./" data-v="home">Головна</a>
+    <a href="about.html" data-v="about">Про нас</a>
+    <a href="news.html" data-v="news">Новини</a>
+    <a href="desserts.html" data-v="desserts">Десерти</a>
+    <a href="bread.html" data-v="bread">Хліб</a>
+    <a href="party.html" data-v="party">На свято</a>
+    <a href="gallery.html" data-v="gallery">Галерея</a>
+    <a href="reviews.html" data-v="reviews">Відгуки</a>
+    <a href="contacts.html" data-v="contacts">Контакти</a>
+    <a href="order.html" data-v="order">Замовлення</a>
    </nav>
    <div class="ctl">
     <a class="ib" href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-    <a class="ib" href="#contacts" aria-label="Контакти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a class="ib" href="contacts.html" aria-label="Контакти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
     <button class="ib" id="theme" type="button" aria-label="Змінити тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="ib" id="cartb" type="button" aria-label="Кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5M9 13v4M12 13v4M15 13v4"/></svg><b class="cnt" hidden>0</b></button>
     <button class="ib" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -553,32 +553,32 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 <div class="view" id="v-home">
  <section class="sh" id="slider" aria-roledescription="карусель">
   <div class="slides" id="slides">
-   <div class="sl"><img src="img/desserts-hero.webp" fetchpriority="high" alt="Корпусні десерти Тортенятко"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="#order"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/malyna.webp" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від <span data-menu="min:desserts">90</span> грн.</p><a class="go" href="#desserts"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/rasp.webp" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p><span data-menu="count:macarons">7</span> смаків по <span data-menu="min:macarons">79</span> грн: від апельсина до Снікерса.</p><a class="go" href="#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
-   <div class="sl"><img src="img/bread.webp" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p><span data-menu="count:bread">8</span> сортів щодня. Від <span data-menu="min:bread">34</span> грн.</p><a class="go" href="#bread"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/desserts-hero.webp" fetchpriority="high" alt="Корпусні десерти Тортенятко"><div class="wrap"><div class="tx"><div class="st" id="st"></div><h1>Десерти, макарони<br>й хліб</h1><p>Власного виробництва. Сімейна кондитерська «Тортенятко» зі Стрия.</p><a class="go" href="order.html"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/malyna.webp" alt="Десерт малина"><div class="wrap"><div class="tx"><h2 class="h">Корпусні<br>десерти</h2><p>Мус у формі справжніх фруктів. Від <span data-menu="min:desserts">90</span> грн.</p><a class="go" href="desserts.html"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/rasp.webp" alt="Макарон малина"><div class="wrap"><div class="tx"><h2 class="h">Макарони</h2><p><span data-menu="count:macarons">7</span> смаків по <span data-menu="min:macarons">79</span> грн: від апельсина до Снікерса.</p><a class="go" href="desserts.html#macarons"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
+   <div class="sl"><img src="img/bread.webp" alt="Бездріжджовий хліб"><div class="wrap"><div class="tx"><h2 class="h">Бездріжджовий<br>хліб</h2><p><span data-menu="count:bread">8</span> сортів щодня. Від <span data-menu="min:bread">34</span> грн.</p><a class="go" href="bread.html"><span class="gi2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg></span><u>Замовити</u></a></div></div></div>
   </div>
   <div class="wrap dw"><div class="dots" id="dots"></div><div class="harr"><button id="prev" type="button" aria-label="Попередній банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hpause" type="button" aria-label="Зупинити автоматичне гортання" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button><span id="hcnt">01 / 04</span><button id="next" type="button" aria-label="Наступний банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  </section>
 
  <section class="band"><div class="wrap split">
-  <div class="intro"><span class="label">Хіти</span><h2>Улюблене від <span class="acc">Тортенятка</span></h2><p>Корпусні десерти у формі фруктів: найпопулярніше в нашій вітрині. Спробуйте всі!</p><a class="btn" href="#desserts">Дивитися меню</a><div class="stk inl" data-tips="home"></div></div>
+  <div class="intro"><span class="label">Хіти</span><h2>Улюблене від <span class="acc">Тортенятка</span></h2><p>Корпусні десерти у формі фруктів: найпопулярніше в нашій вітрині. Спробуйте всі!</p><a class="btn" href="desserts.html">Дивитися меню</a><div class="stk inl" data-tips="home"></div></div>
   <div class="row3" id="hits"></div>
  </div></section>
 
  <section class="sec"><div class="wrap">
   <span class="label">Наше меню</span><h2 class="h2">Що ми <span class="acc">готуємо</span></h2>
   <div class="mosaic">
-   <a class="cat" href="#desserts"><img src="img/mango.webp" alt=""><div class="c"><h3>Корпусні десерти</h3><span><span data-menu="count:desserts">8</span> смаків · від <span data-menu="min:desserts">90</span> грн</span></div></a>
-   <a class="cat" href="#macarons"><img src="img/orange.webp" alt=""><div class="c"><h3>Макарони</h3><span><span data-menu="count:macarons">7</span> смаків · <span data-menu="min:macarons">79</span> грн</span></div></a>
-   <a class="cat" href="#macarons"><img src="img/ferrero.webp" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · <span data-menu="min:macarons">79</span> грн</span></div></a>
-   <a class="cat wide" href="#bread"><img src="img/bread.webp" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · <span data-menu="count:bread">8</span> сортів · від <span data-menu="min:bread">34</span> грн</span></div></a>
+   <a class="cat" href="desserts.html"><img src="img/mango.webp" alt=""><div class="c"><h3>Корпусні десерти</h3><span><span data-menu="count:desserts">8</span> смаків · від <span data-menu="min:desserts">90</span> грн</span></div></a>
+   <a class="cat" href="desserts.html#macarons"><img src="img/orange.webp" alt=""><div class="c"><h3>Макарони</h3><span><span data-menu="count:macarons">7</span> смаків · <span data-menu="min:macarons">79</span> грн</span></div></a>
+   <a class="cat" href="desserts.html#macarons"><img src="img/ferrero.webp" alt=""><div class="c"><h3>Ферреро Роше</h3><span>макарон · <span data-menu="min:macarons">79</span> грн</span></div></a>
+   <a class="cat wide" href="bread.html"><img src="img/bread.webp" alt=""><div class="c"><h3>Хліб</h3><span>бездріжджовий · <span data-menu="count:bread">8</span> сортів · від <span data-menu="min:bread">34</span> грн</span></div></a>
   </div>
  </div></section>
 
  <section class="band"><div class="wrap split rev">
   <div class="pics3"><img src="img/b6.webp" alt="Хліб Фромаж" loading="lazy"><img src="img/b3.webp" alt="Гарбузовий хліб" loading="lazy"><img src="img/b7.webp" alt="Хліб з журавлиною" loading="lazy"></div>
-  <div class="intro"><span class="label">Пекарня</span><h2>Хліб, що пахне <span class="acc">домом</span></h2><p>Увесь наш хліб бездріжджовий. Фромаж із сиром і цибулею, гарбузовий з медом, житній з журавлиною. Випікаємо щодня.</p><a class="btn" href="#bread">Обрати хліб</a></div>
+  <div class="intro"><span class="label">Пекарня</span><h2>Хліб, що пахне <span class="acc">домом</span></h2><p>Увесь наш хліб бездріжджовий. Фромаж із сиром і цибулею, гарбузовий з медом, житній з журавлиною. Випікаємо щодня.</p><a class="btn" href="bread.html">Обрати хліб</a></div>
  </div></section>
 
  <section class="sec"><div class="wrap">
@@ -594,7 +594,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
  <section class="band"><div class="wrap">
   <span class="label">Галерея</span><h2 class="h2">З нашої <span class="acc">кухні</span></h2>
   <div class="gal" id="gt"></div>
-  <p style="margin:30px 0 0"><a class="btn line" href="#gallery">Уся галерея</a></p>
+  <p style="margin:30px 0 0"><a class="btn line" href="gallery.html">Уся галерея</a></p>
  </div></section>
 </div>
 
@@ -602,7 +602,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 <div class="view" id="v-desserts"><div class="wrap">
  <div class="ph-head"><span class="label">Меню</span><h1>Наші <span class="acc">десерти</span></h1><p>Корпусні десерти у формі фруктів і французькі макарони. Продаємо поштучно: додайте потрібну кількість у кошик.</p><div class="stk" data-tips="desserts"></div></div>
  <div class="tabs" data-tabs></div>
- <nav class="grps" aria-label="Групи десертів"><a href="#desserts" data-g="grp-d">Корпусні десерти <span data-menu="count:desserts">8</span></a><a href="#macarons" data-g="grp-mac">Макарони <span data-menu="count:macarons">7</span></a></nav>
+ <nav class="grps" aria-label="Групи десертів"><a href="desserts.html" data-g="grp-d">Корпусні десерти <span data-menu="count:desserts">8</span></a><a href="desserts.html#macarons" data-g="grp-mac">Макарони <span data-menu="count:macarons">7</span></a></nav>
  <section class="grp" id="grp-d" aria-labelledby="gh-d"><div class="gh"><h2 class="h2" id="gh-d">Корпусні <span class="acc">десерти</span></h2><p>Мус у формі фруктів, ягід і горіхів.</p></div><div class="grid" id="g-d"></div></section>
  <section class="grp" id="grp-mac" aria-labelledby="gh-m"><div class="gh"><h2 class="h2" id="gh-m"><span class="acc">Макарони</span></h2><p>Усі смаки по <span data-menu="min:macarons">79</span> грн за штуку. Міксуйте сміливо!</p></div><div class="grid" id="g-m"></div></section>
 </div></div>
@@ -656,7 +656,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
   </div>
  </section>
 
- <section class="sec rvlink"><a class="btn" href="#reviews">Відгуки наших гостей →</a></section>
+ <section class="sec rvlink"><a class="btn" href="reviews.html">Відгуки наших гостей →</a></section>
 </div></div>
 
 <!-- CONTACTS -->
@@ -706,9 +706,9 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 <div class="view" id="v-party"><div class="wrap">
  <div class="ph-head"><span class="label">Свята й великі замовлення</span><h1>Смаколики <span class="acc">на свято</span></h1><p>Потрібно більше, ніж на 1000 грн? День народження, хрестини, корпоратив чи просто велика родина? Залиште запит, і ми зв’яжемося з вами, щоб узгодити смаки, кількість і ціну. Це лише запит, оплачувати нічого не потрібно.</p><div class="stk" data-tips="party"></div></div>
  <div class="row3 party" style="margin:34px 0 10px">
-  <a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="img/desserts-hero.webp" alt="Корпусні десерти"></div><h3>Набір десертів</h3><div class="sub">Груші, манго, малина та інші фрукти з мусу</div></a>
-  <a class="tile" href="#macarons"><div class="im"><img loading="lazy" src="img/ferrero.webp" alt="Макарон Ферреро Роше"></div><h3>Набір макаронів</h3><div class="sub"><span data-menu="count:macarons">7</span> смаків, можна змішати</div></a>
-  <a class="tile" href="#bread"><div class="im"><img loading="lazy" src="img/b6.webp" alt="Хліб Фромаж"></div><h3>Хліб до столу</h3><div class="sub">Бездріжджовий, кілька сортів</div></a>
+  <a class="tile" href="desserts.html"><div class="im"><img loading="lazy" src="img/desserts-hero.webp" alt="Корпусні десерти"></div><h3>Набір десертів</h3><div class="sub">Груші, манго, малина та інші фрукти з мусу</div></a>
+  <a class="tile" href="desserts.html#macarons"><div class="im"><img loading="lazy" src="img/ferrero.webp" alt="Макарон Ферреро Роше"></div><h3>Набір макаронів</h3><div class="sub"><span data-menu="count:macarons">7</span> смаків, можна змішати</div></a>
+  <a class="tile" href="bread.html"><div class="im"><img loading="lazy" src="img/b6.webp" alt="Хліб Фромаж"></div><h3>Хліб до столу</h3><div class="sub">Бездріжджовий, кілька сортів</div></a>
  </div>
  <ol class="steps" style="margin:46px 0 10px">
   <li><b>Залиште запит</b>Що, на коли і скільки гостей.</li>
@@ -746,7 +746,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
   <div>
    <div class="pick"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Самовивіз</b><p>Забрати замовлення можна в нашій кондитерській: <strong>вул. Б. Хмельницького, 68, м. Стрий</strong>, щодня з 9:00 до 21:00. <a href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.%20%D0%91.%20%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2068%2C%20%D0%A1%D1%82%D1%80%D0%B8%D0%B9" target="_blank" rel="noopener">Показати на карті</a></p></div></div>
    <div class="pick taxi"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/><path d="M10 6V4h4v2"/></svg></div><div><b>Або замовимо вам таксі</b><p>Власної доставки в нас немає, але ми можемо відправити замовлення таксі. Ціна доставки залежить від тарифу служби таксі: її ми узгодимо з вами особисто по телефону або в повідомленнях, якщо напишете нам самі: <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>.</p></div></div>
-   <div class="warn">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> чи <a href="#party">залиште запит на свято</a>.</div>
+   <div class="warn">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> або <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> чи <a href="party.html">залиште запит на свято</a>.</div>
    <form id="f" novalidate>
     <div class="hp" aria-hidden="true"><label for="website">Не заповнюйте це поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div><label for="n">Ім’я *</label><input id="n" type="text" autocomplete="name" required></div>
@@ -769,8 +769,8 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 <footer><div class="wrap">
  <div class="cols">
   <div><span class="lg"></span><p>Сімейна кондитерська й виробництво.<br>вул. Б. Хмельницького, 68, м. Стрий</p></div>
-  <div><h3>Меню</h3><a href="#about">Про нас</a><a href="#desserts">Десерти</a><a href="#macarons">Макарони</a><a href="#bread">Хліб</a><a href="#party">На свято</a><a href="#gallery">Галерея</a></div>
-  <div><h3>Інформація</h3><a href="#news">Новини</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a><a href="#order">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
+  <div><h3>Меню</h3><a href="about.html">Про нас</a><a href="desserts.html">Десерти</a><a href="desserts.html#macarons">Макарони</a><a href="bread.html">Хліб</a><a href="party.html">На свято</a><a href="gallery.html">Галерея</a></div>
+  <div><h3>Інформація</h3><a href="news.html">Новини</a><a href="reviews.html">Відгуки</a><a href="contacts.html">Контакти</a><a href="order.html">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
   <div><h3>Соцмережі</h3><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
@@ -780,7 +780,7 @@ html,h1,h2,h3,.steps li::before,.rvsum b,.facts b{font-variant-numeric:lining-nu
 <aside id="cart" aria-label="Кошик" aria-hidden="true">
  <div class="hd"><h3>Кошик</h3><button class="ib" id="cartx" type="button" aria-label="Закрити кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="bd" id="cartbd"></div>
- <div class="ft"><p class="pnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Самовивіз</b> з вул. Б. Хмельницького, 68 або <b>таксі</b> за тарифом служби</span></p><a class="btn" href="#order" id="go">Оформити замовлення</a></div>
+ <div class="ft"><p class="pnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Самовивіз</b> з вул. Б. Хмельницького, 68 або <b>таксі</b> за тарифом служби</span></p><a class="btn" href="order.html" id="go">Оформити замовлення</a></div>
 </aside>
 <button id="fab" type="button" aria-label="Відкрити кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" hidden>0</b></button>
 
@@ -822,12 +822,12 @@ function card(id,img,name,desc,price,off){ITEMS[id]={name:name,price:price,img:i
 $("#g-d").innerHTML=MENU.desserts.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
 $("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
 $("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
-$("#hits").innerHTML=MENU.hits().map(function(x){return '<a class="tile" href="#desserts"><div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt="Десерт '+esc(x.name)+'"></div><h3>'+esc(x.name)+'</h3><div class="sub">'+x.price+' грн</div></a>'}).join("");
+$("#hits").innerHTML=MENU.hits().map(function(x){return '<a class="tile" href="desserts.html"><div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt="Десерт '+esc(x.name)+'"></div><h3>'+esc(x.name)+'</h3><div class="sub">'+x.price+' грн</div></a>'}).join("");
 /* рядок угорі сайту з адмінки */
 if(window.NEWS&&NEWS.banner){document.querySelectorAll(".topnote").forEach(function(e){e.textContent=NEWS.banner})}else document.querySelectorAll(".topnote").forEach(function(e){if(window.NEWS&&NEWS.banner==="")e.hidden=true});
-var TABS='<a href="#desserts" data-v="desserts">Десерти й макарони</a><a href="#bread" data-v="bread">Хліб</a>';
+var TABS='<a href="desserts.html" data-v="desserts">Десерти й макарони</a><a href="bread.html" data-v="bread">Хліб</a>';
 document.querySelectorAll("[data-tabs]").forEach(function(t){t.innerHTML=TABS});
-document.querySelectorAll(".grps a").forEach(function(a){a.addEventListener("click",function(e){if(location.hash===a.getAttribute("href")){e.preventDefault();if(a.dataset.g==="grp-d")scrollTo({top:0,behavior:"smooth"});else document.getElementById(a.dataset.g).scrollIntoView({behavior:"smooth"})}})});
+document.querySelectorAll(".grps a").forEach(function(a){a.addEventListener("click",function(e){if(document.body.dataset.page!=="desserts")return;e.preventDefault();var g=a.dataset.g;history.replaceState(null,"",g==="grp-mac"?"#macarons":location.pathname+location.search);document.querySelectorAll(".grps a").forEach(function(x){x.classList.toggle("cur",x===a)});if(g==="grp-d")scrollTo({top:0,behavior:"smooth"});else document.getElementById(g).scrollIntoView({behavior:"smooth"})})});
 
 function lines(){return Object.keys(Q).filter(function(k){return Q[k]>0&&ITEMS[k]&&!ITEMS[k].off}).map(function(k){return {id:k,n:ITEMS[k].name,q:Q[k],p:ITEMS[k].price,img:ITEMS[k].img}})}
 function total(){var t=0;lines().forEach(function(l){t+=l.p*l.q});return t}
@@ -942,7 +942,13 @@ try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23
 
 /* router */
 var TT={about:"Про нас",news:"Новини",reviews:"Відгуки гостей",party:"Смаколики на свято",desserts:"Десерти й макарони",bread:"Хліб",gallery:"Галерея",contacts:"Контакти",order:"Замовлення"};
-function route(){var h=(location.hash||"#home").slice(1),sub=null;if(h==="macarons"){h="desserts";sub="grp-mac"}if(!document.getElementById("v-"+h))h="home";
+/* P1: кожна сторінка це окремий файл (about.html, desserts.html…), який робить tools/pages.js.
+   Старі адреси на кшталт index.html#desserts перекидають на desserts.html. */
+var PAGE=document.body.dataset.page||"home";
+function pageUrl(v){return v==="home"?"./":v+".html"}
+(function(){var h=location.hash.slice(1);if(!h)return;if(h==="macarons"){if(PAGE!=="desserts")location.replace("desserts.html#macarons");return}
+ if(h!==PAGE&&/^[a-z]+$/.test(h)&&document.getElementById("v-"+h))location.replace(pageUrl(h)+location.search)})();
+function route(){var h=PAGE,sub=null;if(PAGE==="desserts"&&location.hash==="#macarons")sub="grp-mac";if(!document.getElementById("v-"+h))h="home";
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
  document.querySelectorAll("nav.main a,.tabs a").forEach(function(a){a.classList.toggle("cur",a.dataset.v===h)});
  document.title=(TT[h]?TT[h]+" — ":"")+"Тортенятко — кондитерська та пекарня у Стрию";
@@ -1025,14 +1031,14 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
  var MON=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
  function dt(d){var p=String(d).split("-");return Number(p[2])+" "+MON[Number(p[1])-1]+" "+p[0]}
  var L=(N.items||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
- $("#nwlist").innerHTML=L.length?L.map(function(x){var ext=/^https:/.test(x.link||"");return '<article class="nw">'+(x.img?'<div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt=""></div>':'')+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
+ $("#nwlist").innerHTML=L.length?L.map(function(x){var ext=/^https:/.test(x.link||"");return '<article class="nw">'+(x.img?'<div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt=""></div>':'')+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(/^#[a-z]+$/.test(x.link)?(x.link==="#macarons"?"desserts.html#macarons":x.link==="#home"?"./":x.link.slice(1)+".html"):x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
  var ig=N.instagram||[],igLoaded=false;
  $("#iglist").innerHTML=ig.length?ig.map(function(u){return '<blockquote class="instagram-media" data-instgrm-permalink="'+esc(u)+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+esc(u)+'" target="_blank" rel="noopener">Дивитися допис в Instagram</a></blockquote>'}).join(""):
   '<div class="igempty"><p>Свіжі дописи, рілси й сторіс щодня в нашому Instagram <b>@torteniatko.bakery</b>.</p><a class="btn" href="https://www.instagram.com/torteniatko.bakery/" target="_blank" rel="noopener">Дивитися в Instagram</a></div>';
  function loadIG(){if(igLoaded||!ig.length)return;igLoaded=true;var sc=document.createElement("script");sc.async=true;sc.src="https://www.instagram.com/embed.js";document.body.appendChild(sc)}
  if(N.facebook)$("#fblink").href=N.facebook;
  $("#fbshow").onclick=function(){var w=Math.min(500,$("#fbbox").clientWidth-4);$("#fbbox").innerHTML='<iframe title="Дописи Тортенятка у Facebook" src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(N.facebook||"")+'&tabs=timeline&width='+w+'&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=uk_UA" width="'+w+'" height="640" style="border:none;overflow:hidden;max-width:100%" loading="lazy" allow="encrypted-media"></iframe><p class="hint">Не бачите дописів? <a href="'+esc(N.facebook)+'" target="_blank" rel="noopener">Відкрийте нашу сторінку у Facebook</a>.</p>'};
- window.addEventListener("hashchange",function(){if(location.hash==="#news")loadIG()});if(location.hash==="#news")loadIG();
+ if(document.body.dataset.page==="news")loadIG();
 })();
 /* ===== Тортеня-наліпка: підказки на сторінках (натисни, щоб побачити наступну) ===== */
 var TIPS={
