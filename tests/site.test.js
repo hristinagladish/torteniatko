@@ -370,7 +370,7 @@ test("сайт: «тимчасово немає» — сіра картка бе
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
   await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps|instagram\.com|facebook\.com/, (r) => r.abort());
-  await page.route(/\/menu\.js$/, async (r) => {
+  await page.route(/\/menu\.js(\?|$)/, async (r) => {
     const src = fs.readFileSync(path.join(ROOT, "menu.js"), "utf8").replace('"id": "kava", "name": "Карамельна кава", "price": 90, "img": "kava", "desc": "Корпусний десерт"', '"id": "kava", "name": "Карамельна кава", "price": 90, "img": "kava", "desc": "Корпусний десерт", "off": true');
     r.fulfill({ status: 200, contentType: "text/javascript", body: src });
   });
@@ -439,7 +439,7 @@ test("сайт: новина з кількома фото показує мін�
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
   await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps|instagram\.com|facebook\.com/, (r) => r.abort());
-  await page.route(/\/news\.js$/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: 'var NEWS={"banner":"","facebook":"","instagram":[],"items":[{"id":"a","date":"2026-12-20","title":"Свято","text":"Фото","img":"grusha","imgs":["grusha","mango","laym","kava","malyna","ferrero"],"link":""}]};' }));
+  await page.route(/\/news\.js(\?|$)/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: 'var NEWS={"banner":"","facebook":"","instagram":[],"items":[{"id":"a","date":"2026-12-20","title":"Свято","text":"Фото","img":"grusha","imgs":["grusha","mango","laym","kava","malyna","ferrero"],"link":""}]};' }));
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base + "news.html");
   assert.equal(await page.locator("#nwlist .nwth .nwp").count(), 4);
