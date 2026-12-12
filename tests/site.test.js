@@ -503,3 +503,23 @@ test("замовлення: подарункове пакування показ
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("Тортеня без ключа: рахує суму, і кнопка «Додати в кошик» кладе смаколики в кошик", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.route(/\/functions\/ask/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ text: "[[DIRECT]]" }) }));
+  await page.click("#aib");
+  await page.fill("#q", "скільки буде 2 груші і 3 макарони орео");
+  await page.press("#q", "Enter");
+  const last = page.locator("#log .m.a").last();
+  await page.waitForFunction(() => /Разом/.test([...document.querySelectorAll("#log .m.a")].pop().textContent));
+  assert.match(await last.textContent(), /Груша \(десерт\) × 2/);
+  await last.locator(".tadd").click();
+  assert.match(await last.locator(".tadd").textContent(), /Додано \(5\)/);
+  const cart = await page.evaluate(() => JSON.parse(localStorage.getItem("tt-cart")));
+  assert.equal(cart.grusha, 2);
+  await page.fill("#q", "яка погода в Парижі");
+  await page.press("#q", "Enter");
+  await page.waitForFunction(() => /цього я ще не знаю/.test([...document.querySelectorAll("#log .m.a")].pop().textContent));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
