@@ -540,6 +540,8 @@ main>.view{min-height:calc(100vh - 140px)}
 .giftnote{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#FFF4E2,#FCE3E6);border:2px solid #D93E4C;border-radius:16px;padding:16px 18px;color:#3B2A20;box-shadow:4px 5px 0 rgba(217,62,76,.18);animation:pop .35s ease-out}
 .giftnote b{font-size:17px;color:#A8202F}.giftnote .gi-ic{font-size:34px;line-height:1;flex:none;transform:rotate(-8deg)}
 :root[data-theme="dark"] .giftnote{background:#3A2A22;color:#F6E7D6;border-color:#F08A94}:root[data-theme="dark"] .giftnote b{color:#F8B4BB}
+
+.tadd{margin-top:8px;border:0;border-radius:999px;padding:8px 14px;background:var(--acc);color:var(--accink,#fff);font:800 13px var(--sans);cursor:pointer}.tadd[disabled]{opacity:.7;cursor:default}
 </style>
 </head>
 <body data-page="contacts">
@@ -831,7 +833,7 @@ main>.view{min-height:calc(100vh - 140px)}
 <script>
 /* Меню, відгуки й новини змінюються в адмінці. Щоб браузер не показував стару копію
    (GitHub Pages дозволяє кешувати файли до 10 хвилин), додаємо до адреси номер хвилини. */
-(function(){var v=Math.floor(Date.now()/60000);["menu.js","reviews.js","news.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>')})})();
+(function(){var v=Math.floor(Date.now()/60000);["menu.js","reviews.js","news.js","tortenya.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>')})})();
 </script>
 <script>
 /* Адреса сервера API записана в config.js (там же пояснення про тимчасовий сервер і задачу P4). */
@@ -1108,26 +1110,34 @@ document.querySelectorAll(".stk[data-tips]").forEach(function(st){var L=TIPS[st.
  var nx=function(){i=(i+1)%L.length;show()};st.querySelector(".stk-m").onclick=nx;bb.onclick=nx;show()});
 /* AI helper */
 var IG="https://www.instagram.com/torteniatko.bakery",FB="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr";
-function faq(q){q=q.toLowerCase();
+/* Тортеня без ключа Claude: спершу точні теми (графік, адреса, телефони, таксі…), потім «мозок» tortenya.js
+   (суми, ціни, поради за смаком). Відповідь може бути рядком або {text, add:[{id,q}]} для кнопки «Додати в кошик». */
+function faq(q){var ql=q.toLowerCase();
+if(/(зараз|сьогодні|ще)/.test(ql)&&/(працю|відкрит|відчинен|зачинен)/.test(ql)&&window.TBRAIN)return TBRAIN.answer(q);
+q=ql;
 if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Працюємо щодня, Пн–Нд, з 9:00 до 21:00. Заходьте по смаколики без запису 😉";
 if(/власник|засн|хто ви|історі|скільки рок|мар.ян|микол|гладиш|відкри/.test(q))return "«Тортенятко» відкрили Мар’яна і Микола Гладиш 12 грудня 2021 року у Стрию. Мар’яна — кондитерка з "+EXP+"-річним досвідом, вона зробила понад 20 000 тортів! 🎂";
 if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Порада від Тортеняти: скибочка зранку, а ввечері макарон для настрою 😄";
-if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Моя солодка порада дня: Груша, Манго чи Лайм. Виглядають як справжні фрукти, а на смак як свято 🍐🥭 До кави візьміть макарон, хоча б один. А на сніданок раджу бездріжджовий хліб Фітнес з морквою.";
-if(/упаков|подарун|коробк|стрічк/.test(q))return "Можна обрати подарункове пакування прямо у формі замовлення 🎁 Після замовлення ми зателефонуємо, щоб уточнити деталі.";
+if(/упаков|коробк|стрічк/.test(q))return "Можна обрати подарункове пакування прямо у формі замовлення 🎁 Після замовлення ми зателефонуємо, щоб уточнити деталі.";
 if(/телефон|номер|подзвон|зателефон|дзвонит/.test(q))return "Телефонуйте нам: +380 63 725 91 30 або +380 68 626 83 01. Ми працюємо щодня з 9:00 до 21:00 📞";
 if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Шукайте нас тут: вул. Б. Хмельницького, 68, м. Стрий. Смаколики видаємо без черги 🧁";
 if(/достав|привез|кур.єр|самовив|забрат|таксі/.test(q))return "Можна забрати самим на вул. Б. Хмельницького, 68, м. Стрий (щодня 9:00–21:00) або ми замовимо вам таксі. Ціна доставки залежить від тарифу служби таксі: узгодимо її з вами по телефону або в повідомленнях Instagram чи Facebook 🚕 Тортеня махатиме вслід!";
 if(/1000|ліміт|максим|понад|більше ніж/.test(q))return "Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
 if(/як замов|замовит|оформит/.test(q))return "Додайте позиції в кошик кнопкою «+», відкрийте кошик і натисніть «Оформити замовлення». Вкажіть ім’я, телефон, дату й час. Онлайн можна замовити до 1000 грн за одне замовлення.";
-if(/ціна|ціни|скільки кошт|вартість|прайс/.test(q))return MENU.priceText();
+var r=window.TBRAIN?TBRAIN.answer(ql):null;if(r)return r;
+if(/ціна|ціни|скільки кошт|вартість|прайс/.test(ql))return MENU.priceText();
 return null}
 (function(){var pn=$("#aip"),log=$("#log"),hist=[];
  function ask(){return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})}).then(function(r){return r.json()}).then(function(j){if(!j.text)throw 0;return j.text})}
  function add(x,c){var d=document.createElement("div");d.className="m "+c;d.textContent=x;if(c==="a"){log.querySelectorAll(".ar.cur").forEach(function(r){r.classList.remove("cur")});var r=document.createElement("div");r.className="ar cur";var z=document.createElement("span");z.className="mz";z.innerHTML=mascot("point");r.appendChild(z);r.appendChild(d);log.appendChild(r)}else log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
- function direct(w){w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, в Instagram або Facebook: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
+ /* кнопка «Додати в кошик» під відповіддю Тортеняти */
+ function cartBtn(w,L){var b=document.createElement("button");b.type="button";b.className="tadd";b.textContent="🛒 Додати в кошик";
+  b.onclick=function(){var n=0;L.forEach(function(l){var it=ITEMS[l.id];if(!it||it.off)return;Q[l.id]=Math.min(50,(Q[l.id]||0)+l.q);n+=l.q});render();if(typeof upd==="function")upd();b.textContent=n?"✓ Додано ("+n+")":"Немає в наявності";b.disabled=true};
+  w.appendChild(document.createElement("br"));w.appendChild(b)}
+ function direct(w){if(window.TBRAIN){w.textContent=TBRAIN.fallback()+" Або напишіть нам в Instagram чи Facebook: "}else w.textContent="Вибачте, на це сам відповісти не можу. Напишіть нам, будь ласка, в Instagram або Facebook: ";[["Instagram",IG],["Facebook",FB]].forEach(function(l,i){if(i)w.appendChild(document.createTextNode(" або "));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];w.appendChild(a)})}
  $("#aib").onclick=function(){pn.classList.toggle("on");if(!log.children.length){add("Привіт! Я Тортеня, солодкий нутриціолог 🍒 Розкажіть, на що у вас сьогодні настрій, і я пораджу смаколик. А ще підкажу графік, адресу, ціни й як замовити.","a");var cp=document.createElement("div");cp.className="chips";["Що порадиш?","Хліб без дріжджів?","Як замовити","Ціни"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){$("#q").value=c;$("#aif").requestSubmit()};cp.appendChild(b)});log.appendChild(cp)}};
  $("#aif").onsubmit=function(e){e.preventDefault();var i=$("#q"),q=i.value.trim();if(!q)return;i.value="";add(q,"u");hist.push({role:"user",content:q});var w=add("…","a"),f=faq(q);
-  (f!==null?Promise.resolve(f):ask()).then(function(x){if(x.indexOf("[[DIRECT]]")>-1){direct(w);return rate(w,q)}w.textContent=x;hist.push({role:"assistant",content:x});rate(w,q);log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w);rate(w,q)})}
+  (f!==null?Promise.resolve(f):ask()).then(function(x){var addL=null;if(x&&typeof x==="object"){addL=x.add||null;x=x.text}if(x.indexOf("[[DIRECT]]")>-1){direct(w);return rate(w,q)}w.textContent=x;if(addL)cartBtn(w,addL);hist.push({role:"assistant",content:x});rate(w,q);log.scrollTop=w.parentNode.offsetTop-12}).catch(function(){direct(w);rate(w,q)})}
  /* A2: «Допомогло / Не допомогло» під відповіддю. Надсилаємо лише питання, відповідь і оцінку */
  function rate(w,q){var a=w.textContent,box=document.createElement("div");box.className="fb";
   [["up","👍 Допомогло"],["down","👎 Не допомогло"]].forEach(function(v){var b=document.createElement("button");b.type="button";b.textContent=v[1];b.onclick=function(){box.textContent="Дякую за оцінку! 🍒";fetch(FB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vote:v[0],q:q,a:a})}).catch(function(){})};box.appendChild(b)});
