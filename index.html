@@ -177,6 +177,9 @@ nav.main a.cur{border-color:var(--gold)}
 .limx{background:none;border:0;color:var(--mut);font:600 14px var(--sans);text-decoration:underline;cursor:pointer;padding:8px}
 @media (max-width:480px){.limbtn{grid-template-columns:1fr}.limb{padding:30px 20px 22px}}
 
+.vit .split{grid-template-columns:1fr minmax(0,1.1fr);align-items:center}.vitph{margin:0;justify-self:center}.vitph img{display:block;width:100%;max-width:400px;height:auto;border-radius:10px;box-shadow:0 20px 50px rgba(59,42,32,.18)}.vitad{color:var(--ink)!important;font-weight:600;line-height:1.8}
+@media (max-width:1000px){.vit .split{grid-template-columns:1fr}}
+
 /* product pages */
 .ph-head{padding:48px 0 8px}
 .ph-head h1{font-size:clamp(34px,5vw,58px);margin-bottom:14px}
@@ -633,6 +636,10 @@ main>.view{min-height:calc(100vh - 140px)}
   <div class="wrap dw"><div class="dots" id="dots"></div><div class="harr"><button id="prev" type="button" aria-label="Попередній банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hpause" type="button" aria-label="Зупинити автоматичне гортання" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button><span id="hcnt">01 / 04</span><button id="next" type="button" aria-label="Наступний банер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  </section>
 
+ <section class="band vit"><div class="wrap split rev">
+  <figure class="vitph"><img src="img/vitrina.webp" alt="Вітрина «Тортенятка»: макарони, корпусні десерти й тістечка" width="382" height="510" loading="lazy"></figure>
+  <div class="intro"><span class="label">Наша вітрина</span><h2>Заходьте <span class="acc">по смаколики</span></h2><p>Щодня у вітрині макарони різних смаків, корпусні десерти у формі фруктів і тістечка. Усе готуємо самі, у власному виробництві.</p><p class="vitad">📍 вул. Б. Хмельницького, 68, Стрий<br>🕘 щодня з 9:00 до 21:00</p><a class="btn" href="desserts.html">Обрати десерти</a></div>
+ </div></section>
  <section class="sec ckhome"><div class="wrap split rev">
   <div class="ckhp"><a href="cakes.html#communion" aria-label="Торти на перше причастя"><img src="img/cakes/communion-macarons.webp" alt="Торт на перше причастя з золотими кульками й макаронами" loading="lazy"></a><a href="cakes.html#kids" aria-label="Дитячі торти"><img src="img/cakes/pusheen.webp" alt="Рожевий дитячий торт із котиками" loading="lazy"></a><a href="cakes.html#holiday" aria-label="Святкові торти"><img src="img/cakes/crown.webp" alt="Білий торт із короною і написом Happy Birthday" loading="lazy"></a><a href="cakes.html#wedding" aria-label="Весільні торти"><img src="img/cakes/bride.webp" alt="Торт із фігуркою нареченої" loading="lazy"></a></div>
   <div class="intro"><span class="label">Наша гордість</span><h2>Торти <span class="acc">на замовлення</span></h2><p>Мар’яна виготовила <b>понад 20 000 тортів</b> за <span data-exp>13</span> <span data-expw>років</span>: на дні народження, весілля, хрестини й перше причастя.</p><a class="btn" href="cakes.html">Дивитися торти</a></div>
@@ -1140,7 +1147,7 @@ document.querySelectorAll("[data-mb]").forEach(function(e){e.innerHTML=mascot("w
 document.querySelectorAll("[data-askt]").forEach(function(b){b.addEventListener("click",function(){var pn=$("#aip");if(!pn.classList.contains("on"))$("#aib").click();setTimeout(function(){$("#q").value="Скільки коштує торт на замовлення?";$("#aif").requestSubmit()},150)})});
 /* Анімації: блоки плавно з'являються під час гортання; лічильник 20 000+ */
 (function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- var sel=".view.on .ckg,.view.on .pride,.view.on .ckfaq,.view.on .ckorder,.view.on .ckhome .intro,.view.on .ckhp a,.view.on .mosaic .cat,.view.on .steps li,.view.on .tl li,.view.on .facts>div,.view.on .wgal figure,.view.on .pics3 img,.view.on #gt .gi";
+ var sel=".view.on .ckg,.view.on .pride,.view.on .ckfaq,.view.on .ckorder,.view.on .vit .intro,.view.on .vitph,.view.on .ckhome .intro,.view.on .ckhp a,.view.on .mosaic .cat,.view.on .steps li,.view.on .tl li,.view.on .facts>div,.view.on .wgal figure,.view.on .pics3 img,.view.on #gt .gi";
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
  setTimeout(function(){var H=innerHeight;document.querySelectorAll(sel).forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top<H*.92)return;el.classList.add("anim");var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.transitionDelay=Math.min(sib,5)*70+"ms";io.observe(el)})},60);
  var cn=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cn.unobserve(e.target);var el=e.target,t0=null,N=20000;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1600),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString("uk-UA").replace(/\s/g," ")+"+";if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
