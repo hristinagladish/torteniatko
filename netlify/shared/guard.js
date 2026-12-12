@@ -6,6 +6,7 @@
 
 const ALLOWED = [
   /^https:\/\/hristinagladish\.github\.io$/,
+  /^https:\/\/(www\.)?torteniatko\.com\.ua$/, // власний домен (G2)
   /^https:\/\/tortenyatko\.netlify\.app$/,
   /^https:\/\/[a-z0-9-]+--tortenyatko\.netlify\.app$/, // попередні перегляди Netlify
   /^http:\/\/localhost(:\d+)?$/,

@@ -159,3 +159,12 @@ test("I2: відгук без оцінки, закороткий, від бот�
   assert.equal((await res(call(review, ok, "https://evil.example"))).status, 403);
   assert.equal(sent.length, 0);
 });
+
+test("guard: власний домен torteniatko.com.ua (з www і без) дозволений, схожі чужі — ні", () => {
+  const g = require("../netlify/shared/guard.js");
+  const ok = g.allowed || ((o) => g.cors(o)["Access-Control-Allow-Origin"] === o);
+  assert.ok(ok("https://torteniatko.com.ua"));
+  assert.ok(ok("https://www.torteniatko.com.ua"));
+  assert.ok(!ok("https://torteniatko.com.ua.evil.com"));
+  assert.ok(!ok("http://torteniatko.com.ua"));
+});

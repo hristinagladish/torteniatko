@@ -4,7 +4,7 @@
 // instagram: посилання на дописи або рілси (https://www.instagram.com/p/… або /reel/…), найновіші першими.
 // items: новини {id, date "РРРР-ММ-ДД", title, text, img (назва фото в папці img, необов'язково), link (необов'язково)}.
 var NEWS = /*ДАНІ*/{
-  "banner": "Онлайн-замовлення до 1000 грн за раз",
+  "banner": "",
   "facebook": "https://www.facebook.com/share/1Lq1WyDKEd/",
   "instagram": [],
   "items": [
