@@ -7,7 +7,7 @@ const { sendTelegram, clean } = require("../shared/telegram");
 const LIKES = ["Десерти", "Макарони", "Хліб", "Торти", "Кава", "Атмосфера", "Персонал", "Тортеня"];
 
 // Посилання на адмінку з уже заповненим відгуком (дані в частині після #, на сервер вони не йдуть).
-const ADMIN_URL = process.env.ADMIN_URL || "https://hristinagladish.github.io/torteniatko/admin.html";
+const ADMIN_URL = process.env.ADMIN_URL || "https://torteniatko.com.ua/admin.html";
 function publishLink(r) {
   return ADMIN_URL + "#rv=" + Buffer.from(JSON.stringify(r), "utf8").toString("base64url");
 }

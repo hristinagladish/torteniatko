@@ -497,7 +497,8 @@ test("швидкість: сторінки на телефоні не «стри
 
 test("сторінка 404 існує і веде на головну", () => {
   const html = fs.readFileSync(path.join(ROOT, "404.html"), "utf8");
-  assert.match(html, /href="\/torteniatko\/"/);
+  assert.match(html, /href="\/"/);
+  assert.doesNotMatch(html, /\/torteniatko\//, "на власному домені сайт у корені");
   assert.match(html, /noindex/);
 });
 

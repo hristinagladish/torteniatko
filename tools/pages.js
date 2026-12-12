@@ -7,7 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
-const SITE = "https://hristinagladish.github.io/torteniatko/";
+const SITE = "https://torteniatko.com.ua/";
 
 const PAGES = {
   about: ["Про нас", "Історія сімейної кондитерської «Тортенятко» у Стрию: Мар’яна і Микола Гладиш, понад 20 000 тортів і 5 років разом із вами."],

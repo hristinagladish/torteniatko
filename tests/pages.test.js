@@ -25,3 +25,13 @@ test("на сайті не лишилось старих посилань вид
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   assert.doesNotMatch(html, /href="#(home|about|news|desserts|macarons|bread|party|gallery|reviews|contacts|order)"/);
 });
+
+test("власний домен: CNAME, robots.txt і канонічні адреси на torteniatko.com.ua", () => {
+  const fs = require("fs"), path = require("path"), R = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.equal(R("CNAME").trim(), "torteniatko.com.ua");
+  assert.match(R("robots.txt"), /Sitemap: https:\/\/torteniatko\.com\.ua\/sitemap\.xml/);
+  for (const f of ["index.html", "desserts.html", "cakes.html", "sitemap.xml"]) {
+    assert.doesNotMatch(R(f), /hristinagladish\.github\.io\/torteniatko/, f);
+  }
+  assert.match(R("desserts.html"), /<link rel="canonical" href="https:\/\/torteniatko\.com\.ua\/desserts\.html">/);
+});

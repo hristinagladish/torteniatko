@@ -1,6 +1,6 @@
 # Адмінка «Тортенятка»: як увімкнути (один раз, ~10 хвилин)
 
-Адмінка: **https://hristinagladish.github.io/torteniatko/admin.html**
+Адмінка: **https://torteniatko.com.ua/admin.html**
 
 Там можна без коду:
 - змінювати назви, ціни й описи;
