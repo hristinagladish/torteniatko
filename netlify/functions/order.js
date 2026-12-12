@@ -11,7 +11,9 @@ const { sendTelegram } = require("../shared/telegram");
 // Прайс береться з menu.js: це єдине місце з цінами (задача P2).
 const MENU = require("../../menu.js");
 const PRICES = {};
-MENU.all().forEach((x) => { PRICES[x.id] = [MENU.prefix[x.cat] + x.name, x.price, !!x.off]; });
+// У Telegram біля назви видно, що це: «Апельсин (макарон)», «Фромаж (хліб)», «Груша (десерт)».
+const KIND = { desserts: "десерт", macarons: "макарон", bread: "хліб" };
+MENU.all().forEach((x) => { PRICES[x.id] = [x.name + " (" + (KIND[x.cat] || MENU.cats[x.cat] || "") + ")", x.price, !!x.off]; });
 const LIMIT = MENU.limit;
 // O6: ті самі правила часу, що й на сайті: з 9:00 до 20:30 кожні пів години,
 // а на сьогодні щонайменше за годину від теперішнього київського часу.
@@ -59,6 +61,7 @@ function buildOrder(b) {
   const name = clean(b.name, 60), phone = clean(b.phone, 25), date = clean(b.date, 10), time = clean(b.time, 5);
   const how = b.how === "taxi" ? "taxi" : b.how === "pickup" ? "pickup" : "";
   const address = clean(b.address, 200), comment = clean(b.comment, 500);
+  const gift = b.pack === "gift";
   if (name.length < 2) return { error: "Вкажіть ім’я." };
   if (phone.replace(/\D/g, "").length < 10) return { error: "Вкажіть номер телефону: мінімум 10 цифр." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < kyivToday()) return { error: "Оберіть дату, яка ще не минула." };
@@ -71,6 +74,7 @@ function buildOrder(b) {
   const number = orderNumber();
   const text = "Нове замовлення №" + number + " «Тортенятко»\n\n" + lines.join("\n") + "\n\nРазом: " + total + " грн\n" +
     (how === "taxi" ? "🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: " + address : "📍 САМОВИВІЗ") +
+    (gift ? "\n🎁 ПОДАРУНКОВЕ ПАКУВАННЯ: зателефонуйте клієнту, щоб уточнити деталі" : "\n📦 Пакування: звичайне") +
     "\nДата: " + date.split("-").reverse().join(".") + ", " + time + "\nІм’я: " + name + "\nТелефон: " + phone + (comment ? "\nКоментар: " + comment : "");
   return { text, total, number };
 }
