@@ -111,7 +111,7 @@ function checkMenu(d, old) {
       if (ids.has(id)) throw new Error(where + ": код «" + id + "» уже є в меню.");
       ids.add(id);
       const price = Number(x.price);
-      if (!Number.isInteger(price) || price < 1 || price > 5000) throw new Error(where + ": ціна має бути цілим числом від 1 до 5000 грн.");
+      if (!Number.isInteger(price) || price < 0 || price > 5000 || (price === 0 && x.off !== true)) throw new Error(where + ": ціна має бути цілим числом від 1 до 5000 грн (0 можна лише з позначкою «немає в наявності»).");
       const o = { id, name: str(x.name, 1, 40, where + " (назва)"), price, img: img(x.img, where), desc: str(x.desc, 0, 200, where + " (опис)") };
       if (!o.img) throw new Error(where + ": додайте фото.");
       if (bool(x.off)) o.off = true;

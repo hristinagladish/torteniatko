@@ -169,7 +169,7 @@ function renderMenu(){var M=D.menu,h='<p class="hint">Змінюйте назв�
   L.forEach(function(x,i){var s=imgSrc(x.img);h+='<div class="item'+(x.off?' off':'')+'" data-c="'+c[0]+'" data-i="'+i+'">'+
    '<button class="ph'+(s?'':' empty')+'" type="button" data-photo aria-label="Змінити фото: '+esc(x.name)+'">'+(s?'<img src="'+esc(s)+'" alt=""><span>Змінити</span>':'+ Фото')+'</button>'+
    '<div><div class="row"><div><label for="n-'+c[0]+i+'">Назва</label><input type="text" id="n-'+c[0]+i+'" data-f="name" maxlength="40" value="'+esc(x.name)+'"></div>'+
-   '<div class="price"><label for="p-'+c[0]+i+'">Ціна, грн</label><input type="number" inputmode="numeric" min="1" max="5000" step="1" id="p-'+c[0]+i+'" data-f="price" value="'+esc(x.price)+'"></div></div>'+
+   '<div class="price"><label for="p-'+c[0]+i+'">Ціна, грн</label><input type="number" inputmode="numeric" min="0" max="5000" step="1" id="p-'+c[0]+i+'" data-f="price" value="'+esc(x.price)+'"></div></div>'+
    '<label for="d-'+c[0]+i+'">Опис</label><textarea id="d-'+c[0]+i+'" data-f="desc" maxlength="200" rows="2">'+esc(x.desc)+'</textarea>'+
    '<div class="tg"><label class="sw"><input type="checkbox" data-f="avail"'+(x.off?'':' checked')+'> Є в наявності</label>'+(c[0]==="desserts"?'<label class="sw"><input type="checkbox" data-f="hit"'+(x.hit?' checked':'')+'> Хіт на головній</label>':'')+
    '<span class="acts"><button class="ib" type="button" data-mv="-1" aria-label="Вище">↑</button><button class="ib" type="button" data-mv="1" aria-label="Нижче">↓</button><button class="ib" type="button" data-del aria-label="Видалити">🗑</button></span></div></div></div>'})});
