@@ -33,6 +33,8 @@
   function hasStem(toks, st) { for (var i = 0; i < toks.length; i++) if (toks[i].indexOf(st) === 0) return true; return false; }
   function matches(toks, it) {
     if (!it.stems.length) return false;
+    // десерти «лише у вітрині» (без ціни) впізнаємо тільки за повною назвою, щоб «малина» не плуталась з «Малина-пломбір»
+    if (it.x.off && !(it.x.price > 0)) return it.stems.every(function (s) { return hasStem(toks, s); });
     var long = it.stems.filter(function (s) { return s.length >= 4; });
     if (long.some(function (s) { return hasStem(toks, s); })) return true;
     return it.stems.every(function (s) { return hasStem(toks, s); });
@@ -52,6 +54,8 @@
   // беремо розділ, названий поруч, або десерт за замовчуванням і позначаємо, що варто уточнити.
   function find(C, chunk) {
     var toks = tokens(chunk), cat = catOf(toks), hits = C.filter(function (it) { return matches(toks, it); });
+    // якщо збіглась довша назва («Малина-пломбір»), коротшу, що в ній міститься («Малина»), не показуємо
+    hits = hits.filter(function (it) { var n = norm(it.x.name); return !hits.some(function (h) { var m = norm(h.x.name); return m !== n && m.length > n.length && m.indexOf(n) === 0; }); });
     var byName = {};
     hits.forEach(function (it) { var k = norm(it.x.name); (byName[k] = byName[k] || []).push(it); });
     var res = [];
@@ -63,9 +67,9 @@
     return { res: res, cat: cat, n: numOf(toks) };
   }
   function label(it) { return it.x.name + " (" + KIND[it.cat] + ")"; }
-  function grn(n) { return n + " грн"; }
+  function grn(n) { return n > 0 ? n + " грн" : "ціну уточнюйте в кондитерській"; }
   function list(M, c) {
-    return M[c].map(function (x) { return x.name + " " + grn(x.price) + (x.off ? " (тимчасово немає)" : ""); }).join(", ");
+    return M[c].map(function (x) { return x.name + " " + grn(x.price) + (x.off && x.price > 0 ? " (тимчасово немає)" : x.off ? " (лише у вітрині)" : ""); }).join(", ");
   }
   function kyiv() {
     var o = {};
@@ -144,7 +148,7 @@
       f1.res.forEach(function (r) {
         var group = r.ambiguous ? r.all : [r.it];
         group.forEach(function (it) {
-          parts.push(label(it) + ": " + grn(it.x.price) + (it.x.off ? ", на жаль, тимчасово немає" : ", є 😋") + (it.x.desc && it.cat !== "desserts" ? " " + it.x.desc : ""));
+          parts.push(label(it) + ": " + grn(it.x.price) + (it.x.off ? (it.x.price > 0 ? ", на жаль, тимчасово немає" : ", є у вітрині, онлайн поки не замовити") : ", є 😋") + (it.x.desc && it.cat !== "desserts" ? " " + it.x.desc : ""));
         });
       });
       var addable = f1.res.filter(function (r) { return !r.ambiguous && !r.it.x.off; }).map(function (r) { return { id: r.it.x.id, q: 1 }; });

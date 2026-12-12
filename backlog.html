@@ -185,9 +185,9 @@ function historyHTML(q){
 }
 function guideHTML(g){
  try{gdone=JSON.parse(localStorage.getItem(GKEY+g.id)||"{}")}catch(x){gdone={}}
- const S=g.sections||[],n=S.filter((s,k)=>gdone[k]).length;
+ const S=g.sections||[];if(g.done)S.forEach((s,k)=>{if(!(k in gdone))gdone[k]=true}),n=S.filter((s,k)=>gdone[k]).length;
  const tbl=t=>'<div class="tw"><table class="gt"><thead><tr>'+t.head.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
- return '<article class="guide"><h2>'+esc(g.title)+'</h2><p class="gi">'+esc(g.intro)+'</p>'
+ return '<article class="guide"><h2>'+esc(g.title)+'</h2>'+(g.done&&g.doneNote?'<p class="tip" style="font-size:17px;margin:0 0 16px"><b>🎉</b>'+esc(g.doneNote)+'</p>':'')+'<p class="gi">'+esc(g.intro)+'</p>'
  +(g.facts?'<div class="facts">'+g.facts.map(f=>'<div class="fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join("")+'</div>':'')
  +'<div class="gbar"><i style="width:'+(S.length?Math.round(n/S.length*100):0)+'%"></i></div><p class="gcount">Виконано кроків: '+n+' з '+S.length+(n===S.length&&n?'. Вітаю, у Тортенятка своя адреса! 🎉':'')+'</p>'
  +S.map((s,k)=>'<section class="gs'+(gdone[k]?' ok':'')+'"><header><span class="num">'+(k+1)+'</span><div><h3>'+esc(s.title)+'</h3><div class="gm">'+[s.time?'⏱ '+esc(s.time):'',s.who?'👤 '+esc(s.who):''].filter(Boolean).join(' · ')+'</div></div><label class="gchk"><input type="checkbox" data-g="'+esc(g.id)+'" data-k="'+k+'"'+(gdone[k]?' checked':'')+'> Готово</label></header>'
@@ -231,7 +231,7 @@ function render(){
  $("#panel").innerHTML=out;
 }
 function start(d){DATA=d;
- (d.guides||[]).forEach(g=>{if(TABS.includes(g.id))return;TABS.push(g.id);const b=document.createElement("button");b.className="tab t-guide";b.setAttribute("role","tab");b.dataset.tab=g.id;b.innerHTML=esc(g.tab||g.title)+' <b>🌐</b>';document.querySelector(".tabs").appendChild(b)});
+ (d.guides||[]).forEach(g=>{if(TABS.includes(g.id))return;TABS.push(g.id);const b=document.createElement("button");b.className="tab t-guide";b.setAttribute("role","tab");b.dataset.tab=g.id;b.innerHTML=esc(g.tab||g.title)+' <b>'+(g.done?'✅':'🌐')+'</b>';document.querySelector(".tabs").appendChild(b)});
  if(TABS.includes(location.hash.slice(1)))tab=location.hash.slice(1);$("#ttl").textContent=d.title||"Беклог";$("#intro").textContent=d.intro||"";$("#upd").textContent=d.updated?"Оновлено: "+fmt(d.updated):"";render()}
 document.addEventListener("click",e=>{
  const c=e.target.closest(".chip");if(c){cat=c.dataset.cat;render();return}
