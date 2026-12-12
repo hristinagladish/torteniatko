@@ -383,6 +383,7 @@ input[type=date]{cursor:pointer}
 .rvmore{text-align:center;margin:22px 0 40px}.rvmore .btn[hidden]{display:none}
 .rvlink{text-align:center;padding-top:10px}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}#tacancel::after{content:none}
+.taxisum[hidden]{display:none}
 .taxisum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--cream);border-left:3px solid var(--acc);padding:12px 14px}
 .taxisum b{overflow-wrap:anywhere}.lnk{background:none;border:0;padding:0;font:700 14px var(--sans);color:var(--gtxt);text-decoration:underline;cursor:pointer}
 #taxid{border:0;border-radius:20px;padding:0;overflow:visible;width:min(460px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(40,20,10,.35)}
@@ -533,6 +534,12 @@ body[data-page="home"] #v-home,body[data-page="about"] #v-about,body[data-page="
 main>.view{min-height:calc(100vh - 140px)}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* пакування: помітна примітка для подарункового */
+.giftnote[hidden]{display:none}
+.giftnote{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#FFF4E2,#FCE3E6);border:2px solid #D93E4C;border-radius:16px;padding:16px 18px;color:#3B2A20;box-shadow:4px 5px 0 rgba(217,62,76,.18);animation:pop .35s ease-out}
+.giftnote b{font-size:17px;color:#A8202F}.giftnote .gi-ic{font-size:34px;line-height:1;flex:none;transform:rotate(-8deg)}
+:root[data-theme="dark"] .giftnote{background:#3A2A22;color:#F6E7D6;border-color:#F08A94}:root[data-theme="dark"] .giftnote b{color:#F8B4BB}
 </style>
 </head>
 <body data-page="contacts">
@@ -773,6 +780,8 @@ main>.view{min-height:calc(100vh - 140px)}
     <div><span class="lab" id="tl">Час отримання *</span><div class="times" id="times" role="radiogroup" aria-labelledby="tl"></div></div>
     <div><label for="c">Коментар</label><textarea id="c" rows="3" placeholder="Побажання, зручний спосіб зв’язку"></textarea></div>
     <div><span class="lab" id="hl">Як отримаєте замовлення? *</span><div class="how" role="radiogroup" aria-labelledby="hl"><label class="agree"><input type="radio" name="how" value="pickup"> <span><b>Заберу сам(а)</b><br>вул. Б. Хмельницького, 68, м. Стрий</span></label><label class="agree"><input type="radio" name="how" value="taxi"> <span><b>Замовте мені таксі</b><br>ціну доставки за тарифом таксі узгодимо по телефону або в Instagram чи Facebook</span></label></div></div>
+    <div><span class="lab" id="pkl">Пакування *</span><div class="how pack" role="radiogroup" aria-labelledby="pkl"><label class="agree"><input type="radio" name="pack" value="simple" checked> <span><b>Звичайне</b><br>як завжди: акуратно й надійно</span></label><label class="agree"><input type="radio" name="pack" value="gift"> <span><b>🎁 Подарункове</b><br>святково запакуємо для подарунка</span></label></div></div>
+    <div id="giftw" class="giftnote" hidden role="status"><span class="gi-ic" aria-hidden="true">🎁</span><div><b>Ми зателефонуємо вам особисто</b><br>щоб уточнити всі деталі подарункового пакування: кольори, стрічку, листівку з побажанням.</div></div>
     <div id="taxiw" class="taxisum" hidden><span>🚕 Адреса доставки: <b id="tasum">ще не вказано</b></span><button class="lnk" type="button" id="taedit">Змінити</button></div>
     <div><button class="btn" type="submit">Оформити замовлення</button></div>
     <p class="hint privacy">Ім’я, телефон і адреса потрібні лише для того, щоб зв’язатися з вами щодо цього замовлення. Ми нікому їх не передаємо.</p>
@@ -916,8 +925,10 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
  er.textContent="Надсилаємо…";
  if(tsWait("order"))return er.textContent=TS_WAIT;
- var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",comment:cm,website:$("#website").value,captcha:tsToken("order")};
- fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){tsReset("order");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами.";Q={};render();$("#f").reset();$("#taxiw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+ var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",pack:(document.querySelector("input[name=pack]:checked")||{}).value||"simple",comment:cm,website:$("#website").value,captcha:tsToken("order")};
+ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){tsReset("order");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами."+(payload.pack==="gift"?" 🎁 Щодо подарункового пакування ми вам зателефонуємо.":"");Q={};render();$("#f").reset();$("#taxiw").hidden=true;$("#giftw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+/* пакування: для подарункового показуємо, що ми зателефонуємо */
+document.querySelectorAll("input[name=pack]").forEach(function(r){r.addEventListener("change",function(){$("#giftw").hidden=!(r.value==="gift"&&r.checked)})});
 /* таксі: віконце з адресою */
 var TD=$("#taxid");function taxiOpen(){$("#taerr").textContent="";if(TD.showModal&&!TD.open)TD.showModal();else TD.setAttribute("open","");setTimeout(function(){$("#ta").focus()},30)}
 function taxiSum(){var v=$("#ta").value.trim();$("#tasum").textContent=v||"ще не вказано";$("#taedit").textContent=v?"Змінити":"Вписати адресу"}
@@ -1056,7 +1067,7 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
   var likes=[].map.call(document.querySelectorAll('#likes button[aria-pressed=true]'),function(b){return b.dataset.l});er.textContent="Надсилаємо…";
   if(tsWait("rev"))return er.textContent=TS_WAIT;
   fetch(REV_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,stars:st,likes:likes,text:t,website:$("#rvweb").value,captcha:tsToken("rev")})}).then(function(r){tsReset("rev");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})})
-   .then(function(){er.textContent="Дякуємо! Відгук надіслано на перевірку: він з’явиться тут, щойно ми його прочитаємо. 🍒";$("#rvf").reset();setSt(0);document.querySelectorAll('#likes button').forEach(function(b){b.setAttribute("aria-pressed","false")})})
+   .then(function(){er.textContent="Дякуємо! Відгук надіслано на перевірку: він з’явиться тут, щойно ми його прочитаємо. 🎂";$("#rvf").reset();setSt(0);document.querySelectorAll('#likes button').forEach(function(b){b.setAttribute("aria-pressed","false")})})
    .catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також залишити відгук на Google Картах."})});
 })();
 /* ===== Новини: наші новини, Instagram, Facebook (дані в news.js, змінюються в адмінці) ===== */
@@ -1102,6 +1113,7 @@ if(/графік|годин|працю|відкрит|до котрої|з ко�
 if(/власник|засн|хто ви|історі|скільки рок|мар.ян|микол|гладиш|відкри/.test(q))return "«Тортенятко» відкрили Мар’яна і Микола Гладиш 12 грудня 2021 року у Стрию. Мар’яна — кондитерка з "+EXP+"-річним досвідом, вона зробила понад 20 000 тортів! 🎂";
 if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Порада від Тортеняти: скибочка зранку, а ввечері макарон для настрою 😄";
 if(/порад|що взят|що спробув|рекоменд|пропиш|що з.їсти/.test(q))return "Моя солодка порада дня: Груша, Манго чи Лайм. Виглядають як справжні фрукти, а на смак як свято 🍐🥭 До кави візьміть макарон, хоча б один. А на сніданок раджу бездріжджовий хліб Фітнес з морквою.";
+if(/упаков|подарун|коробк|стрічк/.test(q))return "Можна обрати подарункове пакування прямо у формі замовлення 🎁 Після замовлення ми зателефонуємо, щоб уточнити деталі: кольори, стрічку, листівку.";
 if(/телефон|номер|подзвон|зателефон|дзвонит/.test(q))return "Телефонуйте нам: +380 63 725 91 30 або +380 68 626 83 01. Ми працюємо щодня з 9:00 до 21:00 📞";
 if(/адрес|де ви|де знаход|розташ|як дістат|де забрат/.test(q))return "Шукайте нас тут: вул. Б. Хмельницького, 68, м. Стрий. Смаколики видаємо без черги 🧁";
 if(/достав|привез|кур.єр|самовив|забрат|таксі/.test(q))return "Можна забрати самим на вул. Б. Хмельницького, 68, м. Стрий (щодня 9:00–21:00) або ми замовимо вам таксі. Ціна доставки залежить від тарифу служби таксі: узгодимо її з вами по телефону або в повідомленнях Instagram чи Facebook 🚕 Тортеня махатиме вслід!";

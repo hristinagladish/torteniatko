@@ -257,3 +257,18 @@ test("S10: якщо Cloudflare не відповідає, замовлення �
     assert.equal(r.status, 200);
   } finally { delete process.env.TURNSTILE_SECRET; global.fetch = f; }
 });
+
+test("Telegram: біля назви видно, що це (десерт, макарон, хліб), і вказано пакування", async () => {
+  const MENU = require("../menu.js");
+  const mac = MENU.macarons[0], br = MENU.bread[0], de = MENU.desserts.find((x) => !x.off);
+  let r = await res(call(order, { ...good, items: [{ id: de.id, q: 1 }, { id: mac.id, q: 2 }, { id: br.id, q: 1 }] }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const txt = tg[tg.length - 1].text;
+  assert.match(txt, new RegExp(de.name + " \\(десерт\\) × 1"));
+  assert.match(txt, new RegExp(mac.name + " \\(макарон\\) × 2"));
+  assert.match(txt, new RegExp(br.name + " \\(хліб\\) × 1"));
+  assert.match(txt, /📦 Пакування: звичайне/);
+  r = await res(call(order, { ...good, pack: "gift" }));
+  assert.equal(r.status, 200);
+  assert.match(tg[tg.length - 1].text, /🎁 ПОДАРУНКОВЕ ПАКУВАННЯ: зателефонуйте клієнту/);
+});

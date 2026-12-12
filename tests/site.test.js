@@ -489,3 +489,17 @@ test("сторінка 404 існує і веде на головну", () => {
   assert.match(html, /href="\/torteniatko\/"/);
   assert.match(html, /noindex/);
 });
+
+test("замовлення: подарункове пакування показує помітну примітку і йде на сервер", async () => {
+  const { page, ctx, errors } = await open("#order");
+  assert.ok(await page.isChecked('input[name=pack][value=simple]'), "за замовчуванням звичайне");
+  assert.ok(await page.isHidden("#giftw"));
+  assert.ok(await page.isHidden("#taxiw"), "блок адреси таксі схований, поки таксі не вибране");
+  await page.check('input[name=pack][value=gift]');
+  assert.ok(await page.isVisible("#giftw"));
+  assert.match(await page.textContent("#giftw"), /зателефонуємо вам особисто/);
+  await page.check('input[name=pack][value=simple]');
+  assert.ok(await page.isHidden("#giftw"));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
