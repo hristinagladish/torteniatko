@@ -1070,9 +1070,11 @@ var CKL=[];CAKES.forEach(function(g){g.p.forEach(function(x){x.k=CKL.length;CKL.
  function PAGE_CK(){return document.body.dataset.page}})();
 
 /* gallery */
-var GAL=[];D.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});M.forEach(function(x){GAL.push([IMG(x[2]),"Макарон "+x[1]])});B.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});CKL.forEach(function(x){GAL.push(x)});
+/* Справжні фото кондитерської: показуються в галереї першими. Нові — у img/gallery/ і рядок сюди. */
+var REAL=[["img/gallery/macarons-snowmen.webp","Новорічні макарони-сніговики"],["img/gallery/vitrina-desserts.webp","Вітрина з десертами, еклерами й макаронами"],["img/gallery/bread-basket.webp","Бездріжджовий хліб у кошику"],["img/gallery/cookies.webp","Вівсяне печиво й шоколадне печиво з тріщинками"],["img/vitrina.webp","Вітрина «Тортенятка»"]];
+var GAL=REAL.slice();D.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});M.forEach(function(x){GAL.push([IMG(x[2]),"Макарон "+x[1]])});B.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});CKL.forEach(function(x){GAL.push(x)});
 function gal(idx){return idx.map(function(i){var g=GAL[i];return '<button class="gi" type="button" data-i="'+i+'" aria-label="Відкрити фото: '+g[1]+'"><img loading="lazy" src="'+g[0]+'" alt="'+g[1]+'"></button>'}).join("")}
-$("#gl").innerHTML=gal(GAL.map(function(_,i){return i}));$("#gt").innerHTML=gal([1,8,6,13,3,10,20,2]);
+$("#gl").innerHTML=gal(GAL.map(function(_,i){return i}));$("#gt").innerHTML=gal([0,6,2,13,3,11,1,18]);
 var lb=$("#lb");
 /* M2: переглядач фото з кнопками «Закрити», «‹ ›», клавішами ← → Esc і поверненням фокусу */
 var lbi=0,lbFrom=null,LBL=GAL;
