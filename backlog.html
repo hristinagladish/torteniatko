@@ -34,7 +34,7 @@ a{color:var(--choc)}
 .cake{position:relative;min-height:300px}
 .cake svg{position:absolute;inset:0;width:100%;height:100%}
 .big{font:800 clamp(34px,4.6vw,48px)/1.05 "Nunito",sans-serif}
-.bar[hidden]{display:none}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0 8px}
+.bar[hidden],.party[hidden]{display:none}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0 8px}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;font:700 14px "Nunito",sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .chip i{font-style:normal;color:var(--mut);font-weight:600}
 .chip[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:var(--onchoc)}.chip[aria-pressed=true] i{color:inherit;opacity:.8}
@@ -84,6 +84,7 @@ a{color:var(--choc)}
 .empty{color:var(--mut);font-size:15px;padding:8px 0}
 .how{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--mut);font-size:15px}
 .how code{background:var(--soft);padding:1px 6px;border-radius:5px;color:var(--ink)}
+.party{background:linear-gradient(135deg,light-dark(#FFF4E0,#3A2A1C),light-dark(#FDE3E6,#3A1F24));border:2px solid var(--gold);border-radius:18px;padding:20px 22px;margin:22px 0 4px}.party h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}.party p{margin:0 0 10px;font-size:17px;max-width:60em}.party h3{font:800 16px "Nunito",sans-serif;margin:12px 0 6px}.party ol{margin:0;padding-left:22px}.party li{margin:4px 0}
 .tab.t-guide{border-color:#7CA6B8;color:light-dark(#3D6B80,#A9CEDD)}.tab.t-guide[aria-selected=true]{background:#3D6B80;border-color:#3D6B80;color:#fff}
 .guide{padding:8px 0 40px;max-width:900px}.guide>h2{font-size:clamp(26px,3vw,34px);margin:6px 0 10px}.guide .gi{font-size:17px;margin:0 0 18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:0 0 22px}
@@ -120,6 +121,7 @@ a{color:var(--choc)}
  </div>
 </div></header>
 <main class="wrap">
+ <section class="party" id="party" hidden></section>
  <div class="tabs" role="tablist" aria-label="Стан задач">
   <button class="tab t-done" role="tab" data-tab="done">Зроблено <b id="n-done">0</b></button>
   <button class="tab t-doing" role="tab" data-tab="doing">У роботі <b id="n-doing">0</b></button>
@@ -231,6 +233,7 @@ function render(){
  $("#panel").innerHTML=out;
 }
 function start(d){DATA=d;
+ if(d.celebrate){const c=d.celebrate,el=$("#party");el.innerHTML="<h2>"+esc(c.title)+"</h2><p>"+esc(c.text)+"</p>"+(c.next&&c.next.length?"<h3>Що далі</h3><ol>"+c.next.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>":"");el.hidden=false}
  (d.guides||[]).forEach(g=>{if(TABS.includes(g.id))return;TABS.push(g.id);const b=document.createElement("button");b.className="tab t-guide";b.setAttribute("role","tab");b.dataset.tab=g.id;b.innerHTML=esc(g.tab||g.title)+' <b>'+(g.done?'✅':'🌐')+'</b>';document.querySelector(".tabs").appendChild(b)});
  if(TABS.includes(location.hash.slice(1)))tab=location.hash.slice(1);$("#ttl").textContent=d.title||"Беклог";$("#intro").textContent=d.intro||"";$("#upd").textContent=d.updated?"Оновлено: "+fmt(d.updated):"";render()}
 document.addEventListener("click",e=>{
