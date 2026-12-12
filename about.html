@@ -159,13 +159,24 @@ nav.main a.cur{border-color:var(--gold)}
 .ckq details p{margin:0 0 18px;color:var(--mut);line-height:1.6}
 .ckhelp{display:flex;align-items:center;gap:18px;margin-top:26px;max-width:860px}.ckm{flex:none;width:110px;height:110px;display:block}.ckm svg{width:100%;height:100%}.ckhelp p{margin:4px 0 12px;color:var(--mut)}
 /* анімації: плавна поява під час гортання */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.anim{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.anim.in{opacity:1;transform:none}
 .ck img,.ckhp img{animation:none}.pnum b{font-variant-numeric:tabular-nums}
 .ckm svg,.stk-m svg{transition:transform .3s}.ckm:hover svg{transform:rotate(-6deg) scale(1.05)}
 /* Різдво: сніжинки */
 .snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.snow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px rgba(120,150,190,.7);font-style:normal;animation:snowf linear infinite}
 @keyframes snowf{to{transform:translate3d(var(--dx,20px),105vh,0) rotate(240deg)}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.snow{display:none}}
+@media (prefers-reduced-motion:reduce){.anim{opacity:1;transform:none}.snow{display:none}}
+
+.topnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:600px){.topnote{font-size:11.5px;letter-spacing:.02em;text-transform:none;padding:7px 10px}}
+/* понад 1000 грн: повідомлення на весь екран */
+#lim{position:fixed;inset:0;z-index:80;background:rgba(35,22,14,.72);display:grid;place-items:center;padding:20px;overflow:auto}#lim[hidden]{display:none}
+.limb{background:var(--bg);color:var(--ink);border-radius:14px;max-width:520px;width:100%;padding:34px 30px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .35s ease-out}
+.limm{display:block;width:120px;height:120px;margin:-90px auto 6px}.limm svg{width:100%;height:100%}
+.limb h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px}.limb p{color:var(--mut);margin:0 0 12px;line-height:1.6}.limb p b{color:var(--ink)}
+.limbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px}.limbtn .btn{justify-content:center;padding:14px 12px;font-size:12px}
+.limx{background:none;border:0;color:var(--mut);font:600 14px var(--sans);text-decoration:underline;cursor:pointer;padding:8px}
+@media (max-width:480px){.limbtn{grid-template-columns:1fr}.limb{padding:30px 20px 22px}}
 
 /* product pages */
 .ph-head{padding:48px 0 8px}
@@ -580,7 +591,7 @@ main>.view{min-height:calc(100vh - 140px)}
 </style>
 </head>
 <body data-page="about">
-<div class="topnote">Онлайн-замовлення до 1000 грн за раз</div>
+<div class="topnote">🎂 Хочете замовити торт? Телефонуйте <a href="tel:+380637259130">063 725 91 30</a> або пишіть в <a href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a> чи <a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
 <header>
  <div class="wrap">
   <div class="top">
@@ -889,6 +900,7 @@ main>.view{min-height:calc(100vh - 140px)}
   <div class="row"><button class="btn" type="submit" id="tago">Готово</button><button class="btn ghost" type="button" id="tacancel">Скасувати</button></div>
  </form>
 </dialog>
+<div id="lim" role="dialog" aria-modal="true" aria-labelledby="limt" hidden><div class="limb"><span class="limm" data-mb></span><h2 id="limt">Вибачте! 🙏</h2><p>Онлайн можна замовити лише <b>до 1000 грн</b> за одне замовлення. Зараз у кошику <b id="limsum"></b>.</p><p>Для більшого замовлення або <b>торта</b> напишіть нам в Instagram чи Facebook або зателефонуйте, і ми все узгодимо особисто.</p><div class="limbtn"><a class="btn" href="tel:+380637259130">063 725 91 30</a><a class="btn" href="tel:+380686268301">068 626 83 01</a><a class="btn line" href="https://ig.me/m/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div><button class="limx" id="limx" type="button">Повернутись до кошика</button></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото"><button class="lbx" id="lbx" type="button" aria-label="Закрити">✕</button><button class="lbn" id="lbp" type="button" aria-label="Попереднє фото">‹</button><img alt=""><p></p><button class="lbn r" id="lbn" type="button" aria-label="Наступне фото">›</button></div>
 
 <div id="ai"><div id="aip"><div class="hd"><span class="av" data-m="wave"></span><div><b>Тортеня</b><small>солодкий нутриціолог</small></div></div><div id="log"></div>
@@ -921,7 +933,8 @@ $("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.
 $("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
 $("#hits").innerHTML=MENU.hits().map(function(x){return '<a class="tile" href="desserts.html"><div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt="Десерт '+esc(x.name)+'"></div><h3>'+esc(x.name)+'</h3><div class="sub">'+x.price+' грн</div></a>'}).join("");
 /* рядок угорі сайту з адмінки */
-if(window.NEWS&&NEWS.banner){document.querySelectorAll(".topnote").forEach(function(e){e.textContent=NEWS.banner})}else document.querySelectorAll(".topnote").forEach(function(e){if(window.NEWS&&NEWS.banner==="")e.hidden=true});
+/* Рядок угорі: текст з адмінки; якщо порожній, показуємо підказку про торти (вона вже в HTML) */
+if(window.NEWS&&NEWS.banner){document.querySelectorAll(".topnote").forEach(function(e){e.textContent=NEWS.banner})}
 var TABS='<a href="desserts.html" data-v="desserts">Десерти й макарони</a><a href="bread.html" data-v="bread">Хліб</a>';
 document.querySelectorAll("[data-tabs]").forEach(function(t){t.innerHTML=TABS});
 document.querySelectorAll(".grps a").forEach(function(a){a.addEventListener("click",function(e){if(document.body.dataset.page!=="desserts")return;e.preventDefault();var g=a.dataset.g;history.replaceState(null,"",g==="grp-mac"?"#macarons":location.pathname+location.search);document.querySelectorAll(".grps a").forEach(function(x){x.classList.toggle("cur",x===a)});if(g==="grp-d")scrollTo({top:0,behavior:"smooth"});else document.getElementById(g).scrollIntoView({behavior:"smooth"})})});
@@ -930,9 +943,13 @@ function lines(){return Object.keys(Q).filter(function(k){return Q[k]>0&&ITEMS[k
 function total(){var t=0;lines().forEach(function(l){t+=l.p*l.q});return t}
 function linesHTML(){var L=lines();if(!L.length)return '<p class="empty">Кошик порожній. Додайте десерти, макарони чи хліб кнопкою «+».</p>';var t=total();
  return '<ul class="lines">'+L.map(function(l){return '<li><img src="'+l.img+'" alt=""><div><div class="n">'+l.n+'</div><div class="s">'+l.p+' грн × '+l.q+' = '+l.p*l.q+' грн</div></div>'+qtyUI(l.id)+'</li>'}).join("")+'</ul><div class="tot"><span>Разом</span><span>'+t+' грн</span></div>'+(t>1000?'<p class="over">Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.</p>':'')}
-function render(){var h=linesHTML();$("#sum").innerHTML=h;$("#cartbd").innerHTML=h;try{localStorage.setItem("tt-cart",JSON.stringify(Q))}catch(x){}
+var LASTT=null;
+/* понад 1000 грн: показати вибачення на весь екран, щойно сума перейшла межу */
+function limOpen(t){var m=$("#lim");if(!m)return;$("#limsum").textContent=t+" грн";m.dataset.from="";m._from=document.activeElement;m.hidden=false;$("#limx").focus()}
+function limClose(){var m=$("#lim");if(!m||m.hidden)return;m.hidden=true;if(m._from&&m._from.focus)m._from.focus()}
+function render(){var h=linesHTML(),tt=total();var cross=LASTT!==null&&LASTT<=1000&&tt>1000;LASTT=tt;$("#sum").innerHTML=h;$("#cartbd").innerHTML=h;try{localStorage.setItem("tt-cart",JSON.stringify(Q))}catch(x){}
  document.querySelectorAll("output[data-q]").forEach(function(o){o.textContent=Q[o.dataset.q]||0});
- var c=0;lines().forEach(function(l){c+=l.q});document.querySelectorAll(".cnt").forEach(function(b){b.textContent=c;b.hidden=!c})}
+ var c=0;lines().forEach(function(l){c+=l.q});document.querySelectorAll(".cnt").forEach(function(b){b.textContent=c;b.hidden=!c});if(cross)limOpen(tt)}
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var id=b.dataset.id;Q[id]=Math.max(0,(Q[id]||0)+Number(b.dataset.d));render();
  if(Number(b.dataset.d)>0&&!b.closest("#cart,.sumbox")){var f=$("#fab");f.animate&&f.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:350})}});
 /* O2: кошик пам'ятається після оновлення сторінки */
@@ -987,7 +1004,7 @@ function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;
 di.addEventListener("change",slots);di.addEventListener("input",slots);slots();setInterval(slots,60000);
 $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=fullTel("#pc","#p"),d=di.value,t=document.querySelector('input[name=t]:checked');
  if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5){taxiOpen();return er.textContent="Вкажіть адресу, куди відправити таксі."}er.textContent="";
- var tot=total();if(tot>1000)return er.textContent="Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook.";
+ var tot=total();if(tot>1000){limOpen(tot);return er.textContent="Онлайн можна замовити до 1000 грн за одне замовлення. Більше? Напишіть нам в Instagram або Facebook."}
  var cm=$("#c").value.trim();
  var s="Нове замовлення «Тортенятко»\n\n"+L.map(function(l){return "• "+l.n+" × "+l.q+" = "+l.p*l.q+" грн"}).join("\n")+"\n\nРазом: "+tot+" грн\n"+(hw.value==="taxi"?"🚕 ТАКСІ (ціну доставки узгодити з клієнтом)\nАдреса: "+ta:"📍 САМОВИВІЗ")+"\nДата: "+d.split("-").reverse().join(".")+", "+t.value+"\nІм’я: "+n+"\nТелефон: "+p+(cm?"\nКоментар: "+cm:"");
  var o=$("#msg");o.hidden=false;o.textContent=s;try{navigator.clipboard.writeText(s).catch(function(){})}catch(x){}
@@ -1056,7 +1073,8 @@ document.addEventListener("click",function(e){var g=e.target.closest(".gi");if(g
  var ck=e.target.closest(".ck");if(ck){lbOpen(Number(ck.dataset.k),ck,CKL);return}
  if(e.target.closest("#lbp")){lbShow(lbi-1);return}if(e.target.closest("#lbn")){lbShow(lbi+1);return}
  if(e.target.closest("#lbx")||e.target===lb||(e.target.closest("#lb")&&e.target.tagName==="P"))lbClose()});
-document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){if(e.key==="ArrowRight")lbShow(lbi+1);if(e.key==="ArrowLeft")lbShow(lbi-1);if(e.key==="Escape")lbClose();if(e.key==="Tab"){var b=[].slice.call(lb.querySelectorAll("button")),a=document.activeElement,ix=b.indexOf(a);e.preventDefault();b[(ix+(e.shiftKey?-1:1)+b.length)%b.length].focus()}return}if(e.key==="Escape")closeAll()});
+document.addEventListener("click",function(e){if(e.target.id==="lim"||e.target.closest("#limx"))limClose()});
+document.addEventListener("keydown",function(e){var lm=$("#lim");if(lm&&!lm.hidden){if(e.key==="Escape")limClose();if(e.key==="Tab"){var f=[].slice.call(lm.querySelectorAll("a,button")),ix=f.indexOf(document.activeElement);e.preventDefault();f[(ix+(e.shiftKey?-1:1)+f.length)%f.length].focus()}return}if(lb.classList.contains("on")){if(e.key==="ArrowRight")lbShow(lbi+1);if(e.key==="ArrowLeft")lbShow(lbi-1);if(e.key==="Escape")lbClose();if(e.key==="Tab"){var b=[].slice.call(lb.querySelectorAll("button")),a=document.activeElement,ix=b.indexOf(a);e.preventDefault();b[(ix+(e.shiftKey?-1:1)+b.length)%b.length].focus()}return}if(e.key==="Escape")closeAll()});
 
 /* open status */
 try{var hh=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Kyiv"}).format(new Date())),op=hh>=9&&hh<21,se=$("#st");se.textContent=op?"Зараз відчинено до 21:00":"Зараз зачинено, відчиняємось о 9:00";se.className="st "+(op?"on":"off")}catch(x){$("#st").hidden=true}
@@ -1125,7 +1143,7 @@ document.querySelectorAll("[data-askt]").forEach(function(b){b.addEventListener(
 (function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  var sel=".view.on .ckg,.view.on .pride,.view.on .ckfaq,.view.on .ckorder,.view.on .ckhome .intro,.view.on .ckhp a,.view.on .mosaic .cat,.view.on .steps li,.view.on .tl li,.view.on .facts>div,.view.on .wgal figure,.view.on .pics3 img,.view.on #gt .gi";
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
- setTimeout(function(){var H=innerHeight;document.querySelectorAll(sel).forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top<H*.92)return;el.classList.add("rv");var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.transitionDelay=Math.min(sib,5)*70+"ms";io.observe(el)})},60);
+ setTimeout(function(){var H=innerHeight;document.querySelectorAll(sel).forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top<H*.92)return;el.classList.add("anim");var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.transitionDelay=Math.min(sib,5)*70+"ms";io.observe(el)})},60);
  var cn=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cn.unobserve(e.target);var el=e.target,t0=null,N=20000;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1600),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString("uk-UA").replace(/\s/g," ")+"+";if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
  document.querySelectorAll(".pnum b").forEach(function(b){cn.observe(b)})})();
 /* Різдвяні сніжинки (небагато, щоб не заважали) */

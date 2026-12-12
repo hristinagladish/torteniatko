@@ -98,12 +98,23 @@ test("кошик лишається після оновлення сторінк
 
 test("понад 1000 грн: попередження в кошику і замовлення не надсилається", async () => {
   const { page, ctx, orders } = await open("#desserts");
-  for (let i = 0; i < 6; i++) await plus(page, "kokos");
+  for (let i = 0; i < 6; i++) { await plus(page, "kokos"); if (await page.isVisible("#lim")) break; }
+  assert.ok(await page.isVisible("#lim"), "вибачення на весь екран, щойно сума понад 1000");
+  assert.match(await page.textContent("#lim"), /Вибачте/);
+  assert.match(await page.textContent("#lim"), /торта/);
+  assert.ok(await page.$('#lim a[href*="ig.me"]') && await page.$('#lim a[href^="tel:"]'));
+  await page.keyboard.press("Escape");
+  assert.ok(!(await page.isVisible("#lim")));
+  for (let i = 0; i < 2; i++) await plus(page, "kokos");
+  assert.ok(!(await page.isVisible("#lim")), "не вискакує повторно на кожен «+»");
   await fillForm(page);
   assert.ok(await page.isVisible("#sum .over"));
   await page.click("#f button[type=submit]");
+  assert.ok(await page.isVisible("#lim"));
+  await page.click("#limx");
   assert.match(await page.textContent("#err"), /1000 грн/);
   assert.equal(orders.length, 0);
+  assert.match(await page.textContent(".topnote"), /торт/i);
   await ctx.close();
 });
 
