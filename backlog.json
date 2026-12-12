@@ -952,7 +952,7 @@
       "cat": "google",
       "prio": 2,
       "effort": "середньо",
-      "status": "doing",
+      "status": "done",
       "why": "Адресу hristinagladish.github.io/torteniatko важко запам'ятати й продиктувати по телефону. Власний домен (наприклад, tortenyatko.com.ua) виглядає солідніше, його можна надрукувати на коробках, а Google краще працює з сайтом у корені домену (тоді запрацює й robots.txt).",
       "steps": [
         "Обговорити з батьками назву і зону: рекомендую torteniatko.com.ua (≈ 710-720 грн на рік).",
@@ -964,7 +964,8 @@
       ],
       "check": "Сайт відкривається за новою адресою з замочком HTTPS, а замовлення з неї доходять у Telegram.",
       "ai": "Допоможи мені пройти інструкцію з вкладки «Свій домен» у backlog.json (guides, id domain): ми купуємо torteniatko.com.ua для сайту на GitHub Pages. Підкажи, на якому я кроці і що робити далі.",
-      "doingNote": "12.12: куплено torteniatko.com.ua (nic.ua, до 12.12.2027). DNS налаштовано (4 A-записи GitHub, www → github.io), домен підтверджено в GitHub, у репозиторії файл CNAME. Сайт, sitemap, robots.txt і канонічні адреси вже на новому домені. Додано в сервер, вхід Google і Turnstile. Лишилось: замочок HTTPS, Search Console, Google Карти."
+      "doneDate": "2026-12-12",
+      "doneNote": "Сайт працює на https://torteniatko.com.ua з замочком HTTPS. Домен куплено в nic.ua до 12.12.2027 (власниця Христина). DNS: 4 A-записи GitHub і www → github.io; домен підтверджено в GitHub. Стара адреса hristinagladish.github.io/torteniatko і www самі перекидають на новий домен. Оновлено: канонічні адреси, sitemap, robots.txt, 404, посилання на адмінку в Telegram, сервер (дозволений домен), вхід Google, Turnstile, Search Console (новий ресурс + sitemap), Google Карти (сайт і меню). Перевірено: замовлення з нового домену проходить перевірку «я не робот», адмінка входить через Google. Варто увімкнути автопродовження домену в nic.ua."
     },
     {
       "id": "I5",
@@ -1978,6 +1979,16 @@
       "ids": [
         "G2",
         "G4"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "time": "23:30",
+      "kind": "new",
+      "title": "Сайт на власному домені torteniatko.com.ua",
+      "text": "Сайт відкривається за адресою torteniatko.com.ua із замочком HTTPS. Старі посилання самі ведуть на нову адресу. Замовлення, адмінка, Google і Карти вже знають новий домен.",
+      "ids": [
+        "G2"
       ]
     }
   ],
