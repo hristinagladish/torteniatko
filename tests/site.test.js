@@ -265,7 +265,7 @@ test("макарони на сторінці «Десерти», країна д
   const { page, ctx, errors } = await open("#macarons");
   assert.ok(await page.isVisible("#v-desserts #grp-mac"), "макарони показуються на сторінці десертів");
   const nav = await page.$$eval("nav.main a", (a) => a.map((x) => x.textContent.trim()));
-  assert.deepEqual(nav.slice(0, 4), ["Головна", "Про нас", "Новини", "Десерти"]);
+  assert.deepEqual(nav.slice(0, 4), ["Головна", "Про нас", "Торти", "Новини"]);
   assert.ok(!nav.includes("Макарони"));
   assert.equal(await page.evaluate(() => { document.querySelector("#p").value = "0501234567"; return fullTel("#pc", "#p"); }), "+380 501234567");
   await page.goto(base + "order.html");
@@ -520,6 +520,41 @@ test("Тортеня без ключа: рахує суму, і кнопка «�
   await page.fill("#q", "яка погода в Парижі");
   await page.press("#q", "Enter");
   await page.waitForFunction(() => /цього я ще не знаю/.test([...document.querySelectorAll("#log .m.a")].pop().textContent));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("Торти: окрема сторінка з групами, 20 000+, питання про ціну, Тортеня знає про торти", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.goto(base + "cakes.html");
+  assert.ok(await page.isVisible("#v-cakes .pride"));
+  assert.match(await page.textContent("#v-cakes .pride"), /20 000/);
+  assert.equal(await page.$$eval("#cakes .ckg", (x) => x.length), 5);
+  assert.ok(await page.$$eval("#cakes .ck img", (x) => x.length) >= 18);
+  await page.click('#cgrps button[data-g="communion"]');
+  assert.equal(await page.$$eval("#cakes .ckg:not([hidden])", (x) => x.map((e) => e.id).join()), "communion");
+  await page.click('#communion .ck');
+  assert.ok(await page.isVisible("#lb.on"));
+  await page.keyboard.press("Escape");
+  assert.match(await page.textContent(".ckfaq"), /Ціна на торт формується індивідуально/);
+  const a = await page.evaluate(() => faq("Скільки коштує торт на замовлення?"));
+  assert.match(typeof a === "object" ? a.text : a, /індивідуально/);
+  const b = await page.evaluate(() => faq("хочу замовити торт"));
+  assert.match(typeof b === "object" ? b.text : b, /телеф|\+380/i);
+  const nav = await page.$$eval("nav.main a", (x) => x.map((e) => e.textContent.trim()));
+  assert.ok(nav.includes("Торти"));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("Різдво: шапка Тортеняти й сніжинки лише в сезон (?xmas=1 / ?xmas=0)", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.goto(base + "cakes.html?xmas=1");
+  assert.ok(await page.evaluate(() => XMAS && mascot("wave").includes("#D2333F")));
+  assert.ok(await page.$(".snow i"));
+  await page.goto(base + "cakes.html?xmas=0");
+  assert.ok(await page.evaluate(() => !XMAS && !mascot("wave").includes("#D2333F")));
+  assert.equal(await page.$(".snow"), null);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
