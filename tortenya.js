@@ -189,7 +189,32 @@
     return "Ой, цього я ще не знаю 🙈 Можу порахувати замовлення («скільки буде 2 груші і 3 макарони»), назвати ціну («скільки коштує манго»), порадити смаколик або підказати адресу й графік. А для складних питань телефонуйте: " + PHONES + ".";
   }
 
-  var api = { answer: answer, fallback: fallback, _norm: norm };
+  /* Різноманітність: щоб готові відповіді не звучали щоразу однаково, додаємо різні початки й кінцівки
+     і не повторюємо той самий варіант двічі поспіль. */
+  var OPEN = ["", "Залюбки підкажу! ", "О, гарне питання 🍒 ", "Тримайте: ", "Кажу як солодкий нутриціолог: ", "Ловіть відповідь 😊 ", "Ага, зараз розкажу. ", "Секундочку, вже знаю! ", "Із радістю! "];
+  var CLOSE = ["", "", " Ще щось підказати?", " Питайте ще, я тут 🍰", " Смачного дня!", " Якщо що, я поруч 😉", " Гарного настрою!"];
+  var last = {};
+  function pick(list, key) {
+    if (list.length < 2) return list[0] || "";
+    var i;
+    do { i = Math.floor(Math.random() * list.length); } while (i === last[key]);
+    last[key] = i;
+    return list[i];
+  }
+  function vary(t) {
+    if (!t || typeof t !== "string") return t;
+    var o = pick(OPEN, "o"), c = pick(CLOSE, "c");
+    if (o && /^(Привіт|Вітаю|Дякую|Будь ласка|Ой|Рахую)/.test(t)) o = "";
+    if (c && /[?]\s*$/.test(t)) c = "";
+    return o + t + c;
+  }
+  function answerVaried(q, M) {
+    var r = answer(q, M);
+    if (r && typeof r === "object" && r.text) r.text = vary(r.text);
+    return r;
+  }
+
+  var api = { answer: answerVaried, fallback: fallback, vary: vary, _norm: norm };
   if (typeof module !== "undefined") module.exports = api;
   else root.TBRAIN = api;
 })(typeof window !== "undefined" ? window : this);
