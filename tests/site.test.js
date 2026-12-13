@@ -596,3 +596,14 @@ test("Тортеня: спершу питає Claude (різні відпові�
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("Торти: зверху посилання на Instagram і Facebook з іншими фото", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.goto(base + "cakes.html");
+  assert.ok(await page.isVisible("#v-cakes .ckmore"));
+  const hrefs = await page.$$eval("#v-cakes .ckmore a", (x) => x.map((a) => a.href));
+  assert.ok(hrefs.some((h) => h.includes("instagram.com/torteniatko")));
+  assert.ok(hrefs.some((h) => h.includes("facebook.com")));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
