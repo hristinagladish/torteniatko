@@ -570,3 +570,19 @@ test("Різдво: шапка Тортеняти й сніжинки лише �
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("Тортеня: спершу питає Claude (різні відповіді), а якщо Claude мовчить, відповідає сам", async () => {
+  const { page, ctx, errors } = await open("");
+  let calls = 0;
+  await page.route(/\/functions\/ask/, (r) => { calls++; r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ text: calls === 1 ? "Відповідь від Claude №1" : "[[DIRECT]]" }) }); });
+  await page.click("#aib");
+  await page.fill("#q", "Ціни");
+  await page.press("#q", "Enter");
+  await page.waitForFunction(() => /Claude №1/.test(document.querySelector("#log").textContent));
+  await page.fill("#q", "Ціни");
+  await page.press("#q", "Enter");
+  await page.waitForFunction(() => [...document.querySelectorAll("#log .m.a")].pop().textContent.match(/грн/));
+  assert.equal(calls, 2);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
