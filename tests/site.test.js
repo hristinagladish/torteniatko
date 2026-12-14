@@ -767,3 +767,35 @@ test("I17: в адмінці новина має галочки «Надісла
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("I14: свіжий рейтинг і відгуки з Google Карт з'являються на сторінці «Відгуки», а без Google — як раніше", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.route(/\/functions\/greviews/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ ok: true, rating: 4.8, count: 41, url: "https://maps.google.com/?cid=1", reviews: [{ name: "Олена К.", author: "https://www.google.com/maps/contrib/1", stars: 5, text: "Найсмачніші макарони в Стрию! <b>", when: "тиждень тому", url: "https://maps.google.com/r1" }] }) }));
+  await page.goto(base + "reviews.html");
+  await page.waitForSelector("#grev:not([hidden])");
+  assert.match(await page.textContent("#rvsum"), /4,8.*41 відгуків/);
+  assert.match(await page.textContent("#grevgrid"), /Найсмачніші макарони в Стрию! <b>/);
+  assert.match(await page.textContent("#grev"), /надає Google/);
+  await ctx.close();
+  const b = await open("");
+  await b.page.route(/\/functions\/greviews/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{\"ok\":false}" }));
+  await b.page.goto(base + "reviews.html");
+  await b.page.waitForTimeout(300);
+  assert.ok(await b.page.isHidden("#grev"));
+  assert.match(await b.page.textContent("#rvsum"), /4,9/);
+  assert.deepEqual(errors.concat(b.errors), []);
+  await b.ctx.close();
+});
+
+test("I15: якщо підключено стрічку Behold, нові дописи Instagram показуються самі", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.route(/config\.js/, async (r) => { const src = fs.readFileSync(path.join(ROOT, "config.js"), "utf8"); r.fulfill({ status: 200, contentType: "text/javascript", body: src + '\nBEHOLD_FEED_URL="https://feeds.behold.so/TestFeed123";' }); });
+  await page.route(/feeds\.behold\.so/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ posts: [{ permalink: "https://www.instagram.com/p/ABC123/", mediaType: "IMAGE", sizes: { medium: { mediaUrl: "https://behold.pictures/x.jpg" } }, prunedCaption: "Нові макарони!" }, { permalink: "https://evil.example/p", mediaUrl: "https://x/y.jpg" }] }) }));
+  await page.route(/behold\.pictures/, (r) => r.abort());
+  await page.goto(base + "news.html");
+  await page.waitForSelector("#iglist .igp");
+  assert.equal(await page.$$eval("#iglist .igp", (x) => x.length), 1);
+  assert.equal(await page.$eval("#iglist .igp", (a) => a.href), "https://www.instagram.com/p/ABC123/");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

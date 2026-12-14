@@ -149,6 +149,8 @@ nav.main a.cur{border-color:var(--gold)}
 .spec{display:inline-block;margin-top:8px;color:var(--gtxt)}
 #tgch[hidden]{display:none}
 .nwpromo{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--acc);color:#fff;font:800 11px var(--head);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.grev{margin:28px 0 8px}.grev[hidden]{display:none}.grev h3{font:700 22px var(--head);margin:0 0 14px}.grevgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.grc footer{margin-top:10px;font-size:13px;color:var(--mut)}.grc .rvt{display:flex;align-items:center;justify-content:space-between}.gsrc{font:800 11px var(--head);letter-spacing:.06em;color:#4285F4}.grevby{font-size:12px;color:var(--mut);margin:10px 0 0}
+.igfeed{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.igp{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft)}.igp img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.igp:hover img{transform:scale(1.05)}.igc{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;font-size:12px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.igv{position:absolute;top:8px;right:8px;color:#fff;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.5)}@media (max-width:600px){.igfeed{grid-template-columns:1fr 1fr}}
 .ckmore{display:flex;align-items:center;gap:18px;margin:26px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:var(--surf)}.ckmore p{margin:0;flex:1;line-height:1.5}.ckmi{font-size:28px}.ckml{display:flex;gap:10px;flex-wrap:wrap}
 .ckfold{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0 6px}.ckfold[hidden]{display:none}
 .ckc{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surf);overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .35s,box-shadow .35s}
@@ -800,6 +802,7 @@ main>.view{min-height:calc(100vh - 140px)}
    <p class="rvlead">Ми збираємо відгуки з Google Карт і з цього сайту. Оберіть тег, щоб побачити, що саме подобається гостям.</p>
    <a class="rvsum" id="rvsum" target="_blank" rel="noopener"></a>
   </div>
+  <section class="grev" id="grev" hidden aria-labelledby="grev-h"><h3 id="grev-h">Свіжі відгуки з Google Карт</h3><div class="grevgrid" id="grevgrid"></div><p class="grevby">Відгуки й рейтинг надає <b>Google</b>.</p></section>
   <div class="chipsrow" id="rvchips" aria-label="Що найбільше люблять гості"></div>
   <div class="rvgrid" id="rvgrid"></div>
   <div class="rvmore"><button class="btn ghost" type="button" id="rvmore" hidden></button></div>
@@ -1082,6 +1085,21 @@ function againUI(){var b=$("#again"),o=lastOrder();if(!b)return;b.hidden=!o;if(!
  btn.addEventListener("click",function(){var o=lastOrder();if(!o)return;var miss=[],got=0;
   o.items.forEach(function(x){var it=ITEMS[x.id],q=Math.floor(Number(x.q));if(!it||!(q>0&&q<=50))return;if(it.off||!(it.price>0)){miss.push(it.name);return}Q[x.id]=q;got++});
   render();var n=$("#againnote");n.hidden=false;n.textContent=(got?"Готово, кошик заповнено. ":"")+(miss.length?"Зараз немає: "+miss.join(", ")+"."+(got?" Решту додали.":""):"Перевірте дату й час і надсилайте.")})})();
+/* I14: свіжий рейтинг і відгуки з Google Карт (сервер greviews). Якщо Google не підключено, лишається reviews.js. */
+(function(){var box=$("#grev");if(!box||document.body.dataset.page!=="reviews"||!window.API)return;
+ var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ fetch(API+"greviews",{method:"POST"}).then(function(r){return r.json()}).then(function(g){if(!g||!g.ok)return;
+  if(g.rating&&g.count){var sm=$("#rvsum");if(g.url)sm.href=g.url;sm.innerHTML='<b>'+String(g.rating).replace(".",",")+'</b><span>'+cakes(g.rating)+'<small>'+g.count+' відгуків на Google Картах</small><u>Читати всі на Google →</u></span>'}
+  if(!g.reviews||!g.reviews.length)return;
+  $("#grevgrid").innerHTML=g.reviews.map(function(r){var who=/^https:\/\//.test(r.author)?'<a href="'+esc(r.author)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':esc(r.name);
+   return '<article class="rvc grc"><div class="rvt">'+cakes(r.stars)+'<span class="gsrc">Google</span></div><p>'+esc(r.text.length>320?r.text.slice(0,317)+"…":r.text)+'</p><footer><b>'+who+'</b>'+(r.when?' · '+esc(r.when):'')+(/^https:\/\//.test(r.url)?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">на Google</a>':'')+'</footer></article>'}).join("");
+  box.hidden=false}).catch(function(){})})();
+/* I15: нові дописи з Instagram самі (варіант А: стрічка Behold.so). Адреса стрічки в config.js (BEHOLD_FEED_URL). */
+(function(){var u=window.BEHOLD_FEED_URL,box=$("#iglist");if(!box||document.body.dataset.page!=="news"||!/^https:\/\/feeds\.behold\.so\/[A-Za-z0-9]{6,40}$/.test(u||""))return;
+ var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ fetch(u).then(function(r){return r.json()}).then(function(j){var P=(Array.isArray(j)?j:j&&j.posts||[]).filter(function(p){return /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink||"")}).slice(0,12);if(!P.length)return;
+  box.innerHTML='<div class="igfeed">'+P.map(function(p){var img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl||"",cap=String(p.prunedCaption||p.caption||"").slice(0,140);
+   return '<a class="igp" href="'+esc(p.permalink)+'" target="_blank" rel="noopener" aria-label="Допис в Instagram: '+esc(cap||"фото")+'">'+(/^https:\/\//.test(img)?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+(p.mediaType==="VIDEO"?'<span class="igv">▶</span>':'')+(cap?'<span class="igc">'+esc(cap)+'</span>':'')+'</a>'}).join("")+'</div>'}).catch(function(){})})();
 /* I17: посилання на Telegram-канал у підвалі, коли в config.js вписано TG_CHANNEL_URL */
 (function(){var a=$("#tgch"),u=window.TG_CHANNEL_URL;if(a&&/^https:\/\/t\.me\/[A-Za-z0-9_]{4,40}$/.test(u||"")){a.href=u;a.hidden=false}})();
 /* I13: встановити сайт як застосунок. Android/Chrome: системне вікно; iPhone: коротка інструкція. */
