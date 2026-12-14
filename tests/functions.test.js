@@ -215,3 +215,21 @@ test("I9: у святковий графік сервер не приймає з
     assert.equal(r.status, 200, JSON.stringify(r.body));
   } finally { MENU.special = keep; }
 });
+
+test("I14: greviews без ключів відповідає ok:false, з ключами бере дані з Google і кешує", async () => {
+  const g = require("../netlify/functions/greviews.js");
+  g._reset();
+  let r = await res(call(g, {}));
+  assert.equal(r.body.ok, false);
+  process.env.GOOGLE_PLACES_KEY = "k"; process.env.PLACE_ID = "ChIJtest";
+  const f = global.fetch; let n = 0;
+  global.fetch = async (url, opt) => { n++; assert.match(String(url), /places\/ChIJtest\?languageCode=uk/); assert.equal(opt.headers["X-Goog-Api-Key"], "k");
+    return { ok: true, json: async () => ({ rating: 4.9, userRatingCount: 30, googleMapsUri: "https://maps.google.com/?cid=1", reviews: [{ rating: 5, text: { text: "Смачно" }, authorAttribution: { displayName: "Іра" }, relativePublishTimeDescription: "день тому" }] }) }; };
+  try {
+    r = await res(call(g, {}));
+    assert.equal(r.body.rating, 4.9); assert.equal(r.body.count, 30); assert.equal(r.body.reviews[0].name, "Іра");
+    await res(call(g, {}));
+    assert.equal(n, 1, "друга відповідь з пам'яті");
+    assert.equal((await res(call(g, {}, "https://evil.example"))).status, 403);
+  } finally { global.fetch = f; delete process.env.GOOGLE_PLACES_KEY; delete process.env.PLACE_ID; g._reset(); }
+});

@@ -15,3 +15,6 @@ var TURNSTILE_SITEKEY = "0x4AAAAAAGrO1J7sBahjDE-o";
 
 // I17: адреса Telegram-каналу (наприклад "https://t.me/torteniatko_stryi"). Поки порожньо, посилання внизу сайту немає.
 var TG_CHANNEL_URL = "";
+
+// I15: адреса JSON-стрічки Instagram з Behold.so (наприклад "https://feeds.behold.so/AbCdEf123"). Поки порожньо, на сторінці «Новини» дописи з адмінки, як раніше.
+var BEHOLD_FEED_URL = "";
