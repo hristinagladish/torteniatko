@@ -23,6 +23,16 @@ test.before(async () => {
   await new Promise((r) => server.listen(0, r));
   base = "http://localhost:" + server.address().port + "/";
   browser = await chromium.launch();
+  // Q5: жоден тест не ходить у справжній Cloudflare Turnstile (на localhost він дає помилку 110200).
+  // Кожен новий контекст браузера отримує заглушку, яка одразу видає «пропуск». Тест може перекрити її своєю page.route.
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (o) => {
+    const ctx = await newContext(o);
+    await ctx.route(/challenges\.cloudflare\.com/, (r) => /turnstile\/v0\/api\.js/.test(r.request().url())
+      ? r.fulfill({ status: 200, contentType: "text/javascript", body: "window.turnstile={render:function(el,o){setTimeout(function(){o&&o.callback&&o.callback('tok-1234567890')},0);return 1},getResponse:function(){return 'tok-1234567890'},reset:function(){},remove:function(){}};window.onTs&&window.onTs();" })
+      : r.abort());
+    return ctx;
+  };
 });
 test.after(async () => { await browser.close(); server.close(); });
 
@@ -604,6 +614,35 @@ test("Торти: зверху посилання на Instagram і Facebook з 
   const hrefs = await page.$$eval("#v-cakes .ckmore a", (x) => x.map((a) => a.href));
   assert.ok(hrefs.some((h) => h.includes("instagram.com/torteniatko")));
   assert.ok(hrefs.some((h) => h.includes("facebook.com")));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("O10: у формі замовлення не можна вибрати дату далі ніж за 60 днів, у «На свято» — за рік", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.goto(base + "order.html");
+  const [min, max] = await page.$eval("#d", (e) => [e.min, e.max]);
+  assert.equal((new Date(max) - new Date(min)) / 864e5, 60);
+  await page.goto(base + "party.html");
+  const r = await page.$eval("#rd", (e) => [e.min, e.max]);
+  assert.equal((new Date(r[1]) - new Date(r[0])) / 864e5, 365);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("G3: на сторінці десертів є меню з цінами для Google (schema.org Menu) з menu.js", async () => {
+  const { page, ctx, errors } = await open("#desserts");
+  const ld = JSON.parse(await page.$eval("#ld-menu", (e) => e.textContent));
+  assert.equal(ld["@type"], "Menu");
+  const items = ld.hasMenuSection.flatMap((s) => s.hasMenuItem);
+  const menu = await page.evaluate(() => MENU);
+  assert.equal(items.length, menu.desserts.length + menu.macarons.length + menu.bread.length);
+  const grusha = items.find((i) => i.name === "Груша");
+  assert.equal(grusha.offers.price, String(menu.desserts.find((d) => d.id === "grusha").price));
+  assert.equal(grusha.offers.priceCurrency, "UAH");
+  assert.ok(items.filter((i) => !i.offers).length >= 1, "десерти лише у вітрині без ціни");
+  const bakery = JSON.parse(await page.$eval('script[type="application/ld+json"]:not(#ld-menu)', (e) => e.textContent));
+  assert.equal(bakery.hasMenu, "https://torteniatko.com.ua/desserts.html");
   assert.deepEqual(errors, []);
   await ctx.close();
 });

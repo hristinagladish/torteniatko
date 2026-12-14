@@ -126,6 +126,23 @@ test("A2: неправильна оцінка і чужий сайт відхи�
   assert.equal(sent.length, 0);
 });
 
+test("S11: оцінки — не більше 10 на годину з адреси, однакові підряд не дублюються, окремий чат", async () => {
+  const ip = "7.7.7.7";
+  let r = await res(call(feedback, { vote: "up", q: "Скільки коштує?", a: "95 грн" }, SITE, ip));
+  r = await res(call(feedback, { vote: "up", q: "Скільки коштує?", a: "95 грн" }, SITE, ip));
+  assert.equal(r.status, 200); assert.equal(r.body.dup, true);
+  assert.equal(sent.length, 1, "однакову оцінку підряд не пересилаємо");
+  for (let i = 0; i < 9; i++) assert.equal((await res(call(feedback, { vote: "down", q: "Питання " + i, a: "Відповідь" }, SITE, ip))).status, 200);
+  assert.equal((await res(call(feedback, { vote: "down", q: "Ще одне", a: "Відповідь" }, SITE, ip))).status, 429);
+  assert.equal(sent.length, 10);
+  assert.equal(sent[0].body.chat_id, process.env.CHAT_ID, "без FEEDBACK_CHAT_ID — звичайний чат");
+  process.env.FEEDBACK_CHAT_ID = "-777";
+  try {
+    await res(call(feedback, { vote: "up", q: "Інше", a: "Так" }, SITE, "8.8.8.8"));
+    assert.equal(sent[sent.length - 1].body.chat_id, "-777");
+  } finally { delete process.env.FEEDBACK_CHAT_ID; }
+});
+
 test("I1: запит на свято приходить з позначкою «ВЕЛИКЕ ЗАМОВЛЕННЯ»", async () => {
   const r = await res(call(request, { name: "Оля", phone: "+380501234567", date: future, what: "Набір макаронів", guests: "20", wishes: "Різні смаки, на день народження" }));
   assert.equal(r.status, 200);
@@ -167,4 +184,17 @@ test("guard: власний домен torteniatko.com.ua (з www і без) д�
   assert.ok(ok("https://www.torteniatko.com.ua"));
   assert.ok(!ok("https://torteniatko.com.ua.evil.com"));
   assert.ok(!ok("http://torteniatko.com.ua"));
+});
+
+test("O10: дату через кілька років сервер не приймає (замовлення 60 днів, «На свято» рік)", async () => {
+  const later = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+  let r = await res(call(order, { ...good, date: later(90) }));
+  assert.equal(r.status, 400); assert.match(r.body.error, /60 днів/);
+  r = await res(call(order, { ...good, date: later(50) }, SITE, "2.2.2.2"));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const req = { name: "Оля", phone: "+380501234567", what: "Торт", guests: "20", wishes: "На ювілей, без горіхів" };
+  r = await res(call(request, { ...req, date: later(800) }, SITE, "3.3.3.3"));
+  assert.equal(r.status, 400); assert.match(r.body.error, /рік/);
+  r = await res(call(request, { ...req, date: later(200) }, SITE, "3.3.3.4"));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
 });

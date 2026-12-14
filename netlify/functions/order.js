@@ -33,6 +33,9 @@ function orderNumber() {
   return d.slice(8, 10) + d.slice(5, 7) + "-" + String(Math.floor(100 + Math.random() * 900));
 }
 
+// O10: онлайн-замовлення не далі ніж на 60 днів наперед
+const MAX_DAYS = 60;
+function addDays(d, n) { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 function kyivToday() {
   return kyivNow().date;
 }
@@ -65,6 +68,7 @@ function buildOrder(b) {
   if (name.length < 2) return { error: "Вкажіть ім’я." };
   if (phone.replace(/\D/g, "").length < 10) return { error: "Вкажіть номер телефону: мінімум 10 цифр." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < kyivToday()) return { error: "Оберіть дату, яка ще не минула." };
+  if (date > addDays(kyivToday(), MAX_DAYS)) return { error: "Онлайн можна замовити не далі ніж на 60 днів наперед. На дальшу дату зателефонуйте нам: 063 725 91 30." };
   const tm = slotMinutes(time);
   if (tm < 0) return { error: "Оберіть час отримання з 9:00 до 20:30." };
   const now = kyivNow();

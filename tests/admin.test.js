@@ -101,7 +101,8 @@ test("адмінка: нова ціна і «тимчасово немає» з�
   const saved = readData(puts[0].text);
   assert.equal(saved.desserts[0].price, 95); assert.equal(saved.desserts[1].off, true);
   assert.equal(saved.limit, 1000, "ліміт адмінка змінити не може");
-  assert.match(puts[0].message, /mama@gmail.com/);
+  assert.match(puts[0].message, /Адмінка: оновлено меню \(Мар’яна\)/);
+  assert.ok(!puts.some((x) => /@/.test(x.message)), "S12: пошти в назві коміту немає");
 });
 
 test("адмінка: гілки, якої немає, пропускає", async () => {
@@ -271,4 +272,20 @@ test("Telegram: біля назви видно, що це (десерт, мак�
   r = await res(call(order, { ...good, pack: "gift" }));
   assert.equal(r.status, 200);
   assert.match(tg[tg.length - 1].text, /🎁 ПОДАРУНКОВЕ ПАКУВАННЯ: зателефонуйте клієнту/);
+});
+
+test("S13: «пропуск» з чужого сайту сервер не приймає", async () => {
+  const f = global.fetch;
+  let host = "evil.example.com";
+  global.fetch = async (url, opt) => String(url).includes("siteverify") ? { ok: true, status: 200, json: async () => ({ success: true, hostname: host }) } : f(url, opt);
+  process.env.TURNSTILE_SECRET = "ts-secret";
+  try {
+    let r = await res(call(order, { ...good, captcha: "good-token-1234567" }));
+    assert.equal(r.status, 403, "чужий сайт");
+    host = "torteniatko.com.ua";
+    r = await res(call(order, { ...good, captcha: "good-token-1234567" }));
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const { hostOk } = require("../netlify/shared/captcha");
+    assert.ok(hostOk("www.torteniatko.com.ua") && hostOk("localhost") && !hostOk("torteniatko.com.ua.evil.com"));
+  } finally { delete process.env.TURNSTILE_SECRET; global.fetch = f; }
 });

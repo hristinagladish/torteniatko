@@ -15,6 +15,9 @@ function buildRequest(b) {
   if (name.length < 2) return { error: "Вкажіть ім’я." };
   if (phone.replace(/\D/g, "").length < 10) return { error: "Вкажіть номер телефону: мінімум 10 цифр." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < kyivToday()) return { error: "Оберіть дату свята, яка ще не минула." };
+  // O10: не далі ніж на рік наперед
+  const max = new Date(kyivToday() + "T12:00:00Z"); max.setUTCDate(max.getUTCDate() + 365);
+  if (date > max.toISOString().slice(0, 10)) return { error: "Дата свята задалеко: можна не далі ніж на рік наперед." };
   if (!what) return { error: "Оберіть, що хочете замовити." };
   if (wishes.length < 5) return { error: "Розкажіть коротко про побажання." };
   const text = "🎂 ВЕЛИКЕ ЗАМОВЛЕННЯ (запит з сайту)\n\nЩо: " + what + "\nДата свята: " + date.split("-").reverse().join(".") +

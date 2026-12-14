@@ -234,8 +234,8 @@ exports.handler = async (e) => {
   try {
     if (b.action === "me") return json(200, origin, { ok: true, email: who.email, name: who.name });
     if (b.action === "load") return json(200, origin, { ok: true, data: await load() });
-    if (b.action === "save") return json(200, origin, await save(b.kind, b.data, who.email));
-    if (b.action === "upload") return json(200, origin, await upload(b, who.email));
+    if (b.action === "save") return json(200, origin, await save(b.kind, b.data, who.name || "адмінка"));
+    if (b.action === "upload") return json(200, origin, await upload(b, who.name || "адмінка"));
     return json(400, origin, { error: "Невідома дія." });
   } catch (x) {
     return json(400, origin, { error: x.message || "Щось пішло не так." });
