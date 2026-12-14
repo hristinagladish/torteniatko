@@ -198,3 +198,20 @@ test("O10: дату через кілька років сервер не при�
   r = await res(call(request, { ...req, date: later(200) }, SITE, "3.3.3.4"));
   assert.equal(r.status, 200, JSON.stringify(r.body));
 });
+
+test("I9: у святковий графік сервер не приймає замовлення на зачинений день і поза годинами", async () => {
+  const MENU = require("../menu.js");
+  const later = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+  const keep = MENU.special;
+  MENU.special = [{ date: later(5), closed: true, note: "Новий рік" }, { date: later(6), from: "10:00", to: "18:00" }];
+  try {
+    let r = await res(call(order, { ...good, date: later(5) }, SITE, "4.4.4.1"));
+    assert.equal(r.status, 400); assert.match(r.body.error, /не працюємо \(Новий рік\)/);
+    r = await res(call(order, { ...good, date: later(6), time: "18:00" }, SITE, "4.4.4.2"));
+    assert.equal(r.status, 400); assert.match(r.body.error, /з 10:00 до 18:00.*до 17:30/);
+    r = await res(call(order, { ...good, date: later(6), time: "9:30" }, SITE, "4.4.4.3"));
+    assert.equal(r.status, 400);
+    r = await res(call(order, { ...good, date: later(6), time: "17:30" }, SITE, "4.4.4.4"));
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+  } finally { MENU.special = keep; }
+});

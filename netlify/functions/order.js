@@ -72,6 +72,14 @@ function buildOrder(b) {
   const tm = slotMinutes(time);
   if (tm < 0) return { error: "Оберіть час отримання з 9:00 до 20:30." };
   const now = kyivNow();
+  // I9: святковий графік з menu.js (адмінка): зачинено або інші години
+  const sp = (MENU.special || []).find((x) => x.date === date);
+  const nice = date.split("-").reverse().join(".");
+  if (sp && sp.closed) return { error: nice + " ми не працюємо" + (sp.note ? " (" + sp.note + ")" : "") + ". Оберіть, будь ласка, іншу дату." };
+  if (sp && sp.from && sp.to) {
+    const hm = (v) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3, 5));
+    if (tm < hm(sp.from) || tm > hm(sp.to) - 30) return { error: nice + " працюємо з " + sp.from + " до " + sp.to + (sp.note ? " (" + sp.note + ")" : "") + ". Оберіть час до " + String(Math.floor((hm(sp.to) - 30) / 60)) + ":" + String((hm(sp.to) - 30) % 60).padStart(2, "0") + "." };
+  }
   if (date === now.date && tm < now.min + LEAD) return { error: "На сьогодні можна обрати час щонайменше за годину від зараз." };
   if (!how) return { error: "Оберіть: самовивіз чи таксі." };
   if (how === "taxi" && address.length < 5) return { error: "Вкажіть адресу, куди відправити таксі." };

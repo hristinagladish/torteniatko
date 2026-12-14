@@ -718,3 +718,32 @@ test("I10: галерея береться з gallery.js, а в адмінці �
   assert.deepEqual(errors, []);
   await a.ctx.close();
 });
+
+test("I9: святковий графік: на зачинений день час не вибрати, графік видно в «Контактах», адмінка його зберігає", async () => {
+  const later = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+  const sp = [{ date: later(5), closed: true, note: "Новий рік" }, { date: later(6), from: "10:00", to: "18:00" }];
+  const { page, ctx, errors } = await open("");
+  await page.route(/menu\.js/, async (r) => { const src = fs.readFileSync(path.join(ROOT, "menu.js"), "utf8"); r.fulfill({ status: 200, contentType: "text/javascript", body: src + "\nMENU.special=" + JSON.stringify(sp) + ";" }); });
+  await page.goto(base + "order.html");
+  await page.fill("#d", later(5)); await page.dispatchEvent("#d", "change");
+  assert.equal(await page.$$eval("#times input:not(:disabled)", (x) => x.length), 0);
+  assert.match(await page.textContent("#tnote"), /зачинено \(Новий рік\)/);
+  await page.fill("#d", later(6)); await page.dispatchEvent("#d", "change");
+  const on = await page.$$eval("#times input:not(:disabled)", (x) => x.map((e) => e.value));
+  assert.equal(on[0], "10:00"); assert.equal(on[on.length - 1], "17:30");
+  await page.goto(base + "contacts.html");
+  assert.match(await page.textContent("#hrs"), /Святковий графік:.*зачинено \(Новий рік\).*з 10:00 до 18:00/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+  const a = await openAdmin();
+  await a.page.click("#spadd");
+  await a.page.fill("#spd0", later(7)); await a.page.dispatchEvent("#spd0", "change");
+  await a.page.selectOption("#spm0", "hours");
+  await a.page.selectOption("#spt0", "16:00");
+  await a.page.fill("#spn0", "Святвечір");
+  await a.page.click("#save");
+  await a.page.waitForFunction(() => /Збережено/.test(document.querySelector("#st").textContent));
+  assert.deepEqual(a.page.saves.find((s) => s.kind === "menu").data.special, [{ date: later(7), from: "09:00", to: "16:00", note: "Святвечір" }]);
+  assert.deepEqual(a.errors, []);
+  await a.ctx.close();
+});

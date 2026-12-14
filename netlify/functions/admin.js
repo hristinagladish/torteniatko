@@ -97,6 +97,31 @@ const img = (v, label) => {
 };
 const bool = (v) => v === true;
 
+// I9: святковий графік. Минулі дні прибираємо самі, щоб список не ріс.
+const HM_RE = /^([01]\d|2[0-3]):(00|30)$/;
+function checkSpecial(list) {
+  if (list == null) return [];
+  if (!Array.isArray(list) || list.length > 40) throw new Error("Святковий графік: до 40 днів.");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date());
+  const seen = new Set();
+  return list.map((x, i) => {
+    const where = "Святковий графік, день " + (i + 1);
+    const date = String(x && x.date || "");
+    if (!/^20\d\d-\d\d-\d\d$/.test(date) || isNaN(Date.parse(date))) throw new Error(where + ": оберіть дату.");
+    if (seen.has(date)) throw new Error(where + ": " + date.split("-").reverse().join(".") + " уже є в списку.");
+    seen.add(date);
+    const o = { date };
+    if (x.closed === true) o.closed = true;
+    else {
+      const from = String(x.from || ""), to = String(x.to || "");
+      if (!HM_RE.test(from) || !HM_RE.test(to) || from >= to || from < "09:00" || to > "21:00") throw new Error(where + ": години роботи мають бути між 9:00 і 21:00 (кратні 30 хвилинам), «з» раніше за «до».");
+      o.from = from; o.to = to;
+    }
+    const note = str(x.note, 0, 60, where + " (пояснення)");
+    if (note) o.note = note;
+    return o;
+  }).filter((o) => o.date >= today).sort((a, b) => (a.date < b.date ? -1 : 1));
+}
 function checkMenu(d, old) {
   if (!d || typeof d !== "object") throw new Error("Порожнє меню.");
   const out = { limit: old.limit, cats: old.cats, prefix: old.prefix };
@@ -120,6 +145,7 @@ function checkMenu(d, old) {
     });
   }
   if (!out.desserts.length && !out.macarons.length && !out.bread.length) throw new Error("Меню не може бути зовсім порожнім.");
+  out.special = checkSpecial(d.special);
   return out;
 }
 
@@ -269,5 +295,5 @@ exports.handler = async (e) => {
     return json(400, origin, { error: x.message || "Щось пішло не так." });
   }
 };
-exports._check = { checkMenu, checkNews, checkReviews, checkGallery };
+exports._check = { checkSpecial, checkMenu, checkNews, checkReviews, checkGallery };
 exports._reset = () => seen.clear();
