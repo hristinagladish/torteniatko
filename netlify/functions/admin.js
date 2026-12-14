@@ -126,11 +126,12 @@ function checkMenu(d, old) {
   if (!d || typeof d !== "object") throw new Error("Порожнє меню.");
   const out = { limit: old.limit, cats: old.cats, prefix: old.prefix };
   const ids = new Set();
-  for (const c of ["desserts", "macarons", "bread"]) {
-    const list = d[c];
-    if (!Array.isArray(list) || list.length > 60) throw new Error(old.cats[c] + ": неправильний список.");
+  for (const c of ["desserts", "sweets", "macarons", "bread"]) {
+    const list = d[c] == null && c === "sweets" ? [] : d[c];
+    const cname = (old.cats && old.cats[c]) || (c === "sweets" ? "Десерти" : c);
+    if (!Array.isArray(list) || list.length > 60) throw new Error(cname + ": неправильний список.");
     out[c] = list.map((x, i) => {
-      const where = old.cats[c] + ", позиція " + (i + 1);
+      const where = cname + ", позиція " + (i + 1);
       const id = String(x && x.id || "");
       if (!/^[a-z0-9-]{1,24}$/.test(id)) throw new Error(where + ": неправильний код товару.");
       if (ids.has(id)) throw new Error(where + ": код «" + id + "» уже є в меню.");
@@ -144,7 +145,7 @@ function checkMenu(d, old) {
       return o;
     });
   }
-  if (!out.desserts.length && !out.macarons.length && !out.bread.length) throw new Error("Меню не може бути зовсім порожнім.");
+  if (!out.desserts.length && !out.sweets.length && !out.macarons.length && !out.bread.length) throw new Error("Меню не може бути зовсім порожнім.");
   out.special = checkSpecial(d.special);
   return out;
 }

@@ -7,7 +7,7 @@
 (function (root) {
   var PHONES = "+380 63 725 91 30 або +380 68 626 83 01";
   var ADDR = "вул. Б. Хмельницького, 68, м. Стрий";
-  var KIND = { desserts: "десерт", macarons: "макарон", bread: "хліб" };
+  var KIND = { desserts: "десерт", sweets: "десерт", macarons: "макарон", bread: "хліб" };
   var NUM = { "один": 1, "одна": 1, "одну": 1, "одне": 1, "одного": 1, "два": 2, "дві": 2, "двоє": 2, "пару": 2, "пара": 2, "три": 3, "троє": 3,
     "чотири": 4, "п'ять": 5, "пять": 5, "шість": 6, "сім": 7, "вісім": 8, "дев'ять": 9, "девять": 9, "десять": 10 };
   var CAT_RE = { macarons: /^макар/, desserts: /^(десерт|тістеч|тортик)/, bread: /^(хліб|хлiб|буханц|батон)/ };
@@ -22,7 +22,7 @@
   // хоч один характерний корінь (від 4 літер) або всі короткі.
   function catalog(M) {
     var out = [];
-    ["desserts", "macarons", "bread"].forEach(function (c) {
+    ["desserts", "sweets", "macarons", "bread"].forEach(function (c) {
       (M[c] || []).forEach(function (x) {
         var ws = tokens(x.name).filter(function (w) { return w.length >= 3; });
         out.push({ x: x, cat: c, stems: ws.map(stem) });
@@ -33,8 +33,9 @@
   function hasStem(toks, st) { for (var i = 0; i < toks.length; i++) if (toks[i].indexOf(st) === 0) return true; return false; }
   function matches(toks, it) {
     if (!it.stems.length) return false;
-    // десерти «лише у вітрині» (без ціни) впізнаємо тільки за повною назвою, щоб «малина» не плуталась з «Малина-пломбір»
-    if (it.x.off && !(it.x.price > 0)) return it.stems.every(function (s) { return hasStem(toks, s); });
+    // розділ «Десерти» (Малина-пломбір, Три шоколади…) і десерти «лише у вітрині» впізнаємо тільки за повною назвою,
+    // щоб «малина» не плуталась з «Малина-пломбір», а «шоколад» з «Три шоколади»
+    if (it.cat === "sweets" || (it.x.off && !(it.x.price > 0))) return it.stems.every(function (s) { return hasStem(toks, s); });
     var long = it.stems.filter(function (s) { return s.length >= 4; });
     if (long.some(function (s) { return hasStem(toks, s); })) return true;
     return it.stems.every(function (s) { return hasStem(toks, s); });
@@ -158,7 +159,7 @@
     // 4. Меню за розділами
     var cat = catOf(toks);
     if (cat && has(/(які|який|яка|що є|що маєте|асортимент|меню|смаки|види|список|покажи|є у вас|маєте)/))
-      return R({ desserts: "Наші корпусні десерти у формі фруктів: ", macarons: "Макарони, усі по однаковій ціні: ", bread: "Увесь хліб бездріжджовий: " }[cat] + list(M, cat) + ".");
+      return R({ desserts: "Наші корпусні десерти у формі фруктів: ", macarons: "Макарони, усі по однаковій ціні: ", bread: "Увесь хліб бездріжджовий: " }[cat] + list(M, cat) + "." + (cat === "desserts" && (M.sweets || []).length ? " А ще тістечка й муси: " + list(M, "sweets") + "." : ""));
     if (has(/(меню|асортимент|прайс|ціни|ціна|вартість|скільки кошт)/)) return R(M.priceText());
 
     // 5. Поради за смаком і приводом

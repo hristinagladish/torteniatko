@@ -12,7 +12,7 @@ const { sendTelegram, ORDER_BUTTONS } = require("../shared/telegram");
 const MENU = require("../../menu.js");
 const PRICES = {};
 // У Telegram біля назви видно, що це: «Апельсин (макарон)», «Фромаж (хліб)», «Груша (десерт)».
-const KIND = { desserts: "десерт", macarons: "макарон", bread: "хліб" };
+const KIND = { desserts: "десерт", sweets: "десерт", macarons: "макарон", bread: "хліб" };
 MENU.all().forEach((x) => { PRICES[x.id] = [x.name + " (" + (KIND[x.cat] || MENU.cats[x.cat] || "") + ")", x.price, !!x.off]; });
 const LIMIT = MENU.limit;
 // O6: ті самі правила часу, що й на сайті: з 9:00 до 20:30 кожні пів години,

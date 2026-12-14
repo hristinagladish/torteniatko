@@ -102,12 +102,22 @@ test("торти: ціна індивідуально, загальне пита
   assert.doesNotMatch(String(txt("де знаходиться тортенятко") || ""), /20 000 тортів/);
 });
 
-test("десерти лише у вітрині: впізнає за повною назвою, не плутає з малиною, не дає ціну 0", () => {
+test("розділ «Десерти»: впізнає за повною назвою, не плутає з малиною, дає справжню ціну", () => {
   const txt = (q) => { const a = A(q); return a && (a.text || a); };
-  assert.match(txt("скільки коштує малина пломбір"), /уточнюйте/);
-  assert.doesNotMatch(txt("скільки коштує малина пломбір"), /(^|\s|:)0 грн/);
+  assert.match(txt("скільки коштує малина пломбір"), new RegExp("Малина-пломбір.*" + price("sweets", "Малина-пломбір") + " грн"));
   assert.doesNotMatch(txt("скільки коштує малина пломбір"), /160 грн/);
+  assert.match(txt("скільки коштує малина"), /Малина/);
+  assert.doesNotMatch(txt("скільки коштує малина"), /пломбір/i);
   assert.doesNotMatch(String(txt("2 макарони малина") || ""), /пломбір/i);
+  assert.match(txt("скільки коштує геліодор"), new RegExp(price("sweets", "Геліодор") + " грн"));
+});
+
+test("десерти лише у вітрині (без ціни) не дають ціну 0", () => {
+  const M = JSON.parse(JSON.stringify(MENU)); Object.assign(M, { all: MENU.all, min: MENU.min, priceText: MENU.priceText, hits: MENU.hits });
+  M.sweets[0] = Object.assign({}, M.sweets[0], { price: 0, off: true });
+  const a = T.answer("скільки коштує " + M.sweets[0].name.toLowerCase(), M), t = a && (a.text || a);
+  assert.match(t, /уточнюйте/);
+  assert.doesNotMatch(t, /(^|\s|:)0 грн/);
 });
 
 test("різноманітність: одне й те саме питання двічі поспіль дає різне формулювання", () => {
