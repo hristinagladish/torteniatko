@@ -14,6 +14,9 @@
 <link rel="canonical" href="https://torteniatko.com.ua/cakes.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "Тортенятко", "description": "Сімейна кондитерська й пекарня: корпусні десерти у формі фруктів, макарони та бездріжджовий хліб власного виробництва.", "url": "https://torteniatko.com.ua/", "image": "https://torteniatko.com.ua/img/og.jpg", "logo": "https://torteniatko.com.ua/img/icon.png", "telephone": ["+380637259130", "+380686268301"], "address": {"@type": "PostalAddress", "streetAddress": "вул. Б. Хмельницького, 68", "addressLocality": "Стрий", "addressRegion": "Львівська область", "addressCountry": "UA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "21:00"}], "servesCuisine": ["Десерти", "Макарони", "Бездріжджовий хліб"], "priceRange": "34–190 грн", "currenciesAccepted": "UAH", "hasMenu": "https://torteniatko.com.ua/desserts.html", "sameAs": ["https://www.instagram.com/torteniatko.bakery", "https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr"]}</script>
 <meta name="theme-color" content="#FBF3E8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Тортенятко">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -141,6 +144,8 @@ nav.main a.cur{border-color:var(--gold)}
 .cgrps button{font:700 12px var(--head);letter-spacing:.07em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--line);border-radius:40px;background:none;color:var(--ink);cursor:pointer}
 .cgrps button span{opacity:.6;margin-left:4px}
 .cgrps button[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.appbox{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px}.appbox[hidden],.appbox .btn[hidden]{display:none}.appbox p{margin:0;flex:1}.appbox>span{font-size:26px}@media (max-width:600px){.appbox{flex-wrap:wrap}.appbox .btn{width:100%;justify-content:center}}
+.again{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}.again[hidden]{display:none}.again p{margin:0 0 10px;font-size:14px;color:var(--mut);line-height:1.45}.again .btn{width:100%;justify-content:center}.again .againnote{margin:10px 0 0;color:var(--ink)}
 .ckmore{display:flex;align-items:center;gap:18px;margin:26px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:var(--surf)}.ckmore p{margin:0;flex:1;line-height:1.5}.ckmi{font-size:28px}.ckml{display:flex;gap:10px;flex-wrap:wrap}
 .ckfold{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0 6px}.ckfold[hidden]{display:none}
 .ckc{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surf);overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .35s,box-shadow .35s}
@@ -889,7 +894,7 @@ main>.view{min-height:calc(100vh - 140px)}
     <p class="hint" id="err" role="alert"></p><pre id="msg" hidden></pre>
    </form>
   </div>
-  <aside class="sumbox"><h2 class="sumh">Ваш кошик</h2><div id="sum"></div></aside>
+  <aside class="sumbox"><h2 class="sumh">Ваш кошик</h2><div id="sum"></div><div class="again" id="again" hidden><p id="againtx"></p><button class="btn line" type="button" id="againbtn">🔁 Повторити замовлення</button><p class="againnote" id="againnote" hidden></p></div></aside>
  </div>
 </div></div>
 </main>
@@ -901,6 +906,7 @@ main>.view{min-height:calc(100vh - 140px)}
   <div><h2 class="fh">Інформація</h2><a href="news.html">Новини</a><a href="reviews.html">Відгуки</a><a href="contacts.html">Контакти</a><a href="order.html">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
   <div><h2 class="fh">Соцмережі</h2><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
  </div>
+ <div class="appbox" id="appbox" hidden><span aria-hidden="true">📱</span><p><b>Тортенятко на телефоні.</b> <span id="apptxt">Додайте сайт на головний екран і відкривайте його як застосунок.</span></p><button class="btn" type="button" id="appbtn">Додати на екран</button></div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
 </div></footer>
 
@@ -1039,7 +1045,7 @@ $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"
  er.textContent="Надсилаємо…";
  if(tsWait("order"))return er.textContent=TS_WAIT;
  var payload={items:L.map(function(l){return {id:l.id,q:l.q}}),name:n,phone:p,date:d,time:t.value,how:hw.value,address:hw.value==="taxi"?ta:"",pack:(document.querySelector("input[name=pack]:checked")||{}).value||"simple",comment:cm,website:$("#website").value,captcha:tsToken("order")};
- fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){tsReset("order");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами."+(payload.pack==="gift"?" 🎁 Щодо подарункового пакування ми вам зателефонуємо.":"");Q={};render();$("#f").reset();$("#taxiw").hidden=true;$("#giftw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
+ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){tsReset("order");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(j){o.hidden=true;er.textContent="Дякуємо! Замовлення надіслано"+(j&&j.number?". Номер вашого замовлення: №"+j.number+". Назвіть його, якщо будете телефонувати чи писати нам":"")+". Ми зв’яжемося з вами."+(payload.pack==="gift"?" 🎁 Щодо подарункового пакування ми вам зателефонуємо.":"");try{localStorage.setItem("tt-last",JSON.stringify({items:payload.items,date:kyivNow().date}))}catch(x){}Q={};render();$("#f").reset();againUI();$("#taxiw").hidden=true;$("#giftw").hidden=true}).catch(function(j){er.textContent=(j&&j.error?j.error+" ":"Не вдалося надіслати. ")+"Якщо не виходить, скопіюйте текст нижче й напишіть нам в Instagram або Facebook."})});
 /* пакування: для подарункового показуємо, що ми зателефонуємо */
 document.querySelectorAll("input[name=pack]").forEach(function(r){r.addEventListener("change",function(){$("#giftw").hidden=!(r.value==="gift"&&r.checked)})});
 /* таксі: віконце з адресою */
@@ -1059,6 +1065,24 @@ document.querySelectorAll("input[name=how]").forEach(function(r){r.addEventListe
   fetch(REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:p,date:d,what:w.value,guests:$("#rg").value.trim(),wishes:wi,website:$("#rweb").value,captcha:tsToken("req")})}).then(function(r){tsReset("req");return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})}).then(function(){er.textContent="Дякуємо! Запит надіслано. Ми зателефонуємо вам, щоб узгодити деталі й ціну.";f.reset()}).catch(function(j){er.textContent=(j&&j.error?j.error:"Не вдалося надіслати.")+" Можна також написати нам в Instagram або Facebook."})})})();
 $("#ol").textContent="Заповніть форму: замовлення надійде нам, і ми зв’яжемося з вами.";
 
+/* I12: «Повторити минуле замовлення». Склад запам'ятовується лише на телефоні покупця (localStorage), на сервер нічого не йде. */
+function lastOrder(){try{var o=JSON.parse(localStorage.getItem("tt-last")||"null");return o&&Array.isArray(o.items)&&o.items.length?o:null}catch(x){return null}}
+function againUI(){var b=$("#again"),o=lastOrder();if(!b)return;b.hidden=!o;if(!o)return;
+ $("#againtx").textContent="Минулого разу"+(o.date?" ("+o.date.split("-").reverse().join(".")+")":"")+": "+o.items.filter(function(x){return ITEMS[x.id]}).map(function(x){return ITEMS[x.id].name+" × "+x.q}).join(", ")+"."}
+(function(){var btn=$("#againbtn");if(!btn)return;againUI();
+ btn.addEventListener("click",function(){var o=lastOrder();if(!o)return;var miss=[],got=0;
+  o.items.forEach(function(x){var it=ITEMS[x.id],q=Math.floor(Number(x.q));if(!it||!(q>0&&q<=50))return;if(it.off||!(it.price>0)){miss.push(it.name);return}Q[x.id]=q;got++});
+  render();var n=$("#againnote");n.hidden=false;n.textContent=(got?"Готово, кошик заповнено. ":"")+(miss.length?"Зараз немає: "+miss.join(", ")+"."+(got?" Решту додали.":""):"Перевірте дату й час і надсилайте.")})})();
+/* I13: встановити сайт як застосунок. Android/Chrome: системне вікно; iPhone: коротка інструкція. */
+(function(){var box=$("#appbox"),btn=$("#appbtn"),tx=$("#apptxt"),dp=null;if(!box)return;
+ var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
+ if(standalone)return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;box.hidden=false});
+ window.addEventListener("appinstalled",function(){box.hidden=true});
+ if(ios){box.hidden=false;btn.textContent="Як додати"}
+ btn.addEventListener("click",function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;box.hidden=true}).catch(function(){})}else{tx.textContent="Натисніть кнопку «Поділитися» внизу Safari (квадрат зі стрілкою вгору), далі «На екран Додому» і «Додати».";btn.hidden=true}})})();
 /* Різдвяний період (1 грудня – 19 січня): Тортеня в шапці, сніжинки й святкові підказки. ?xmas=1 / ?xmas=0 для перевірки */
 var XMAS=(function(){var q=/[?&]xmas=([01])/.exec(location.search);if(q)return q[1]==="1";var d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=19)})();
 /* theme */

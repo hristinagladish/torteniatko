@@ -10,7 +10,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, "..");
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".xml": "application/xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".webmanifest": "application/manifest+json", ".xml": "application/xml" };
 let server, base, browser;
 
 test.before(async () => {
@@ -27,7 +27,7 @@ test.before(async () => {
   // Кожен новий контекст браузера отримує заглушку, яка одразу видає «пропуск». Тест може перекрити її своєю page.route.
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async (o) => {
-    const ctx = await newContext(o);
+    const ctx = await newContext(Object.assign({ serviceWorkers: "block" }, o));
     await ctx.route(/challenges\.cloudflare\.com/, (r) => /turnstile\/v0\/api\.js/.test(r.request().url())
       ? r.fulfill({ status: 200, contentType: "text/javascript", body: "window.turnstile={render:function(el,o){setTimeout(function(){o&&o.callback&&o.callback('tok-1234567890')},0);return 1},getResponse:function(){return 'tok-1234567890'},reset:function(){},remove:function(){}};window.onTs&&window.onTs();" })
       : r.abort());
@@ -643,6 +643,40 @@ test("G3: на сторінці десертів є меню з цінами д�
   assert.ok(items.filter((i) => !i.offers).length >= 1, "десерти лише у вітрині без ціни");
   const bakery = JSON.parse(await page.$eval('script[type="application/ld+json"]:not(#ld-menu)', (e) => e.textContent));
   assert.equal(bakery.hasMenu, "https://torteniatko.com.ua/desserts.html");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("I12: після замовлення можна одним натиском повторити його; того, чого немає, не додаємо", async () => {
+  const { page, ctx, errors } = await open("");
+  await page.goto(base + "order.html");
+  assert.ok(await page.isHidden("#again"), "без минулого замовлення кнопки немає");
+  const menu = await page.evaluate(() => MENU);
+  const offItem = menu.desserts.find((d) => d.off) || menu.macarons.find((d) => d.off);
+  await page.evaluate((off) => localStorage.setItem("tt-last", JSON.stringify({ items: [{ id: "grusha", q: 2 }, { id: off, q: 1 }, { id: "nema-takoho", q: 1 }], date: "2026-12-01" })), offItem.id);
+  await page.reload();
+  assert.ok(await page.isVisible("#again"));
+  assert.match(await page.textContent("#againtx"), /Груша × 2/);
+  await page.click("#againbtn");
+  assert.deepEqual(await page.evaluate(() => Q), { grusha: 2 });
+  assert.match(await page.textContent("#againnote"), new RegExp("Зараз немає: " + offItem.name));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("I13: сайт можна встановити як застосунок: маніфест, іконки, apple-touch-icon", async () => {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
+  assert.equal(m.short_name, "Тортенятко"); assert.equal(m.display, "standalone");
+  for (const i of m.icons) assert.ok(fs.existsSync(path.join(ROOT, i.src)), i.src);
+  assert.ok(m.icons.some((i) => i.sizes === "512x512" && i.purpose === "maskable"));
+  for (const f of fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && !/^(admin|backlog|google)/.test(f))) {
+    const h = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.match(h, /<link rel="manifest" href="\/?manifest.webmanifest">/, f);
+    assert.match(h, /apple-touch-icon/, f);
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, "sw.js")));
+  const { page, ctx, errors } = await open("");
+  assert.equal(await page.evaluate(async () => (await fetch("manifest.webmanifest")).status), 200);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
