@@ -318,7 +318,7 @@ async function openAdmin(hash = "", vp = { width: 390, height: 844 }) {
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com/, (r) => r.abort());
   const { readData } = require("../netlify/shared/datafile");
-  const data = { menu: readData(fs.readFileSync(path.join(ROOT, "menu.js"), "utf8")), news: readData(fs.readFileSync(path.join(ROOT, "news.js"), "utf8")), reviews: readData(fs.readFileSync(path.join(ROOT, "reviews.js"), "utf8")) };
+  const data = { menu: readData(fs.readFileSync(path.join(ROOT, "menu.js"), "utf8")), news: readData(fs.readFileSync(path.join(ROOT, "news.js"), "utf8")), reviews: readData(fs.readFileSync(path.join(ROOT, "reviews.js"), "utf8")), gallery: readData(fs.readFileSync(path.join(ROOT, "gallery.js"), "utf8")) };
   const saves = []; page.saves = saves;
   await page.route(/\/functions\/admin/, (r) => {
     const b = JSON.parse(r.request().postData());
@@ -690,4 +690,31 @@ test("I11: в адмінці (Новини) є кнопка «Увімкнути
   assert.ok(page.saves.some((s) => s.action === "tgsetup"));
   assert.deepEqual(errors, []);
   await ctx.close();
+});
+
+test("I10: галерея береться з gallery.js, а в адмінці фото можна додати, поставити першим і прибрати", async () => {
+  const { page, ctx, errors } = await open("#gallery");
+  const g = await page.evaluate(() => GALLERY.photos);
+  const first = await page.$eval("#gl .gi img", (e) => e.getAttribute("src"));
+  assert.ok(first.endsWith(g[0].img + ".webp"));
+  await page.goto(base);
+  assert.equal(await page.$$eval("#gt .gi", (x) => x.length), 8);
+  await ctx.close();
+  const a = await openAdmin();
+  await a.page.click('.tabs button[data-t="gallery"]');
+  assert.equal(await a.page.$$eval("#p-gallery .gph", (x) => x.length), g.length);
+  await a.page.click('#p-gallery [data-gfirst="2"]');
+  assert.equal(await a.page.$eval("#ga0", (e) => e.value), g[2].alt);
+  a.page.once("dialog", (d) => d.accept());
+  await a.page.click('#p-gallery [data-gdel="1"]');
+  assert.equal(await a.page.$$eval("#p-gallery .gph", (x) => x.length), g.length - 1);
+  await a.page.fill("#ga0", "Новий підпис");
+  await a.page.click("#save");
+  await a.page.waitForFunction(() => /Збережено/.test(document.querySelector("#st").textContent));
+  const sv = a.page.saves.find((s) => s.kind === "gallery");
+  assert.equal(sv.data.photos[0].alt, "Новий підпис");
+  assert.equal(sv.data.photos.length, g.length - 1);
+  assert.deepEqual(a.errors, []);
+  assert.deepEqual(errors, []);
+  await a.ctx.close();
 });

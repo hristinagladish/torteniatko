@@ -27,6 +27,7 @@ main{max-width:920px;margin:0 auto;padding:18px 16px 120px}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.small{padding:9px 14px;font-size:13px}.btn.bad{background:var(--bad)}
 .btn[disabled]{opacity:.5;cursor:default}
 .lnk{background:none;border:0;padding:0;color:var(--gtxt);font-weight:700;text-decoration:underline;cursor:pointer}
+.gph{display:flex;gap:14px;align-items:flex-start}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:4px}
 .tabs button{flex:none;border:0;border-radius:999px;padding:10px 16px;background:var(--bg);font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 1px var(--soft)}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
@@ -82,10 +83,12 @@ textarea{resize:vertical;min-height:64px}
    <button type="button" role="tab" data-t="menu" aria-selected="true">🍰 Меню</button>
    <button type="button" role="tab" data-t="news" aria-selected="false">📰 Новини</button>
    <button type="button" role="tab" data-t="reviews" aria-selected="false">⭐ Відгуки</button>
+   <button type="button" role="tab" data-t="gallery" aria-selected="false">📷 Галерея</button>
   </nav>
   <div id="p-menu" class="sec" role="tabpanel"></div>
   <div id="p-news" class="sec" role="tabpanel" hidden></div>
   <div id="p-reviews" class="sec" role="tabpanel" hidden></div>
+  <div id="p-gallery" class="sec" role="tabpanel" hidden></div>
  </div>
 </main>
 <div class="bar" id="bar" hidden><p id="st" role="status" aria-live="polite">Змін немає.</p><button class="btn" type="button" id="save" disabled>Зберегти</button></div>
@@ -95,7 +98,7 @@ textarea{resize:vertical;min-height:64px}
 <script src="config.js"></script>
 <script>
 (function(){
-var URL_=API+"admin", TOKEN=null, D=null, TAB="menu", DIRTY={menu:false,news:false,reviews:false}, PREV={}, PENDING=null;
+var URL_=API+"admin", TOKEN=null, D=null, TAB="menu", DIRTY={menu:false,news:false,reviews:false,gallery:false}, PREV={}, PENDING=null;
 var CATS=[["desserts","Корпусні десерти"],["macarons","Макарони"],["bread","Бездріжджовий хліб"]];
 var LINKS=[["","Без кнопки"],["#desserts","Десерти й макарони"],["#bread","Хліб"],["#party","На свято"],["#about","Про нас"],["#reviews","Відгуки"],["#order","Замовлення"],["#contacts","Контакти"],["url","Інше посилання…"]];
 var LIKES=["Десерти","Макарони","Хліб","Торти","Кава","Атмосфера","Персонал","Тортеня","Замовлення","Випічка"];
@@ -129,16 +132,29 @@ function initLogin(){
  s.onerror=function(){$("#lerr").textContent="Не вдалося завантажити вхід Google. Перевірте інтернет і оновіть сторінку."};document.head.appendChild(s)}
 
 /* ---------- вкладки й збереження ---------- */
-document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){TAB=b.dataset.t;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});["menu","news","reviews"].forEach(function(t){$("#p-"+t).hidden=t!==TAB});upd()}});
-function anyDirty(){return DIRTY.menu||DIRTY.news||DIRTY.reviews}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){TAB=b.dataset.t;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});["menu","news","reviews","gallery"].forEach(function(t){$("#p-"+t).hidden=t!==TAB});upd()}});
+function anyDirty(){return DIRTY.menu||DIRTY.news||DIRTY.reviews||DIRTY.gallery}
 function dirty(k){DIRTY[k]=true;upd()}
 function upd(){var d=DIRTY[TAB];$("#save").disabled=!d;$("#save").textContent=d?"Зберегти зміни":"Збережено";if(d)status("Є незбережені зміни в цьому розділі.");else if(!/ok|err/.test($("#st").className))status("Змін немає.")}
 $("#save").onclick=function(){var k=TAB,b=$("#save");b.disabled=true;status("Зберігаю…");
  api({action:"save",kind:k,data:D[k]}).then(function(j){D[k]=j.data;DIRTY[k]=false;render(k);upd();status(j.changed?"Збережено! На сайті зміни з’являться за 1–2 хвилини: потім оновіть сторінку сайту.":"Збережено (нічого не змінилось).","ok")})
  .catch(function(e){b.disabled=false;status(e.message,"err")})};
 window.addEventListener("beforeunload",function(e){if(anyDirty()){e.preventDefault();e.returnValue=""}});
-function renderAll(){render("menu");render("news");render("reviews");upd()}
-function render(k){if(k==="menu")renderMenu();if(k==="news")renderNews();if(k==="reviews")renderReviews()}
+function renderAll(){render("menu");render("news");render("reviews");render("gallery");upd()}
+function render(k){if(k==="menu")renderMenu();if(k==="news")renderNews();if(k==="reviews")renderReviews();if(k==="gallery")renderGallery()}
+
+
+/* ---------- I10: галерея ---------- */
+function renderGallery(){var G=D.gallery||{photos:[]};D.gallery=G;var P=G.photos;
+ var h='<h2>Галерея</h2><p class="hint" style="margin-top:0">Ці фото показуються на сторінці «Галерея» першими (до 60 штук), а перші чотири ще й на головній. Під кожним фото короткий підпис: що на ньому. Після змін натисніть «Зберегти зміни» внизу.</p>';
+ h+='<div class="tg" style="margin-bottom:14px"><button class="btn small" type="button" id="gadd"'+(P.length>=60?' disabled':'')+'>+ Додати фото</button><span class="hint">'+P.length+' з 60</span></div>';
+ h+=P.map(function(x,i){return '<div class="card gph" data-n="'+i+'"><img src="'+esc(imgSrc(x.img))+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:10px;flex:none"><div style="flex:1;min-width:0"><label for="ga'+i+'">Підпис до фото '+(i+1)+'</label><input type="text" id="ga'+i+'" maxlength="120" data-ga="'+i+'" value="'+esc(x.alt)+'"><div class="tg">'+(i?'<button class="lnk" type="button" data-gfirst="'+i+'">↑ Першим</button>':'<span class="hint">Перше фото</span>')+'<button class="lnk" type="button" data-gdel="'+i+'">Прибрати</button></div></div></div>'}).join("")||'<p class="hint">Поки немає фото. Натисніть «+ Додати фото».</p>';
+ $("#p-gallery").innerHTML=h}
+$("#p-gallery").addEventListener("input",function(e){var t=e.target;if(t.dataset.ga==null)return;D.gallery.photos[t.dataset.ga].alt=t.value;dirty("gallery")});
+$("#p-gallery").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var P=D.gallery.photos;
+ if(b.id==="gadd"){pickPhotos("galereya",60-P.length,function(k){P.unshift({img:k,alt:"Смаколик від «Тортенятка»"});dirty("gallery");renderGallery()},function(){var a=document.querySelector("#p-gallery [data-ga]");if(a)a.focus();status("Фото додано першими. Допишіть підписи і натисніть «Зберегти зміни».")});return}
+ if(b.dataset.gdel!=null){var i=Number(b.dataset.gdel);if(!confirm("Прибрати це фото з галереї?"))return;P.splice(i,1);dirty("gallery");renderGallery();return}
+ if(b.dataset.gfirst!=null){P.unshift(P.splice(Number(b.dataset.gfirst),1)[0]);dirty("gallery");renderGallery();return}});
 
 /* ---------- фото: зменшуємо в браузері й завантажуємо ---------- */
 var photoCb=null,photosCb=null;
