@@ -178,6 +178,7 @@ function checkNews(d) {
     const imgs = list.map((k) => img(k, where)).filter(Boolean);
     const o = { id, date, title: str(x.title, 2, 80, where + " (заголовок)"), text: str(x.text, 0, 700, where + " (текст)"), img: imgs[0] || "" };
     if (imgs.length > 1) o.imgs = imgs;
+    if (x.promo === true) o.promo = true;
     const link = String(x.link || "").trim();
     if (link && !/^(#[a-z]{2,20}|https:\/\/[^\s<>"']{4,300})$/.test(link)) throw new Error(where + ": посилання має починатися з https:// або бути сторінкою сайту, як #desserts.");
     o.link = link;
@@ -219,6 +220,25 @@ function checkGallery(d) {
   };
 }
 
+// I17: допис у Telegram-канал. Фото береться прямо з GitHub (сайт оновлюється ще хвилину-дві),
+// якщо Telegram фото не прийме, надсилаємо просто текст.
+const SITE_URL = "https://torteniatko.com.ua/";
+async function postToChannel(x) {
+  const { tgApi } = require("../shared/telegram");
+  const url = /^https:/.test(x.link || "") ? x.link : /^#[a-z]+$/.test(x.link || "") && x.link !== "#home" ? SITE_URL + (x.link === "#macarons" ? "desserts.html#macarons" : x.link.slice(1) + ".html") : SITE_URL + "order.html";
+  const text = (x.promo ? "🎉 " : "") + x.title + (x.text ? "\n\n" + x.text : "");
+  const reply_markup = { inline_keyboard: [[{ text: "🛒 Замовити на сайті", url }]] };
+  const chat_id = process.env.TG_CHANNEL_ID;
+  if (x.img) {
+    const file = /\.(jpg|webp)$/.test(x.img) ? x.img : x.img + ".webp";
+    const photo = "https://raw.githubusercontent.com/" + repo() + "/main/img/" + file;
+    const r = await tgApi("sendPhoto", { chat_id, photo, caption: text.slice(0, 1024), reply_markup });
+    if (r.ok) return true;
+  }
+  const r = await tgApi("sendMessage", { chat_id, text: text.slice(0, 4000), reply_markup });
+  return r.ok;
+}
+
 // ---------- Дії ----------
 async function load() {
   const out = {};
@@ -238,6 +258,8 @@ async function save(kind, data, who) {
   const clean = kind === "menu" ? checkMenu(data, old) : kind === "news" ? checkNews(data) : kind === "gallery" ? checkGallery(data) : checkReviews(data, old);
   const msg = "Адмінка: оновлено " + NAMES[kind] + " (" + who + ")";
   let changed = false;
+  // I17: нові новини з галочкою «Надіслати в Telegram» ідуть у канал (TG_CHANNEL_ID). Сама позначка tg у файл не пишеться.
+  const fresh = kind === "news" ? clean.items.filter((x) => !(old.items || []).some((o) => o.id === x.id) && (data.items || []).some((r) => r && r.id === x.id && r.tg === true)) : [];
   for (const b of branches()) {
     const f = b === "main" ? main : (await branchExists(b)) ? await getFile(path, b) : null;
     if (!f) continue;
@@ -246,7 +268,9 @@ async function save(kind, data, who) {
     await putFile(path, b, next, f.sha, msg);
     changed = true;
   }
-  return { ok: true, changed, data: clean };
+  let tg;
+  if (fresh.length) tg = process.env.TG_CHANNEL_ID ? (await Promise.all(fresh.map(postToChannel))).filter(Boolean).length : "nochannel";
+  return { ok: true, changed, data: clean, tg };
 }
 
 async function upload(b, who) {

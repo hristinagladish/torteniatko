@@ -218,11 +218,12 @@ $("#p-menu").addEventListener("click",function(e){var b=e.target.closest("button
 
 /* ---------- Новини й соцмережі ---------- */
 function linkSel(v){var known=LINKS.some(function(l){return l[0]===v&&l[0]!=="url"});var cur=v===""?"":known?v:"url";return {cur:cur,html:LINKS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===cur?' selected':'')+'>'+l[1]+'</option>'}).join("")}}
-var NN={title:"",text:"",img:"",link:""};
+var NN={title:"",text:"",img:"",link:"",tg:true,promo:false};
 function newsForm(){var ls=linkSel(NN.link);return '<h2>📰 Нова новина</h2><div class="card newnews"><p class="hint" style="margin-top:0">Напишіть заголовок і текст, за бажанням додайте фото, і натисніть «Опублікувати». Новина одразу з’явиться на сторінці «Новини» (за 1–2 хвилини).</p>'+
  '<div><label>Фото (до 10, перше буде обкладинкою)</label>'+photoGrid(NN,"new")+'<label for="nn-t">Заголовок *</label><input type="text" id="nn-t" maxlength="80" placeholder="Наприклад: Святковий графік роботи" value="'+esc(NN.title)+'">'+
  '<label for="nn-x">Текст</label><textarea id="nn-x" maxlength="700" rows="4" placeholder="Що хочете розповісти гостям?">'+esc(NN.text)+'</textarea>'+
  '<label for="nn-l">Кнопка «Детальніше» веде на</label><select id="nn-l">'+ls.html.replace(/<option value="url"[^<]*<\/option>/,"")+'</select></div>'+
+ '<div class="tg"><label class="sw"><input type="checkbox" id="nn-tg"'+(NN.tg?' checked':'')+'> Надіслати в Telegram-канал</label><label class="sw"><input type="checkbox" id="nn-promo"'+(NN.promo?' checked':'')+'> 🎉 Це акція</label></div>'+
  '<div class="tg"><button class="btn" type="button" id="nn-go">Опублікувати новину</button><span class="err" id="nn-err" role="alert"></span></div></div>'}
 function renderNews(){var N=D.news,h=newsForm()+'<h2>Рядок угорі сайту</h2><div class="card"><label for="banner">Текст (до 80 символів, можна залишити порожнім)</label><input type="text" id="banner" maxlength="80" value="'+esc(N.banner)+'"><p class="hint">Наприклад: «31 грудня працюємо до 18:00». Якщо залишити порожнім, угорі показується підказка про торти з телефоном, Instagram і Facebook.</p></div>';
  h+='<h2>Усі новини <span class="badge">'+N.items.length+'</span></h2><p class="hint">Тут можна змінити чи видалити опубліковані новини. Після змін натисніть «Зберегти» внизу.</p>';
@@ -246,15 +247,15 @@ $("#p-news").addEventListener("input",function(e){var t=e.target,N=D.news;
  var it=t.closest(".item");if(!it)return;var x=N.items[it.dataset.n],f=t.dataset.f;
  if(f==="title"||f==="text"||f==="date")x[f]=t.value;if(f==="link")x.link=t.value.trim();
  if(f==="linksel"){x.link=t.value==="url"?"":t.value;dirty("news");renderNews();if(t.value==="url"){var u=document.getElementById("nu"+it.dataset.n);if(u)u.focus()}return}dirty("news")});
-$("#p-news").addEventListener("change",function(e){if(e.target.id==="nn-l")NN.link=e.target.value});
+$("#p-news").addEventListener("change",function(e){if(e.target.id==="nn-l")NN.link=e.target.value;if(e.target.id==="nn-tg")NN.tg=e.target.checked;if(e.target.id==="nn-promo")NN.promo=e.target.checked});
 $("#p-news").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var N=D.news;
  var pg=b.closest("[data-pg]");if(pg){var key=pg.dataset.pg,x=key==="new"?NN:N.items[Number(key)],P=photosOf(x),mark=function(){if(key!=="new")dirty("news")};
   if(b.dataset.padd!=null){pickPhotos("novyna-"+translit(x.title||"foto"),10-P.length,function(k){var a=photosOf(x);a.push(k);setPhotos(x,a);mark();renderNews()});return}
   if(b.dataset.pdel!=null){P.splice(Number(b.dataset.pdel),1);setPhotos(x,P);mark();renderNews();return}
   if(b.dataset.first!=null){var k=P.splice(Number(b.dataset.first),1)[0];P.unshift(k);setPhotos(x,P);mark();renderNews();return}}
  if(b.id==="nn-go"){if(NN.title.trim().length<2){$("#nn-err").textContent="Напишіть заголовок новини.";$("#nn-t").focus();return}
-  var item={id:uid("n"),date:today(),title:NN.title.trim(),text:NN.text.trim(),img:NN.img||"",link:NN.link};if(NN.imgs)item.imgs=NN.imgs.slice();var before=N.items.slice();N.items.unshift(item);b.disabled=true;status("Публікую новину…");
-  api({action:"save",kind:"news",data:N}).then(function(j){D.news=j.data;DIRTY.news=false;NN={title:"",text:"",img:"",link:""};renderNews();upd();status("Новину «"+item.title+"» опубліковано! На сайті вона з’явиться за 1–2 хвилини: потім оновіть сторінку «Новини».","ok")})
+  var item={id:uid("n"),date:today(),title:NN.title.trim(),text:NN.text.trim(),img:NN.img||"",link:NN.link};if(NN.promo)item.promo=true;if(NN.tg)item.tg=true;if(NN.imgs)item.imgs=NN.imgs.slice();var before=N.items.slice();N.items.unshift(item);b.disabled=true;status("Публікую новину…");
+  api({action:"save",kind:"news",data:N}).then(function(j){D.news=j.data;DIRTY.news=false;NN={title:"",text:"",img:"",link:"",tg:true,promo:false};renderNews();upd();status("Новину «"+item.title+"» опубліковано! На сайті вона з’явиться за 1–2 хвилини: потім оновіть сторінку «Новини»."+(j.tg==="nochannel"?" Telegram-канал ще не підключено (змінна TG_CHANNEL_ID у Netlify).":j.tg?" Надіслано в Telegram-канал ✅":j.tg===0?" У Telegram-канал надіслати не вдалося: перевірте, що бот є адміністратором каналу.":""),"ok")})
   .catch(function(er){N.items=before;b.disabled=false;$("#nn-err").textContent=er.message;status(er.message,"err")});return}
  if(b.id==="addnews"){N.items.unshift({id:uid("n"),date:today(),title:"",text:"",img:"",link:""});dirty("news");renderNews();$("#nt0").focus();return}
  if(b.id==="addig"){N.instagram.push("");dirty("news");renderNews();var l=document.querySelectorAll("[data-ig]");l[l.length-1].focus();return}

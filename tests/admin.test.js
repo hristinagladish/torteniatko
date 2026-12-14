@@ -360,3 +360,30 @@ test("I9: святковий графік зберігається з меню: 
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.deepEqual(readData(puts[0].text).special, [{ date: later(4), closed: true, note: "Різдво" }]);
 });
+
+test("I17: нова новина з галочкою йде в Telegram-канал з фото і кнопкою; без галочки й старі — ні", async () => {
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.news;
+  d.items.unshift({ id: "n-new1", date: "2026-12-14", title: "Знижка на макарони", text: "Лише в суботу", img: "u-foto-1", link: "#desserts", tg: true, promo: true });
+  d.items.unshift({ id: "n-new2", date: "2026-12-14", title: "Дрібна новина", text: "", img: "", link: "" });
+  let r = await res(call(admin, { token: TOKEN, action: "save", kind: "news", data: d }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(tg.length, 0, "без TG_CHANNEL_ID нічого не шлемо");
+  assert.equal(r.body.tg, "nochannel");
+  assert.ok(!puts[0].text.includes('"tg"'), "позначка tg у файл не пишеться");
+  assert.equal(readData(puts[0].text).items.find((x) => x.id === "n-new1").promo, true);
+  reset();
+  process.env.TG_CHANNEL_ID = "@torteniatko_test";
+  try {
+    const d2 = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.news;
+    d2.items.unshift({ id: "n-new3", date: "2026-12-14", title: "Знижка на макарони", text: "Лише в суботу", img: "u-foto-1", link: "#desserts", tg: true, promo: true });
+    d2.items.unshift({ id: "n-new4", date: "2026-12-14", title: "Без галочки", text: "", img: "", link: "" });
+    d2.items[2].tg = true; // стара новина з галочкою не повторюється
+    r = await res(call(admin, { token: TOKEN, action: "save", kind: "news", data: d2 }));
+    assert.equal(r.body.tg, 1);
+    assert.equal(tg.length, 1);
+    assert.equal(tg[0].chat_id, "@torteniatko_test");
+    assert.equal(tg[0].photo, "https://raw.githubusercontent.com/hristinagladish/torteniatko/main/img/u-foto-1.webp");
+    assert.match(tg[0].caption, /^🎉 Знижка на макарони\n\nЛише в суботу$/);
+    assert.equal(tg[0].reply_markup.inline_keyboard[0][0].url, "https://torteniatko.com.ua/desserts.html");
+  } finally { delete process.env.TG_CHANNEL_ID; }
+});

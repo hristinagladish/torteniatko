@@ -12,3 +12,6 @@ var SINCE = 2013;
 // S10: публічний ключ сайту для перевірки «я не робот» Cloudflare Turnstile (НЕ секрет).
 // Секретна пара до нього лежить лише в Netlify (TURNSTILE_SECRET).
 var TURNSTILE_SITEKEY = "0x4AAAAAAGrO1J7sBahjDE-o";
+
+// I17: адреса Telegram-каналу (наприклад "https://t.me/torteniatko_stryi"). Поки порожньо, посилання внизу сайту немає.
+var TG_CHANNEL_URL = "";

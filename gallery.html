@@ -147,6 +147,8 @@ nav.main a.cur{border-color:var(--gold)}
 .appbox{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px}.appbox[hidden],.appbox .btn[hidden]{display:none}.appbox p{margin:0;flex:1}.appbox>span{font-size:26px}@media (max-width:600px){.appbox{flex-wrap:wrap}.appbox .btn{width:100%;justify-content:center}}
 .again{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}.again[hidden]{display:none}.again p{margin:0 0 10px;font-size:14px;color:var(--mut);line-height:1.45}.again .btn{width:100%;justify-content:center}.again .againnote{margin:10px 0 0;color:var(--ink)}
 .spec{display:inline-block;margin-top:8px;color:var(--gtxt)}
+#tgch[hidden]{display:none}
+.nwpromo{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--acc);color:#fff;font:800 11px var(--head);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
 .ckmore{display:flex;align-items:center;gap:18px;margin:26px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:var(--surf)}.ckmore p{margin:0;flex:1;line-height:1.5}.ckmi{font-size:28px}.ckml{display:flex;gap:10px;flex-wrap:wrap}
 .ckfold{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0 6px}.ckfold[hidden]{display:none}
 .ckc{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surf);overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .35s,box-shadow .35s}
@@ -905,7 +907,7 @@ main>.view{min-height:calc(100vh - 140px)}
   <div><span class="lg"></span><p>Сімейна кондитерська й виробництво.<br>вул. Б. Хмельницького, 68, м. Стрий<br><a href="tel:+380637259130">+380 63 725 91 30</a><br><a href="tel:+380686268301">+380 68 626 83 01</a></p></div>
   <div><h2 class="fh">Меню</h2><a href="about.html">Про нас</a><a href="cakes.html">Торти</a><a href="desserts.html">Десерти</a><a href="desserts.html#macarons">Макарони</a><a href="bread.html">Хліб</a><a href="party.html">На свято</a><a href="gallery.html">Галерея</a></div>
   <div><h2 class="fh">Інформація</h2><a href="news.html">Новини</a><a href="reviews.html">Відгуки</a><a href="contacts.html">Контакти</a><a href="order.html">Замовлення</a><p style="margin-top:6px">Пн–Нд, 9:00–21:00</p></div>
-  <div><h2 class="fh">Соцмережі</h2><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
+  <div><h2 class="fh">Соцмережі</h2><a href="https://www.instagram.com/torteniatko.bakery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Lq1WyDKEd/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a id="tgch" href="#" target="_blank" rel="noopener" hidden>Telegram</a></div>
  </div>
  <div class="appbox" id="appbox" hidden><span aria-hidden="true">📱</span><p><b>Тортенятко на телефоні.</b> <span id="apptxt">Додайте сайт на головний екран і відкривайте його як застосунок.</span></p><button class="btn" type="button" id="appbtn">Додати на екран</button></div>
  <p class="copy">© 2026 Тортенятко. Сімейна кондитерська у Стрию.</p>
@@ -1080,6 +1082,8 @@ function againUI(){var b=$("#again"),o=lastOrder();if(!b)return;b.hidden=!o;if(!
  btn.addEventListener("click",function(){var o=lastOrder();if(!o)return;var miss=[],got=0;
   o.items.forEach(function(x){var it=ITEMS[x.id],q=Math.floor(Number(x.q));if(!it||!(q>0&&q<=50))return;if(it.off||!(it.price>0)){miss.push(it.name);return}Q[x.id]=q;got++});
   render();var n=$("#againnote");n.hidden=false;n.textContent=(got?"Готово, кошик заповнено. ":"")+(miss.length?"Зараз немає: "+miss.join(", ")+"."+(got?" Решту додали.":""):"Перевірте дату й час і надсилайте.")})})();
+/* I17: посилання на Telegram-канал у підвалі, коли в config.js вписано TG_CHANNEL_URL */
+(function(){var a=$("#tgch"),u=window.TG_CHANNEL_URL;if(a&&/^https:\/\/t\.me\/[A-Za-z0-9_]{4,40}$/.test(u||"")){a.href=u;a.hidden=false}})();
 /* I13: встановити сайт як застосунок. Android/Chrome: системне вікно; iPhone: коротка інструкція. */
 (function(){var box=$("#appbox"),btn=$("#appbtn"),tx=$("#apptxt"),dp=null;if(!box)return;
  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
@@ -1276,7 +1280,7 @@ function cakes(n){var h='<span class="chs" role="img" aria-label="'+n+' торт
  function pics(x){return x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[])}
  function picsHTML(x,n){var P=pics(x);if(!P.length)return "";var h='<div class="im"><button class="nwp" type="button" data-nw="'+n+'" data-k="0" aria-label="Відкрити фото до новини «'+esc(x.title)+'»"><img loading="lazy" src="'+IMG(P[0])+'" alt="">'+(P.length>1?'<span class="nwc">📷 '+P.length+'</span>':'')+'</button></div>';
   if(P.length>1)h+='<div class="nwth">'+P.slice(1,5).map(function(k,i){return '<button class="nwp" type="button" data-nw="'+n+'" data-k="'+(i+1)+'" aria-label="Фото '+(i+2)+' з '+P.length+'"><img loading="lazy" src="'+IMG(k)+'" alt="">'+(i===3&&P.length>5?'<span>+'+(P.length-5)+'</span>':'')+'</button>'}).join("")+'</div>';return h}
- $("#nwlist").innerHTML=L.length?L.map(function(x,n){var ext=/^https:/.test(x.link||"");return '<article class="nw">'+picsHTML(x,n)+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(/^#[a-z]+$/.test(x.link)?(x.link==="#macarons"?"desserts.html#macarons":x.link==="#home"?"./":x.link.slice(1)+".html"):x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
+ $("#nwlist").innerHTML=L.length?L.map(function(x,n){var ext=/^https:/.test(x.link||"");return '<article class="nw'+(x.promo?' promo':'')+'">'+picsHTML(x,n)+'<div class="tx"><time datetime="'+esc(x.date)+'">'+dt(x.date)+'</time>'+(x.promo?'<span class="nwpromo">🎉 Акція</span>':'')+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a class="lnk" href="'+esc(/^#[a-z]+$/.test(x.link)?(x.link==="#macarons"?"desserts.html#macarons":x.link==="#home"?"./":x.link.slice(1)+".html"):x.link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>Детальніше →</a>':'')+'</div></article>'}).join(""):'<p class="hint">Новин поки немає.</p>';
  $("#nwlist").addEventListener("click",function(e){var b=e.target.closest(".nwp");if(!b)return;var x=L[Number(b.dataset.nw)];lbOpen(Number(b.dataset.k),b,pics(x).map(function(k){return [IMG(k),x.title]}))});
  var ig=N.instagram||[],igLoaded=false;
  $("#iglist").innerHTML=ig.length?ig.map(function(u){return '<blockquote class="instagram-media" data-instgrm-permalink="'+esc(u)+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+esc(u)+'" target="_blank" rel="noopener">Дивитися допис в Instagram</a></blockquote>'}).join(""):
