@@ -813,3 +813,21 @@ test("Десерти окремим розділом: Геліодор, Lave т�
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("Сайт не надсилає замовлення без правильного телефону", async () => {
+  const { page, ctx, orders, errors } = await open("");
+  await fillForm(page);
+  await page.evaluate(() => { Q.grusha = 1; render(); });
+  for (const v of ["", "1234567", "50 12"]) {
+    await page.fill("#p", v);
+    await page.click('#f button[type="submit"]');
+    assert.match(await page.textContent("#err"), /правильний номер телефону/, v);
+  }
+  assert.equal(orders.length, 0);
+  await page.fill("#p", "50 123 45 67");
+  await page.click('#f button[type="submit"]');
+  await page.waitForFunction(() => /Дякуємо/.test(document.querySelector("#err").textContent));
+  assert.equal(orders.length, 1);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
