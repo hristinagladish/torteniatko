@@ -939,7 +939,7 @@ main>.view{min-height:calc(100vh - 140px)}
 <script>
 /* Меню, відгуки й новини змінюються в адмінці. Щоб браузер не показував стару копію
    (GitHub Pages дозволяє кешувати файли до 10 хвилин), додаємо до адреси номер хвилини. */
-(function(){var v=Math.floor(Date.now()/60000);["menu.js","reviews.js","news.js","tortenya.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>')})})();
+(function(){var v=Math.floor(Date.now()/60000);["menu.js","reviews.js","news.js","gallery.js","tortenya.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>')})})();
 </script>
 <script>
 /* Адреса сервера API записана в config.js (там же пояснення про тимчасовий сервер і задачу P4). */
@@ -1120,11 +1120,12 @@ function tortiv(n){var a=n%10,b=n%100;return n+" "+(a===1&&b!==11?"торт":a>=
  var h=location.hash.slice(1);if(document.body.dataset.page==="cakes"&&h&&CAKES.some(function(g){return g.id===h}))pick(h)})();
 
 /* gallery */
-/* Справжні фото кондитерської: показуються в галереї першими. Нові — у img/gallery/ і рядок сюди. */
-var REAL=[["img/gallery/macarons-snowmen.webp","Новорічні макарони-сніговики"],["img/gallery/vitrina-desserts.webp","Вітрина з десертами, еклерами й макаронами"],["img/gallery/bread-basket.webp","Бездріжджовий хліб у кошику"],["img/gallery/cookies.webp","Вівсяне печиво й шоколадне печиво з тріщинками"],["img/vitrina.webp","Вітрина «Тортенятка»"]];
+/* Справжні фото кондитерської: показуються в галереї першими. Дані в gallery.js, змінюються в адмінці (вкладка «Галерея»). */
+var REAL=((window.GALLERY&&GALLERY.photos)||[]).map(function(x){return [IMG(x.img),x.alt]});
 var GAL=REAL.slice();D.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});M.forEach(function(x){GAL.push([IMG(x[2]),"Макарон "+x[1]])});B.forEach(function(x){GAL.push([IMG(x[0]),x[1]])});CKL.forEach(function(x){GAL.push(x)});
 function gal(idx){return idx.map(function(i){var g=GAL[i];return '<button class="gi" type="button" data-i="'+i+'" aria-label="Відкрити фото: '+g[1]+'"><img loading="lazy" src="'+g[0]+'" alt="'+g[1]+'"></button>'}).join("")}
-$("#gl").innerHTML=gal(GAL.map(function(_,i){return i}));$("#gt").innerHTML=gal([0,6,2,13,3,11,1,18]);
+$("#gl").innerHTML=gal(GAL.map(function(_,i){return i}));/* на головній: до 4 справжніх фото впереміш із десертами */
+(function(){var R=REAL.length,o=[];[0,2,3,1].forEach(function(r,j){if(r<R)o.push(r);var k=R+[1,8,6,13][j];if(k<GAL.length)o.push(k)});$("#gt").innerHTML=gal(o)})();
 var lb=$("#lb");
 /* M2: переглядач фото з кнопками «Закрити», «‹ ›», клавішами ← → Esc і поверненням фокусу */
 var lbi=0,lbFrom=null,LBL=GAL;

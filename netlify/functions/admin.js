@@ -17,8 +17,8 @@
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 const { readData, writeData } = require("../shared/datafile");
 
-const FILES = { menu: "menu.js", news: "news.js", reviews: "reviews.js" };
-const NAMES = { menu: "меню", news: "новини", reviews: "відгуки" };
+const FILES = { menu: "menu.js", news: "news.js", reviews: "reviews.js", gallery: "gallery.js" };
+const NAMES = { menu: "меню", news: "новини", reviews: "відгуки", gallery: "галерею" };
 const repo = () => process.env.GITHUB_REPO || "hristinagladish/torteniatko";
 const branches = () => (process.env.GITHUB_BRANCHES || "main,api").split(",").map((x) => x.trim()).filter(Boolean);
 const admins = () => (process.env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
@@ -175,6 +175,24 @@ function checkReviews(d, old) {
   };
 }
 
+// I10: галерея. Фото з адмінки (u-…) або вже наявні (gallery/…), до 60 штук, у кожного підпис.
+const GAL_RE = /^(gallery\/)?[a-z0-9][a-z0-9-]{0,40}(\.(jpg|webp))?$/;
+function checkGallery(d) {
+  if (!d || typeof d !== "object" || !Array.isArray(d.photos)) throw new Error("Неправильна галерея.");
+  if (d.photos.length > 60) throw new Error("У галереї до 60 фото. Приберіть кілька старих.");
+  const seen = new Set();
+  return {
+    photos: d.photos.map((x, i) => {
+      const where = "Фото " + (i + 1);
+      const k = String(x && x.img || "").trim();
+      if (!GAL_RE.test(k)) throw new Error(where + ": неправильна назва фото.");
+      if (seen.has(k)) throw new Error(where + ": це фото вже є в галереї.");
+      seen.add(k);
+      return { img: k, alt: str(x.alt, 2, 120, where + " (підпис)") };
+    }),
+  };
+}
+
 // ---------- Дії ----------
 async function load() {
   const out = {};
@@ -191,7 +209,7 @@ async function save(kind, data, who) {
   if (!path) throw new Error("Невідомий розділ.");
   const main = await getFile(path, "main");
   const old = readData(main.text);
-  const clean = kind === "menu" ? checkMenu(data, old) : kind === "news" ? checkNews(data) : checkReviews(data, old);
+  const clean = kind === "menu" ? checkMenu(data, old) : kind === "news" ? checkNews(data) : kind === "gallery" ? checkGallery(data) : checkReviews(data, old);
   const msg = "Адмінка: оновлено " + NAMES[kind] + " (" + who + ")";
   let changed = false;
   for (const b of branches()) {
@@ -251,5 +269,5 @@ exports.handler = async (e) => {
     return json(400, origin, { error: x.message || "Щось пішло не так." });
   }
 };
-exports._check = { checkMenu, checkNews, checkReviews };
+exports._check = { checkMenu, checkNews, checkReviews, checkGallery };
 exports._reset = () => seen.clear();

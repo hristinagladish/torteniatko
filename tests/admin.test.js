@@ -18,7 +18,7 @@ const SITE = "https://hristinagladish.github.io";
 let files, puts, tg, googleOk, branches;
 function reset() {
   files = {}; puts = []; tg = []; googleOk = { email: "mama@gmail.com" }; branches = ["main", "api"];
-  for (const b of ["main", "api"]) for (const f of ["menu.js", "news.js", "reviews.js"]) files[b + ":" + f] = { text: fs.readFileSync(path.join(ROOT, f), "utf8"), sha: "sha-" + b + f };
+  for (const b of ["main", "api"]) for (const f of ["menu.js", "news.js", "reviews.js", "gallery.js"]) files[b + ":" + f] = { text: fs.readFileSync(path.join(ROOT, f), "utf8"), sha: "sha-" + b + f };
 }
 global.fetch = async (url, opt = {}) => {
   const u = String(url);
@@ -54,7 +54,7 @@ const TOKEN = "x".repeat(40);
 test.beforeEach(() => { reset(); guard._reset(); admin._reset(); });
 
 test("дані menu.js, news.js і reviews.js читаються і записуються без змін", () => {
-  for (const f of ["menu.js", "news.js", "reviews.js"]) {
+  for (const f of ["menu.js", "news.js", "reviews.js", "gallery.js"]) {
     const src = fs.readFileSync(path.join(ROOT, f), "utf8");
     assert.equal(writeData(src, readData(src)), src, f);
   }
@@ -325,4 +325,23 @@ test("I11: адмінка вмикає кнопки (webhook на цей сам�
   assert.equal(w.url, "https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/tg");
   assert.equal(w.secret_token, require("../netlify/shared/telegram").webhookSecret());
   assert.deepEqual(w.allowed_updates, ["callback_query"]);
+});
+
+test("I10: галерея зберігається з адмінки; неправильні фото й порожні підписи відхиляються", async () => {
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.gallery;
+  assert.ok(d.photos.length >= 5);
+  d.photos.unshift({ img: "u-galereya-1-abc", alt: "Торт на хрестини" });
+  d.photos.pop();
+  let r = await res(call(admin, { token: TOKEN, action: "save", kind: "gallery", data: d }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(puts.map((p) => p.path), ["gallery.js", "gallery.js"]);
+  assert.match(puts[0].message, /галерею/);
+  const saved = readData(puts[0].text);
+  assert.equal(saved.photos[0].img, "u-galereya-1-abc");
+  for (const bad of [{ img: "../secret", alt: "Опис" }, { img: "u-x", alt: "" }, { img: "javascript:x", alt: "Опис" }]) {
+    r = await res(call(admin, { token: TOKEN, action: "save", kind: "gallery", data: { photos: [bad] } }));
+    assert.equal(r.status, 400, JSON.stringify(bad));
+  }
+  r = await res(call(admin, { token: TOKEN, action: "save", kind: "gallery", data: { photos: [{ img: "a1", alt: "Опис" }, { img: "a1", alt: "Опис" }] } }));
+  assert.equal(r.status, 400, "дубль");
 });
