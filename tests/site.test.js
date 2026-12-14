@@ -637,11 +637,11 @@ test("G3: на сторінці десертів є меню з цінами д�
   assert.equal(ld["@type"], "Menu");
   const items = ld.hasMenuSection.flatMap((s) => s.hasMenuItem);
   const menu = await page.evaluate(() => MENU);
-  assert.equal(items.length, menu.desserts.length + menu.macarons.length + menu.bread.length);
+  assert.equal(items.length, menu.desserts.length + menu.sweets.length + menu.macarons.length + menu.bread.length);
   const grusha = items.find((i) => i.name === "Груша");
   assert.equal(grusha.offers.price, String(menu.desserts.find((d) => d.id === "grusha").price));
   assert.equal(grusha.offers.priceCurrency, "UAH");
-  assert.ok(items.filter((i) => !i.offers).length >= 1, "десерти лише у вітрині без ціни");
+  assert.ok(items.some((i) => i.name === "Геліодор" && i.offers.price === String(menu.sweets.find((d) => d.id === "heliodor").price)));
   const bakery = JSON.parse(await page.$eval('script[type="application/ld+json"]:not(#ld-menu)', (e) => e.textContent));
   assert.equal(bakery.hasMenu, "https://torteniatko.com.ua/desserts.html");
   assert.deepEqual(errors, []);
@@ -652,8 +652,8 @@ test("I12: після замовлення можна одним натиско�
   const { page, ctx, errors } = await open("");
   await page.goto(base + "order.html");
   assert.ok(await page.isHidden("#again"), "без минулого замовлення кнопки немає");
-  const menu = await page.evaluate(() => MENU);
-  const offItem = menu.desserts.find((d) => d.off) || menu.macarons.find((d) => d.off);
+  await page.route(/menu\.js/, async (r) => { const src = fs.readFileSync(path.join(ROOT, "menu.js"), "utf8"); r.fulfill({ status: 200, contentType: "text/javascript", body: src + "\nMENU.desserts.find(function(d){return d.id==='laym'}).off=true;" }); });
+  const offItem = { id: "laym", name: "Лайм" };
   await page.evaluate((off) => localStorage.setItem("tt-last", JSON.stringify({ items: [{ id: "grusha", q: 2 }, { id: off, q: 1 }, { id: "nema-takoho", q: 1 }], date: "2026-12-01" })), offItem.id);
   await page.reload();
   assert.ok(await page.isVisible("#again"));
@@ -796,6 +796,20 @@ test("I15: якщо підключено стрічку Behold, нові доп�
   await page.waitForSelector("#iglist .igp");
   assert.equal(await page.$$eval("#iglist .igp", (x) => x.length), 1);
   assert.equal(await page.$eval("#iglist .igp", (a) => a.href), "https://www.instagram.com/p/ABC123/");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("Десерти окремим розділом: Геліодор, Lave та інші з цінами, можна додати в кошик", async () => {
+  const { page, ctx, errors } = await open("#desserts");
+  const names = await page.$$eval("#g-s .card h3", (x) => x.map((e) => e.textContent.trim()));
+  assert.equal(names.length, 7);
+  assert.ok(names.includes("Геліодор") && names.includes("Lave"));
+  assert.equal(await page.$$eval("#g-d .card h3", (x) => x.filter((e) => /Геліодор|Lave/.test(e.textContent)).length), 0, "не серед корпусних");
+  assert.equal(await page.$$eval("#g-s .card.off, #g-s .card.vonly", (x) => x.length), 0);
+  await page.click('#g-s button[data-id="heliodor"][data-d="1"]');
+  assert.equal(await page.evaluate(() => Q.heliodor), 1);
+  assert.match(await page.textContent("#g-s"), /Мигдальна меренга, вершково-сметанковий крем з цикорієм/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });

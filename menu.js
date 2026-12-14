@@ -4,6 +4,7 @@
 //
 // Найпростіше змінювати меню в адмінці (admin.html): ціни, «тимчасово немає», нові десерти, фото.
 // Вручну теж можна: дані нижче (після «var MENU =») мають лишатися правильним JSON (лапки, коми).
+// Розділи: desserts = корпусні десерти, sweets = просто десерти (Геліодор, Lave…), macarons, bread.
 // Поля товару: id (латиницею, унікальний), name, price (грн), img (назва фото в папці img),
 // desc (опис), off: true = «тимчасово немає», hit: true = показувати серед хітів на головній.
 // price: 0 разом з off: true = «лише у вітрині, ціну уточнюйте» (ціну можна вписати пізніше в адмінці).
@@ -13,11 +14,13 @@ var MENU = /*ДАНІ*/{
   "limit": 1000,
   "cats": {
     "desserts": "Корпусні десерти",
+    "sweets": "Десерти",
     "macarons": "Макарони",
     "bread": "Бездріжджовий хліб"
   },
   "prefix": {
     "desserts": "",
+    "sweets": "",
     "macarons": "Макарон ",
     "bread": "Хліб "
   },
@@ -29,14 +32,16 @@ var MENU = /*ДАНІ*/{
     {"id": "kokos", "name": "Кокос", "price": 190, "img": "kokos", "desc": "Корпусний десерт"},
     {"id": "laym", "name": "Лайм", "price": 160, "img": "laym", "desc": "Корпусний десерт", "hit": true},
     {"id": "mango", "name": "Манго", "price": 170, "img": "mango", "desc": "Корпусний десерт", "hit": true},
-    {"id": "fistashka", "name": "Фісташка", "price": 140, "img": "fistashka", "desc": "Корпусний десерт"},
-    {"id": "lave", "name": "Lave", "price": 0, "img": "lave", "desc": "Мус манго-маракуя на молочному шоколаді", "off": true},
-    {"id": "kokoshoko", "name": "Кокосово-шоколадний", "price": 0, "img": "kokoshoko", "desc": "Корпусний десерт", "off": true},
-    {"id": "malplombir", "name": "Малина-пломбір", "price": 0, "img": "malplombir", "desc": "Корпусний десерт", "off": true},
-    {"id": "polbazilik", "name": "Полуниця-базилік", "price": 0, "img": "polbazilik", "desc": "Корпусний десерт", "off": true},
-    {"id": "trishoko", "name": "Три шоколади", "price": 0, "img": "trishoko", "desc": "Муси з білого, молочного й чорного шоколаду", "off": true},
-    {"id": "andruty", "name": "Андрути", "price": 0, "img": "andruty", "desc": "Вафельний десерт", "off": true},
-    {"id": "heliodor", "name": "Геліодор", "price": 0, "img": "heliodor", "desc": "Корпусний десерт", "off": true}
+    {"id": "fistashka", "name": "Фісташка", "price": 140, "img": "fistashka", "desc": "Корпусний десерт"}
+  ],
+  "sweets": [
+    {"id": "heliodor", "name": "Геліодор", "price": 135, "img": "heliodor", "desc": "Мигдальна меренга, вершково-сметанковий крем з цикорієм"},
+    {"id": "trishoko", "name": "Три шоколади", "price": 109, "img": "trishoko", "desc": "Муси з білого, молочного й чорного шоколаду"},
+    {"id": "lave", "name": "Lave", "price": 104, "img": "lave", "desc": "Мус манго-маракуя на молочному шоколаді"},
+    {"id": "kokoshoko", "name": "Кокосово-шоколадний", "price": 98, "img": "kokoshoko", "desc": ""},
+    {"id": "malplombir", "name": "Малина-пломбір", "price": 98, "img": "malplombir", "desc": ""},
+    {"id": "polbazilik", "name": "Полуниця-базилік", "price": 91, "img": "polbazilik", "desc": ""},
+    {"id": "andruty", "name": "Андрути", "price": 77, "img": "andruty", "desc": "Вафельний десерт"}
   ],
   "macarons": [
     {"id": "m1", "name": "Апельсин", "price": 79, "img": "orange", "desc": "З сушеною часточкою апельсина."},
@@ -63,13 +68,13 @@ var MENU = /*ДАНІ*/{
 // Усі товари одним списком: [{id, name, price, img, desc, cat}]
 MENU.all = function () {
   var out = [];
-  ["desserts", "macarons", "bread"].forEach(function (c) { MENU[c].forEach(function (x) { out.push(Object.assign({ cat: c }, x)); }); });
+  ["desserts", "sweets", "macarons", "bread"].forEach(function (c) { (MENU[c] || []).forEach(function (x) { out.push(Object.assign({ cat: c }, x)); }); });
   return out;
 };
 MENU.min = function (cat) { return Math.min.apply(null, MENU[cat].filter(function (x) { return x.price > 0; }).map(function (x) { return x.price; })); };
 // Текст з усіма цінами для Тортеняти: «Корпусні десерти: Груша 180 грн, ...»
 MENU.priceText = function () {
-  return ["desserts", "macarons", "bread"].map(function (c) {
+  return ["desserts", "sweets", "macarons", "bread"].filter(function (c) { return MENU[c] && MENU[c].length; }).map(function (c) {
     return MENU.cats[c] + ": " + MENU[c].map(function (x) { return x.name + (x.price > 0 ? " " + x.price + " грн" + (x.off ? " (тимчасово немає)" : "") : " (лише у вітрині, ціну уточнюйте)"); }).join(", ");
   }).join(". ") + ".";
 };

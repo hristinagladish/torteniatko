@@ -708,10 +708,11 @@ main>.view{min-height:calc(100vh - 140px)}
 
 <!-- PRODUCTS -->
 <div class="view" id="v-desserts"><div class="wrap">
- <div class="ph-head"><span class="label">Меню</span><h1>Наші <span class="acc">десерти</span></h1><p>Корпусні десерти у формі фруктів і французькі макарони. Продаємо поштучно: додайте потрібну кількість у кошик.</p><div class="stk" data-tips="desserts"></div></div>
+ <div class="ph-head"><span class="label">Меню</span><h1>Наші <span class="acc">десерти</span></h1><p>Корпусні десерти у формі фруктів, тістечка й муси та французькі макарони. Продаємо поштучно: додайте потрібну кількість у кошик.</p><div class="stk" data-tips="desserts"></div></div>
  <div class="tabs" data-tabs></div>
- <nav class="grps" aria-label="Групи десертів"><a href="desserts.html" data-g="grp-d">Корпусні десерти <span data-menu="count:desserts">8</span></a><a href="desserts.html#macarons" data-g="grp-mac">Макарони <span data-menu="count:macarons">7</span></a></nav>
+ <nav class="grps" aria-label="Групи десертів"><a href="desserts.html" data-g="grp-d">Корпусні десерти <span data-menu="count:desserts">8</span></a><a href="desserts.html#sweets" data-g="grp-s">Десерти <span data-menu="count:sweets">7</span></a><a href="desserts.html#macarons" data-g="grp-mac">Макарони <span data-menu="count:macarons">7</span></a></nav>
  <section class="grp" id="grp-d" aria-labelledby="gh-d"><div class="gh"><h2 class="h2" id="gh-d">Корпусні <span class="acc">десерти</span></h2><p>Мус у формі фруктів, ягід і горіхів.</p></div><div class="grid" id="g-d"></div></section>
+ <section class="grp" id="grp-s" aria-labelledby="gh-s"><div class="gh"><h2 class="h2" id="gh-s"><span class="acc">Десерти</span></h2><p>Тістечка й муси: Геліодор, Lave, Три шоколади та інші.</p></div><div class="grid" id="g-s"></div></section>
  <section class="grp" id="grp-mac" aria-labelledby="gh-m"><div class="gh"><h2 class="h2" id="gh-m"><span class="acc">Макарони</span></h2><p>Усі смаки по <span data-menu="min:macarons">79</span> грн за штуку. Міксуйте сміливо!</p></div><div class="grid" id="g-m"></div></section>
 </div></div>
 <div class="view" id="v-bread"><div class="wrap">
@@ -966,6 +967,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){retur
 /* off: «тимчасово немає» (позначається в адмінці): картка сіра, кнопки «+» немає */
 function card(id,img,name,desc,price,off){ITEMS[id]={name:name,price:price,img:img,off:!!off};return '<article class="card'+(off?(price>0?' off':' vonly'):'')+'"><div class="im"><img loading="lazy" src="'+img+'" alt="'+esc(name)+'">'+(off?'<span class="offtag">'+(price>0?'Тимчасово немає':'Лише у вітрині')+'</span>':'')+'</div><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p><div class="buy"><span class="price">'+(price>0?price+' грн':'Ціну уточнюйте')+'</span>'+(off?'<span class="offnote">'+(price>0?'Скоро буде знову':'Запитуйте в кондитерській')+'</span>':qtyUI(id))+'</div></article>'}
 $("#g-d").innerHTML=MENU.desserts.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
+$("#g-s").innerHTML=(MENU.sweets||[]).map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
 $("#g-m").innerHTML=MENU.macarons.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
 $("#g-b").innerHTML=MENU.bread.map(function(x){return card(x.id,IMG(x.img),x.name,x.desc,x.price,x.off)}).join("");
 $("#hits").innerHTML=MENU.hits().map(function(x){return '<a class="tile" href="desserts.html"><div class="im"><img loading="lazy" src="'+IMG(x.img)+'" alt="Десерт '+esc(x.name)+'"></div><h3>'+esc(x.name)+'</h3><div class="sub">'+x.price+' грн</div></a>'}).join("");
@@ -1188,7 +1190,7 @@ var PAGE=document.body.dataset.page||"home";
 function pageUrl(v){return v==="home"?"./":v+".html"}
 (function(){var h=location.hash.slice(1);if(!h)return;if(h==="macarons"){if(PAGE!=="desserts")location.replace("desserts.html#macarons");return}
  if(h!==PAGE&&/^[a-z]+$/.test(h)&&document.getElementById("v-"+h))location.replace(pageUrl(h)+location.search)})();
-function route(){var h=PAGE,sub=null;if(PAGE==="desserts"&&location.hash==="#macarons")sub="grp-mac";if(!document.getElementById("v-"+h))h="home";
+function route(){var h=PAGE,sub=null;if(PAGE==="desserts"&&location.hash==="#macarons")sub="grp-mac";if(PAGE==="desserts"&&location.hash==="#sweets")sub="grp-s";if(!document.getElementById("v-"+h))h="home";
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
  document.querySelectorAll("nav.main a,.tabs a").forEach(function(a){a.classList.toggle("cur",a.dataset.v===h)});
  document.title=(TT[h]?TT[h]+" — ":"")+"Тортенятко — кондитерська та пекарня у Стрию";
