@@ -345,3 +345,18 @@ test("I10: галерея зберігається з адмінки; непра
   r = await res(call(admin, { token: TOKEN, action: "save", kind: "gallery", data: { photos: [{ img: "a1", alt: "Опис" }, { img: "a1", alt: "Опис" }] } }));
   assert.equal(r.status, 400, "дубль");
 });
+
+test("I9: святковий графік зберігається з меню: минулі дні зникають, години перевіряються", async () => {
+  const { checkSpecial } = admin._check;
+  const later = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+  const out = checkSpecial([{ date: later(10), from: "09:00", to: "18:00", note: "Святвечір" }, { date: "2020-01-01", closed: true }, { date: later(3), closed: true }]);
+  assert.deepEqual(out.map((x) => x.date), [later(3), later(10)]);
+  assert.deepEqual(out[1], { date: later(10), from: "09:00", to: "18:00", note: "Святвечір" });
+  for (const bad of [[{ date: "", closed: true }], [{ date: later(2), from: "18:00", to: "10:00" }], [{ date: later(2), from: "08:00", to: "10:00" }], [{ date: later(2), from: "10:15", to: "12:00" }], [{ date: later(2), closed: true }, { date: later(2), closed: true }]])
+    assert.throws(() => checkSpecial(bad), JSON.stringify(bad));
+  const d = (await res(call(admin, { token: TOKEN, action: "load" }))).body.data.menu;
+  d.special = [{ date: later(4), closed: true, note: "Різдво" }];
+  const r = await res(call(admin, { token: TOKEN, action: "save", kind: "menu", data: d }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(readData(puts[0].text).special, [{ date: later(4), closed: true, note: "Різдво" }]);
+});

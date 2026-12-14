@@ -27,6 +27,7 @@ main{max-width:920px;margin:0 auto;padding:18px 16px 120px}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.small{padding:9px 14px;font-size:13px}.btn.bad{background:var(--bad)}
 .btn[disabled]{opacity:.5;cursor:default}
 .lnk{background:none;border:0;padding:0;color:var(--gtxt);font-weight:700;text-decoration:underline;cursor:pointer}
+.sprow{padding:12px 0;border-bottom:1px dashed var(--soft)}.sprow:last-child{border-bottom:0}
 .gph{display:flex;gap:14px;align-items:flex-start}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:4px}
 .tabs button{flex:none;border:0;border-radius:999px;padding:10px 16px;background:var(--bg);font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 1px var(--soft)}
@@ -144,6 +145,21 @@ function renderAll(){render("menu");render("news");render("reviews");render("gal
 function render(k){if(k==="menu")renderMenu();if(k==="news")renderNews();if(k==="reviews")renderReviews();if(k==="gallery")renderGallery()}
 
 
+/* ---------- I9: святковий графік (зберігається разом із меню) ---------- */
+function spHTML(){var S=D.menu.special=D.menu.special||[],T=today();
+ var h='<h2>🎄 Святковий графік <span class="badge">'+S.length+'</span><button class="btn small" type="button" id="spadd">+ Додати день</button></h2><div class="card"><p class="hint" style="margin-top:0">Дні, коли ви зачинені або працюєте інакше. Сайт не дасть замовити на цей день (чи поза цими годинами), покаже графік у «Контактах», а Тортеня знатиме про нього. Минулі дні зникають самі.</p>';
+ h+=S.map(function(x,i){return '<div class="sprow" data-sp="'+i+'"><div class="row"><div><label for="spd'+i+'">Дата</label><input type="date" id="spd'+i+'" data-spf="date" min="'+T+'" value="'+esc(x.date)+'"></div><div><label for="spm'+i+'">Як працюємо</label><select id="spm'+i+'" data-spf="mode"><option value="closed"'+(x.closed?' selected':'')+'>Зачинено</option><option value="hours"'+(x.closed?'':' selected')+'>Інші години</option></select></div></div>'+
+  (x.closed?'':'<div class="row"><div><label for="spf'+i+'">З</label><select id="spf'+i+'" data-spf="from">'+spOpts(x.from||"09:00",false)+'</select></div><div><label for="spt'+i+'">До</label><select id="spt'+i+'" data-spf="to">'+spOpts(x.to||"18:00",true)+'</select></div></div>')+
+  '<label for="spn'+i+'">Пояснення (необов’язково)</label><input type="text" id="spn'+i+'" data-spf="note" maxlength="60" placeholder="Напр.: Новий рік" value="'+esc(x.note||"")+'"><div class="tg"><button class="lnk" type="button" data-spdel="'+i+'">Прибрати день</button></div></div>'}).join("")||'<p class="hint">Особливих днів немає: працюємо щодня з 9:00 до 21:00.</p>';
+ return h+'</div>'}
+function spOpts(v,end){var o="";for(var m=9*60+(end?30:0);m<=(end?21*60:20*60+30);m+=30){var t=String(Math.floor(m/60)).padStart(2,"0")+":"+(m%60?"30":"00");o+='<option'+(t===v?' selected':'')+'>'+t+'</option>'}return o}
+$("#p-menu").addEventListener("change",function(e){var r=e.target.closest(".sprow"),f=e.target.dataset.spf;if(!r||!f)return;var x=D.menu.special[r.dataset.sp],v=e.target.value;
+ if(f==="mode"){if(v==="closed"){x.closed=true;delete x.from;delete x.to}else{delete x.closed;x.from="09:00";x.to="18:00"}dirty("menu");renderMenu();return}
+ if(f==="date"||f==="from"||f==="to"){x[f]=v;dirty("menu")}});
+$("#p-menu").addEventListener("input",function(e){var r=e.target.closest(".sprow");if(!r||e.target.dataset.spf!=="note")return;var x=D.menu.special[r.dataset.sp];if(e.target.value)x.note=e.target.value;else delete x.note;dirty("menu")});
+$("#p-menu").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var S=D.menu.special;
+ if(b.id==="spadd"){S.push({date:"",closed:true});dirty("menu");renderMenu();var d=document.getElementById("spd"+(S.length-1));if(d)d.focus();return}
+ if(b.dataset.spdel!=null){S.splice(Number(b.dataset.spdel),1);dirty("menu");renderMenu()}});
 /* ---------- I10: галерея ---------- */
 function renderGallery(){var G=D.gallery||{photos:[]};D.gallery=G;var P=G.photos;
  var h='<h2>Галерея</h2><p class="hint" style="margin-top:0">Ці фото показуються на сторінці «Галерея» першими (до 60 штук), а перші чотири ще й на головній. Під кожним фото короткий підпис: що на ньому. Після змін натисніть «Зберегти зміни» внизу.</p>';
@@ -189,7 +205,7 @@ function renderMenu(){var M=D.menu,h='<p class="hint">Змінюйте назв�
    '<label for="d-'+c[0]+i+'">Опис</label><textarea id="d-'+c[0]+i+'" data-f="desc" maxlength="200" rows="2">'+esc(x.desc)+'</textarea>'+
    '<div class="tg"><label class="sw"><input type="checkbox" data-f="avail"'+(x.off?'':' checked')+'> Є в наявності</label>'+(c[0]==="desserts"?'<label class="sw"><input type="checkbox" data-f="hit"'+(x.hit?' checked':'')+'> Хіт на головній</label>':'')+
    '<span class="acts"><button class="ib" type="button" data-mv="-1" aria-label="Вище">↑</button><button class="ib" type="button" data-mv="1" aria-label="Нижче">↓</button><button class="ib" type="button" data-del aria-label="Видалити">🗑</button></span></div></div></div>'})});
- $("#p-menu").innerHTML=h}
+ $("#p-menu").innerHTML=spHTML()+h}
 $("#p-menu").addEventListener("input",function(e){var it=e.target.closest(".item"),f=e.target.dataset.f;if(!it||!f)return;var x=D.menu[it.dataset.c][it.dataset.i];
  if(f==="name"||f==="desc")x[f]=e.target.value;if(f==="price")x.price=Math.round(Number(e.target.value)||0);
  if(f==="avail"){if(e.target.checked)delete x.off;else x.off=true;it.classList.toggle("off",!!x.off)}if(f==="hit"){if(e.target.checked)x.hit=true;else delete x.hit}dirty("menu")});

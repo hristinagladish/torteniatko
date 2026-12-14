@@ -145,6 +145,7 @@ nav.main a.cur{border-color:var(--gold)}
 .cgrps button[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 .appbox{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px}.appbox[hidden],.appbox .btn[hidden]{display:none}.appbox p{margin:0;flex:1}.appbox>span{font-size:26px}@media (max-width:600px){.appbox{flex-wrap:wrap}.appbox .btn{width:100%;justify-content:center}}
 .again{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}.again[hidden]{display:none}.again p{margin:0 0 10px;font-size:14px;color:var(--mut);line-height:1.45}.again .btn{width:100%;justify-content:center}.again .againnote{margin:10px 0 0;color:var(--ink)}
+.spec{display:inline-block;margin-top:8px;color:var(--gtxt)}
 .ckmore{display:flex;align-items:center;gap:18px;margin:26px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:var(--surf)}.ckmore p{margin:0;flex:1;line-height:1.5}.ckmi{font-size:28px}.ckml{display:flex;gap:10px;flex-wrap:wrap}
 .ckfold{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0 6px}.ckfold[hidden]{display:none}
 .ckc{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surf);overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .35s,box-shadow .35s}
@@ -1027,13 +1028,19 @@ var di=$("#d"),z=function(n){return String(n).padStart(2,"0")};
 function kyivNow(){var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=x.value});return {date:o.year+"-"+o.month+"-"+o.day,min:Number(o.hour)*60+Number(o.minute)}}
 /* O10: найдальша дата замовлення: звичайне на 60 днів, «На свято» на рік (сервер перевіряє те саме) */
 var MAX_ORDER_DAYS=60,MAX_REQ_DAYS=365;function addDays(d,n){var t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+/* I9: святковий графік із menu.js (адмінка → «Меню» → «Святковий графік»). */
+var SPEC=(window.MENU&&MENU.special)||[];
+function spFor(d){for(var i=0;i<SPEC.length;i++)if(SPEC[i].date===d)return SPEC[i];return null}
+function spText(x){return x.date.split("-").reverse().join(".")+": "+(x.closed?"зачинено":"з "+x.from+" до "+x.to)+(x.note?" ("+x.note+")":"")}
+function spSoon(days){var t=kyivNow().date,m=addDays(t,days||45);return SPEC.filter(function(x){return x.date>=t&&x.date<=m})}
+function hm(v){return Number(v.slice(0,2))*60+Number(v.slice(3,5))}
 /* T8: роки досвіду Мар’яни рахуються самі від SINCE (config.js) */
 var EXP=(function(){var y=Number(kyivNow().date.slice(0,4)),n=y-(window.SINCE||2013);return n>0?n:13})();
 function yearsWord(n){var a=n%10,b=n%100;return a===1&&b!==11?"рік":a>=2&&a<=4&&(b<12||b>14)?"роки":"років"}
 document.querySelectorAll("[data-exp]").forEach(function(e){e.textContent=EXP});document.querySelectorAll("[data-expw]").forEach(function(e){e.textContent=yearsWord(EXP)});
-function slots(){var k=kyivNow(),today=di.value===k.date,left=0;di.min=k.date;di.max=addDays(k.date,MAX_ORDER_DAYS);
- document.querySelectorAll('#times input').forEach(function(r){var off=today&&Number(r.dataset.min)<k.min+60;r.disabled=off;if(off&&r.checked)r.checked=false;if(!off)left++});
- var n=$("#tnote");if(today&&!left){n.hidden=false;n.textContent="На сьогодні вільного часу вже немає: оберіть, будь ласка, завтрашню чи іншу дату."}else if(today){n.hidden=false;n.textContent="На сьогодні можна обрати час щонайменше за годину від зараз: нам треба встигнути все приготувати."}else n.hidden=true}
+function slots(){var k=kyivNow(),today=di.value===k.date,left=0,sp=spFor(di.value);di.min=k.date;di.max=addDays(k.date,MAX_ORDER_DAYS);
+ document.querySelectorAll('#times input').forEach(function(r){var v=Number(r.dataset.min),off=(today&&v<k.min+60)||(sp&&(sp.closed||v<hm(sp.from)||v>hm(sp.to)-30));r.disabled=!!off;if(off&&r.checked)r.checked=false;if(!off)left++});
+ var n=$("#tnote");if(sp&&sp.closed){n.hidden=false;n.textContent=spText(sp)+". Оберіть, будь ласка, іншу дату."}else if(sp&&!left){n.hidden=false;n.textContent=spText(sp)+". На цей день вільного часу вже немає: оберіть іншу дату."}else if(sp){n.hidden=false;n.textContent="Святковий графік: "+spText(sp)+"."}else if(today&&!left){n.hidden=false;n.textContent="На сьогодні вільного часу вже немає: оберіть, будь ласка, завтрашню чи іншу дату."}else if(today){n.hidden=false;n.textContent="На сьогодні можна обрати час щонайменше за годину від зараз: нам треба встигнути все приготувати."}else n.hidden=true}
 di.addEventListener("change",slots);di.addEventListener("input",slots);slots();setInterval(slots,60000);
 $("#f").addEventListener("submit",function(e){e.preventDefault();var er=$("#err"),L=lines(),n=$("#n").value.trim(),p=fullTel("#pc","#p"),d=di.value,t=document.querySelector('input[name=t]:checked');
  if(!L.length)return er.textContent="Оберіть хоча б одну позицію.";if(n.length<2)return er.textContent="Вкажіть ім’я: це обов’язково.";if(p.replace(/\D/g,"").length<10)return er.textContent="Вкажіть номер телефону: це обов’язково, мінімум 10 цифр.";if(!d)return er.textContent="Оберіть дату в календарі.";if(d>addDays(kyivNow().date,MAX_ORDER_DAYS))return er.textContent="Онлайн можна замовити не далі ніж на 60 днів наперед. На дальшу дату зателефонуйте нам: 063 725 91 30.";slots();t=document.querySelector('input[name=t]:checked');if(!t)return er.textContent="Оберіть час отримання.";var hw=document.querySelector('input[name=how]:checked');if(!hw)return er.textContent="Оберіть, як отримаєте замовлення: самовивіз чи таксі.";var ta=$("#ta").value.trim();if(hw.value==="taxi"&&ta.length<5){taxiOpen();return er.textContent="Вкажіть адресу, куди відправити таксі."}er.textContent="";
@@ -1090,7 +1097,7 @@ $("#theme").addEventListener("click",function(){var r=document.documentElement,v
 
 /* contacts */
 var ADDRESS="вул. Б. Хмельницького, 68, м. Стрий";
-$("#hrs").textContent="Щодня, Пн–Нд, з 9:00 до 21:00";
+$("#hrs").textContent="Щодня, Пн–Нд, з 9:00 до 21:00";(function(){var L=spSoon(45);if(!L.length)return;var p=$("#hrs"),b=document.createElement("span");b.className="spec";b.innerHTML="<b>Святковий графік:</b><br>"+L.map(function(x){return spText(x).replace(/[<>&]/g,"")}).join("<br>");p.appendChild(document.createElement("br"));p.appendChild(b)})();
 var ad=$("#adr");ad.textContent=ADDRESS+" ";var ma=document.createElement("a");ma.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ADDRESS);ma.target="_blank";ma.rel="noopener";ma.textContent="Показати на карті";ad.appendChild(document.createElement("br"));ad.appendChild(ma);
 
 /* Торти (cakes.html): групи-«папки». На сторінці кожна група показана карткою з трьома першими фото; натиск відкриває всю групу.
@@ -1306,7 +1313,7 @@ function faq(q){var ql=q.toLowerCase();
 if(window.TBRAIN&&/(^|\s)(торт|торти|торта|тортів|тортом|торту|тортах|тортами|бенто)(\s|$|\?|!|,|\.)/.test(ql))return TBRAIN.answer(q);
 if(/(зараз|сьогодні|ще)/.test(ql)&&/(працю|відкрит|відчинен|зачинен)/.test(ql)&&window.TBRAIN)return TBRAIN.answer(q);
 q=ql;
-if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Працюємо щодня, Пн–Нд, з 9:00 до 21:00. Заходьте по смаколики без запису 😉";
+if(/графік|годин|працю|відкрит|до котрої|з котрої/.test(q))return "Працюємо щодня, Пн–Нд, з 9:00 до 21:00."+(spSoon(45).length?" Святковий графік: "+spSoon(45).map(spText).join("; ")+".":"")+" Заходьте по смаколики без запису 😉";
 if(/власник|засн|хто ви|історі|скільки рок|мар.ян|микол|гладиш|відкри/.test(q))return "«Тортенятко» відкрили Мар’яна і Микола Гладиш 12 грудня 2021 року у Стрию. Мар’яна — кондитерка з "+EXP+"-річним досвідом, вона зробила понад 20 000 тортів! 🎂";
 if(/дріжд/.test(q))return "Так! Увесь наш хліб бездріжджовий: серіалє, традиційний, гарбузовий, норд-лендер, фітнес, фромаж, з журавлиною й житній. Порада від Тортеняти: скибочка зранку, а ввечері макарон для настрою 😄";
 if(/упаков|коробк|стрічк/.test(q))return "Можна обрати подарункове пакування прямо у формі замовлення 🎁 Після замовлення ми зателефонуємо, щоб уточнити деталі.";
