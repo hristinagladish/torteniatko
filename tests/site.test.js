@@ -747,3 +747,23 @@ test("I9: святковий графік: на зачинений день ча
   assert.deepEqual(a.errors, []);
   await a.ctx.close();
 });
+
+test("I17: в адмінці новина має галочки «Надіслати в Telegram» і «Акція»; акція видно на сайті", async () => {
+  const a = await openAdmin();
+  await a.page.click('.tabs button[data-t="news"]');
+  assert.ok(await a.page.isChecked("#nn-tg"));
+  await a.page.check("#nn-promo");
+  await a.page.fill("#nn-t", "Знижка на макарони");
+  await a.page.click("#nn-go");
+  await a.page.waitForFunction(() => /опубліковано/.test(document.querySelector("#st").textContent));
+  const it = a.page.saves.find((s) => s.kind === "news").data.items[0];
+  assert.equal(it.tg, true); assert.equal(it.promo, true);
+  await a.ctx.close();
+  const { page, ctx, errors } = await open("");
+  await page.route(/news\.js/, async (r) => { const src = fs.readFileSync(path.join(ROOT, "news.js"), "utf8"); r.fulfill({ status: 200, contentType: "text/javascript", body: src + "\nNEWS.items[0].promo=true;" }); });
+  await page.goto(base + "news.html");
+  assert.ok(await page.isVisible("#nwlist .nw.promo .nwpromo"));
+  assert.ok(await page.isHidden("#tgch"), "без адреси каналу посилання немає");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
