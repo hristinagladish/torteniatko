@@ -291,11 +291,17 @@ async function upload(b, who) {
 
 // I11: увімкнути кнопки під замовленнями: кажемо Telegram, куди надсилати натиски (на цей самий сервер).
 async function tgSetup(e) {
-  const { tgApi, webhookSecret } = require("../shared/telegram");
-  const host = String((e.headers || {}).host || "").replace(/[^a-z0-9.\-:]/gi, "");
-  if (!host || /localhost|127\.0\.0\.1/.test(host)) return { error: "Не вдалося визначити адресу сервера." };
-  const r = await tgApi("setWebhook", { url: "https://" + host + "/.netlify/functions/tg", secret_token: webhookSecret(), allowed_updates: ["callback_query"] });
-  return r.ok ? { ok: true, url: "https://" + host + "/.netlify/functions/tg" } : { error: "Telegram не прийняв налаштування" + (r.description ? ": " + r.description : ".") };
+  const { ensureWebhook } = require("../shared/telegram");
+  const r = await ensureWebhook((e.headers || {}).host, true);
+  return r.ok ? { ok: true, url: r.url } : { error: r.reason === "no-host" ? "Не вдалося визначити адресу сервера." : "Telegram не прийняв налаштування" + (r.description ? ": " + r.description : ".") };
+}
+// Стан кнопок: куди Telegram надсилає натиски і чи були помилки.
+async function tgStatus(e) {
+  const { tgApi } = require("../shared/telegram");
+  const i = await tgApi("getWebhookInfo", {});
+  if (!i.ok) return { error: "Telegram не відповів. Перевірте TELEGRAM_TOKEN у Netlify." };
+  const w = i.result || {};
+  return { ok: true, url: w.url || "", pending: w.pending_update_count || 0, lastError: w.last_error_message || "", lastErrorAt: w.last_error_date || 0 };
 }
 
 exports.handler = async (e) => {
@@ -314,6 +320,7 @@ exports.handler = async (e) => {
     if (b.action === "load") return json(200, origin, { ok: true, data: await load() });
     if (b.action === "save") return json(200, origin, await save(b.kind, b.data, who.name || "адмінка"));
     if (b.action === "tgsetup") return json(200, origin, await tgSetup(e));
+    if (b.action === "tgstatus") return json(200, origin, await tgStatus(e));
     if (b.action === "upload") return json(200, origin, await upload(b, who.name || "адмінка"));
     return json(400, origin, { error: "Невідома дія." });
   } catch (x) {

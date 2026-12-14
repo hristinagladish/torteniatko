@@ -24,7 +24,7 @@ exports.handler = async (e) => {
   const h = e.headers || {};
   if (!process.env.TELEGRAM_TOKEN || (h["x-telegram-bot-api-secret-token"] || "") !== webhookSecret()) return { statusCode: 403, body: "" };
   let u;
-  try { u = JSON.parse(e.body || "{}"); } catch (x) { return { statusCode: 200, body: "" }; }
+  try { u = JSON.parse(e.isBase64Encoded ? Buffer.from(e.body || "", "base64").toString("utf8") : e.body || "{}"); } catch (x) { return { statusCode: 200, body: "" }; }
   const q = u.callback_query;
   if (!q || !q.message || !LABEL[q.data]) return { statusCode: 200, body: "" };
   if (String(q.message.chat && q.message.chat.id) !== String(process.env.CHAT_ID)) {
@@ -32,8 +32,8 @@ exports.handler = async (e) => {
     return { statusCode: 200, body: "" };
   }
   const who = String([q.from && q.from.first_name, q.from && q.from.last_name].filter(Boolean).join(" ") || "хтось").slice(0, 40);
-  await tgApi("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, text: newText(String(q.message.text || ""), q.data, who), reply_markup: keyboardAfter(q.data) });
   await tgApi("answerCallbackQuery", { callback_query_id: q.id, text: LABEL[q.data] + ". Дякую, " + who + "!" });
+  await tgApi("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, text: newText(String(q.message.text || ""), q.data, who), reply_markup: keyboardAfter(q.data) });
   return { statusCode: 200, body: "" };
 };
 exports._newText = newText;

@@ -387,3 +387,23 @@ test("I17: нова новина з галочкою йде в Telegram-кана
     assert.equal(tg[0].reply_markup.inline_keyboard[0][0].url, "https://torteniatko.com.ua/desserts.html");
   } finally { delete process.env.TG_CHANNEL_ID; }
 });
+
+test("I11: після замовлення сервер сам вмикає кнопки (webhook), якщо Telegram їх ще не знає", async () => {
+  const T = require("../netlify/shared/telegram"); T._resetHook();
+  const withHost = (body) => order.handler({ httpMethod: "POST", headers: { origin: SITE, host: "deploy-preview-5--tortenyatko.netlify.app", "x-nf-client-connection-ip": "9.9.9.8" }, body: JSON.stringify(body) });
+  const r = await res(withHost(good));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const hook = tg.find((m) => m.url);
+  assert.equal(hook.url, "https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/tg");
+  assert.deepEqual(hook.allowed_updates, ["callback_query"]);
+  const n = tg.length;
+  await res(withHost({ ...good }));
+  assert.equal(tg.filter((m) => m.url).length, 1, "вдруге протягом години не перевіряємо");
+  assert.ok(tg.length > n);
+});
+
+test("I11: адмінка показує стан кнопок", async () => {
+  const r = await res(admin.handler({ httpMethod: "POST", headers: { origin: SITE, host: "x.netlify.app", "x-nf-client-connection-ip": "9.9.9.9" }, body: JSON.stringify({ token: TOKEN, action: "tgstatus" }) }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.ok, true);
+});
