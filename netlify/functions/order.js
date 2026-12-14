@@ -6,7 +6,7 @@
 
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
-const { sendTelegram } = require("../shared/telegram");
+const { sendTelegram, ORDER_BUTTONS } = require("../shared/telegram");
 
 // Прайс береться з menu.js: це єдине місце з цінами (задача P2).
 const MENU = require("../../menu.js");
@@ -98,7 +98,7 @@ exports.handler = async (e) => {
   const o = buildOrder(b);
   if (o.error) return json(400, origin, { error: o.error });
   if (!process.env.TELEGRAM_TOKEN || !process.env.CHAT_ID) return json(500, origin, { error: "Сервер замовлень не налаштований." });
-  const r = await sendTelegram(o.text);
+  const r = await sendTelegram(o.text, { reply_markup: ORDER_BUTTONS });
   return r.ok ? json(200, origin, { ok: true, total: o.total, number: o.number })
     : json(502, origin, { error: "Не вдалося надіслати замовлення. Спробуйте ще раз або напишіть нам в Instagram чи Facebook." });
 };
