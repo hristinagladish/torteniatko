@@ -2,7 +2,7 @@
 // Приходить у Telegram з позначкою «ВЕЛИКЕ ЗАМОВЛЕННЯ», далі з покупцем домовляються особисто.
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
-const { sendTelegram, clean } = require("../shared/telegram");
+const { sendTelegram, ORDER_BUTTONS, clean } = require("../shared/telegram");
 
 function kyivToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -39,6 +39,6 @@ exports.handler = async (e) => {
   if (!(await captchaOk(b.captcha, ipOf(e)))) return json(403, origin, { error: CAPTCHA_ERROR });
   const o = buildRequest(b);
   if (o.error) return json(400, origin, { error: o.error });
-  const r = await sendTelegram(o.text);
+  const r = await sendTelegram(o.text, { reply_markup: ORDER_BUTTONS });
   return r.ok ? json(200, origin, { ok: true }) : json(502, origin, { error: "Не вдалося надіслати. Напишіть нам в Instagram або Facebook." });
 };

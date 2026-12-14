@@ -289,3 +289,40 @@ test("S13: «пропуск» з чужого сайту сервер не пр�
     assert.ok(hostOk("www.torteniatko.com.ua") && hostOk("localhost") && !hostOk("torteniatko.com.ua.evil.com"));
   } finally { delete process.env.TURNSTILE_SECRET; global.fetch = f; }
 });
+
+test("I11: нове замовлення приходить з кнопками «Прийняти / Готово / Скасувати»", async () => {
+  const r = await res(call(order, good));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const kb = tg[tg.length - 1].reply_markup.inline_keyboard[0].map((b) => b.callback_data);
+  assert.deepEqual(kb, ["acc", "done", "cancel"]);
+});
+
+test("I11: натиск кнопки оновлює повідомлення лише з нашого чату і з правильним секретом", async () => {
+  const tgf = require("../netlify/functions/tg.js");
+  const { webhookSecret } = require("../netlify/shared/telegram");
+  const upd = (data, chat = 123, text = "Нове замовлення\nГруша × 1") => ({ httpMethod: "POST", headers: { "x-telegram-bot-api-secret-token": webhookSecret() }, body: JSON.stringify({ callback_query: { id: "q1", data, from: { first_name: "Микола" }, message: { message_id: 7, chat: { id: chat }, text } } }) });
+  assert.equal((await tgf.handler({ ...upd("acc"), headers: { "x-telegram-bot-api-secret-token": "wrong" } })).statusCode, 403);
+  assert.equal(tg.length, 0);
+  await tgf.handler(upd("acc", 999));
+  assert.ok(!tg.some((m) => m.message_id), "чужий чат не редагуємо");
+  tg.length = 0;
+  await tgf.handler(upd("acc"));
+  const ed = tg.find((m) => m.message_id === 7);
+  assert.match(ed.text, /Груша × 1\n\n— Статус —\n✅ Прийняв\(ла\): Микола, /);
+  assert.deepEqual(ed.reply_markup.inline_keyboard[0].map((b) => b.callback_data), ["done", "cancel"]);
+  tg.length = 0;
+  await tgf.handler(upd("done", 123, ed.text));
+  const ed2 = tg.find((m) => m.message_id === 7);
+  assert.match(ed2.text, /✅ Прийняв\(ла\): Микола, .*\n🎂 Готово: Микола, /);
+  assert.equal((ed2.text.match(/— Статус —/g) || []).length, 1);
+  assert.deepEqual(ed2.reply_markup.inline_keyboard, []);
+});
+
+test("I11: адмінка вмикає кнопки (webhook на цей самий сервер із секретом)", async () => {
+  const r = await res(admin.handler({ httpMethod: "POST", headers: { origin: SITE, host: "deploy-preview-5--tortenyatko.netlify.app", "x-nf-client-connection-ip": "9.9.9.9" }, body: JSON.stringify({ token: TOKEN, action: "tgsetup" }) }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const w = tg[tg.length - 1];
+  assert.equal(w.url, "https://deploy-preview-5--tortenyatko.netlify.app/.netlify/functions/tg");
+  assert.equal(w.secret_token, require("../netlify/shared/telegram").webhookSecret());
+  assert.deepEqual(w.allowed_updates, ["callback_query"]);
+});

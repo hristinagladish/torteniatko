@@ -327,6 +327,7 @@ async function openAdmin(hash = "", vp = { width: 390, height: 844 }) {
     if (b.action === "load") return ok({ ok: true, data });
     if (b.action === "save") { saves.push(b); return ok({ ok: true, changed: true, data: b.data }); }
     if (b.action === "upload") return ok({ ok: true, img: "u-test-1.jpg" });
+    if (b.action === "tgsetup") { saves.push(b); return ok({ ok: true }); }
   });
   await page.goto(base + "admin.html?test=1" + hash);
   await page.waitForSelector("#app:not([hidden])");
@@ -677,6 +678,16 @@ test("I13: сайт можна встановити як застосунок: �
   assert.ok(fs.existsSync(path.join(ROOT, "sw.js")));
   const { page, ctx, errors } = await open("");
   assert.equal(await page.evaluate(async () => (await fetch("manifest.webmanifest")).status), 200);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("I11: в адмінці (Новини) є кнопка «Увімкнути кнопки в Telegram»", async () => {
+  const { page, ctx, errors } = await openAdmin();
+  await page.click('.tabs button[data-t="news"]');
+  await page.click("#tgsetup");
+  await page.waitForFunction(() => /Готово/.test(document.querySelector("#tgerr").textContent));
+  assert.ok(page.saves.some((s) => s.action === "tgsetup"));
   assert.deepEqual(errors, []);
   await ctx.close();
 });
