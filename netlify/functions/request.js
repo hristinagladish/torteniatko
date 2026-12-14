@@ -2,6 +2,7 @@
 // Приходить у Telegram з позначкою «ВЕЛИКЕ ЗАМОВЛЕННЯ», далі з покупцем домовляються особисто.
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
+const { phoneOk, PHONE_ERROR } = require("../shared/phone");
 const { sendTelegram, ORDER_BUTTONS, clean } = require("../shared/telegram");
 
 function kyivToday() {
@@ -13,7 +14,7 @@ function buildRequest(b) {
   const name = clean(b.name, 60), phone = clean(b.phone, 25), date = clean(b.date, 10);
   const what = clean(b.what, 60), guests = clean(b.guests, 10), wishes = clean(b.wishes, 1000);
   if (name.length < 2) return { error: "Вкажіть ім’я." };
-  if (phone.replace(/\D/g, "").length < 10) return { error: "Вкажіть номер телефону: мінімум 10 цифр." };
+  if (!phoneOk(phone)) return { error: PHONE_ERROR };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < kyivToday()) return { error: "Оберіть дату свята, яка ще не минула." };
   // O10: не далі ніж на рік наперед
   const max = new Date(kyivToday() + "T12:00:00Z"); max.setUTCDate(max.getUTCDate() + 365);

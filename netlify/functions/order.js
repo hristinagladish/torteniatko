@@ -6,6 +6,7 @@
 
 const { originOf, allowed, cors, rateOk, ipOf, json } = require("../shared/guard");
 const { captchaOk, CAPTCHA_ERROR } = require("../shared/captcha");
+const { phoneOk, PHONE_ERROR } = require("../shared/phone");
 const { sendTelegram, ORDER_BUTTONS } = require("../shared/telegram");
 
 // Прайс береться з menu.js: це єдине місце з цінами (задача P2).
@@ -66,7 +67,7 @@ function buildOrder(b) {
   const address = clean(b.address, 200), comment = clean(b.comment, 500);
   const gift = b.pack === "gift";
   if (name.length < 2) return { error: "Вкажіть ім’я." };
-  if (phone.replace(/\D/g, "").length < 10) return { error: "Вкажіть номер телефону: мінімум 10 цифр." };
+  if (!phoneOk(phone)) return { error: PHONE_ERROR };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < kyivToday()) return { error: "Оберіть дату, яка ще не минула." };
   if (date > addDays(kyivToday(), MAX_DAYS)) return { error: "Онлайн можна замовити не далі ніж на 60 днів наперед. На дальшу дату зателефонуйте нам: 063 725 91 30." };
   const tm = slotMinutes(time);

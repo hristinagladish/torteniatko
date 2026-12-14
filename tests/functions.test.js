@@ -233,3 +233,17 @@ test("I14: greviews без ключів відповідає ok:false, з клю
     assert.equal((await res(call(g, {}, "https://evil.example"))).status, 403);
   } finally { global.fetch = f; delete process.env.GOOGLE_PLACES_KEY; delete process.env.PLACE_ID; g._reset(); }
 });
+
+test("Без правильного телефону замовлення й запит «На свято» не приймаються", async () => {
+  const { phoneOk } = require("../netlify/shared/phone");
+  for (const ok of ["+380501234567", "+380 50 123 45 67", "+48 512 345 678", "+49 151 23456789"]) assert.ok(phoneOk(ok), ok);
+  for (const bad of ["", "   ", "+380 1234567", "+380 0501234567", "+380 50 123 45 678", "1234567", "абв", "+380 50 123 45 6x", "+1 2"]) assert.ok(!phoneOk(bad), bad);
+  let i = 0;
+  for (const phone of ["", "+380 1234567", "+380 5012", "телефон"]) {
+    const r = await res(call(order, { ...good, phone }, SITE, "6.6.6." + i++));
+    assert.equal(r.status, 400, phone); assert.match(r.body.error, /номер телефону/);
+    const q = await res(call(request, { name: "Оля", phone, date: good.date, what: "Торт", guests: "", wishes: "На день народження" }, SITE, "6.6.7." + i));
+    assert.equal(q.status, 400, phone);
+  }
+  assert.equal(sent.length, 0, "у Telegram нічого не пішло");
+});
