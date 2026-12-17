@@ -103,11 +103,11 @@ test("історія обрізається до 8 повідомлень і п�
   assert.equal(got[got.length - 1].content.endsWith("Скільки коштує груша?"), true);
 });
 
-test("після 500 питань за годину Тортеня просить відпочити", async () => {
-  for (let i = 0; i < 500; i++) await call(ask, { messages: [{ role: "user", content: "?" }] });
+test("після 1000 питань за годину Тортеня просить відпочити", async () => {
+  for (let i = 0; i < 1000; i++) await call(ask, { messages: [{ role: "user", content: "?" }] });
   const r = await res(call(ask, { messages: [{ role: "user", content: "?" }] }));
   assert.match(r.body.text, /відпочину/i);
-  assert.equal(sent.length, 500);
+  assert.equal(sent.length, 1000);
 });
 
 const feedback = require("../netlify/functions/feedback.js");
