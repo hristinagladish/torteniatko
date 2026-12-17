@@ -39,7 +39,7 @@ exports.handler = async (e) => {
   try { b = JSON.parse(e.body || "{}"); } catch (x) { return json(400, origin, { error: "bad request" }); }
   const messages = cleanMessages(b.messages);
   if (!messages) return json(400, origin, { error: "bad request" });
-  if (!rateOk("ask:" + ipOf(e), 20, 60 * 60 * 1000)) {
+  if (!rateOk("ask:" + ipOf(e), 500, 60 * 60 * 1000)) {
     return json(200, origin, { text: "Ой, я трохи захекався від стількох питань 🍒 Відпочину годинку. А поки напишіть нам в Instagram чи Facebook: посилання внизу сайту." });
   }
   if (!process.env.ANTHROPIC_API_KEY) return json(200, origin, { text: "[[DIRECT]]", why: "nokey" });
@@ -48,7 +48,7 @@ exports.handler = async (e) => {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 400, temperature: 1, system: SYSTEM, messages }),
+      body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 400, temperature: 1, system: SYSTEM, messages }),
       signal: AbortSignal.timeout(20000),
     });
     if (!r.ok) return json(200, origin, { text: "[[DIRECT]]", why: "http " + r.status });
