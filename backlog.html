@@ -165,6 +165,7 @@ function cardHTML(i){
  const c=CATS[i.cat]||[i.cat,"#999"];
  return '<details class="card'+(i.status==="done"?" dn":"")+'"><summary><div class="tags"><span class="tag id">'+esc(i.id)+'</span><span class="tag" style="border-left:4px solid '+c[1]+'">'+esc(c[0])+'</span>'+(i.effort?'<span class="tag">'+esc(i.effort)+'</span>':'')+(i.status!=="todo"?'<span class="tag '+esc(i.status)+'">'+esc(STAT[i.status]||i.status)+'</span>':'')+'</div><h3>'+esc(i.title)+'</h3></summary><div class="body">'
  +'<h4>Навіщо</h4><p>'+esc(i.why)+'</p>'
++(i.tech&&i.status!=="done"?'<h4>Як це працює технічно</h4><p>'+esc(i.tech)+'</p>':'')
  +(i.steps&&i.steps.length?'<h4>Як зробити</h4><ol>'+i.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>':'')
  +(i.check?'<h4>Як перевірити, що вийшло</h4><p>'+esc(i.check)+'</p>':'')
  +(i.status==="done"&&i.doneNote?'<h4>Що зроблено '+fmt(i.doneDate)+'</h4><p>'+esc(i.doneNote)+'</p>':'')
@@ -219,7 +220,7 @@ function render(){
  $("#cats").innerHTML=[["all","Усі теми",pool.length]].concat(Object.keys(CATS).filter(k=>pool.some(i=>i.cat===k)).map(k=>[k,CATS[k][0],pool.filter(i=>i.cat===k).length]))
   .map(c=>'<button class="chip" type="button" data-cat="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+esc(c[1])+' <i>'+c[2]+'</i></button>').join("");
  if(cat!=="all"&&!pool.some(i=>i.cat===cat)){cat="all";return render()}
- const vis=pool.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,i.doneNote,i.doingNote,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+ const vis=pool.filter(i=>(cat==="all"||i.cat===cat)&&(!q||[i.id,i.title,i.why,i.tech,i.doneNote,i.doingNote,(i.steps||[]).join(" ")].join(" ").toLowerCase().includes(q)));
  let out="";
  if(tab==="done"){
   const days=[...new Set(vis.map(i=>i.doneDate||""))].sort().reverse();
