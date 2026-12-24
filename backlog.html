@@ -103,6 +103,23 @@ a{color:var(--choc)}
 .tip b,.warn b{margin-right:4px}
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.cake{min-height:240px}}
+/* Телефон: вкладки й теми одним рядком, що гортається пальцем і лишається вгорі; шапка й вітання компактні */
+@media(max-width:600px){
+.hero{padding:16px 0}.hero .wrap{gap:10px}.hero h1{font-size:25px;margin:4px 0 8px}
+#intro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+#intro.open{display:block}
+.big{font-size:30px}.cheer{font-size:15px}.cake{min-height:170px}
+.party{padding:12px 14px;margin:12px 0 0}.party h2{font-size:19px;margin:0;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.party h2::after{content:"▾";font:800 18px "Nunito",sans-serif}
+.party:not(.open)>:not(h2){display:none}.party.open h2{margin-bottom:8px}.party.open h2::after{content:"▴"}.party p{font-size:15px}
+.tabs,.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 calc(-1*max(4vw,16px));padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.tabs::-webkit-scrollbar,.bar::-webkit-scrollbar{display:none}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);gap:8px;padding-top:10px;padding-bottom:10px;margin-top:8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
+.tab{flex:0 0 auto;padding:8px 13px;min-height:44px;font-size:15px;border-radius:12px;gap:7px;white-space:nowrap}.tab b{font-size:16px}
+.bar{padding-top:12px;padding-bottom:6px}.chip{flex:0 0 auto;white-space:nowrap}
+.tools{padding:6px 0 12px}
+.card summary{padding:12px 13px}.card h3{font-size:16px}
+.day h2,.hday h2,.col h2{font-size:20px}
+}
 @media(prefers-reduced-motion:no-preference){.layer{transition:width .8s ease}}
 </style>
 </head>
@@ -208,6 +225,7 @@ function render(){
  const done=by("done"),doing=by("doing"),todo=by("todo"),pct=items.length?Math.round(done.length/items.length*100):0;
  $("#n-done").textContent=done.length;$("#n-hist").textContent=(DATA.history||[]).length;$("#n-doing").textContent=doing.length;$("#n-todo").textContent=todo.length;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+ const cur=document.querySelector(".tab[aria-selected=true]"),tb=document.querySelector(".tabs");if(cur&&tb&&tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:cur.offsetLeft-(tb.clientWidth-cur.offsetWidth)/2,behavior:"smooth"});
  $("#pct").textContent=done.length+" вже зроблено";
  $("#cnt").textContent="Це "+pct+"% усього плану. У роботі "+doing.length+", чекають "+todo.length+".";
  $("#cheer").textContent=pct>=75?"Фінішна пряма! Залишилось зовсім трохи.":pct>=50?"Більше половини позаду. Так тримати!":pct>=25?"Чудовий старт: за кілька днів зроблено справжній сайт для справжнього бізнесу. Далі буде ще краще!":"Кожна виконана задача робить сайт кращим. Вперед!";
@@ -234,9 +252,9 @@ function render(){
  $("#panel").innerHTML=out;
 }
 function start(d){DATA=d;
- if(d.celebrate){const c=d.celebrate,el=$("#party");el.innerHTML="<h2>"+esc(c.title)+"</h2><p>"+esc(c.text)+"</p>"+(c.next&&c.next.length?"<h3>Що далі</h3><ol>"+c.next.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>":"");el.hidden=false}
+ if(d.celebrate){const c=d.celebrate,el=$("#party");el.innerHTML="<h2>"+esc(c.title)+"</h2><p>"+esc(c.text)+"</p>"+(c.next&&c.next.length?"<h3>Що далі</h3><ol>"+c.next.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>":"");el.hidden=false;el.onclick=e=>{if(e.target.closest("h2"))el.classList.toggle("open")}}
  (d.guides||[]).forEach(g=>{if(TABS.includes(g.id))return;TABS.push(g.id);const b=document.createElement("button");b.className="tab t-guide";b.setAttribute("role","tab");b.dataset.tab=g.id;b.innerHTML=esc(g.tab||g.title)+' <b>'+(g.done?'✅':g.id==='review'?'🛡️':g.id==='social'?'📣':'🌐')+'</b>';document.querySelector(".tabs").appendChild(b)});
- if(TABS.includes(location.hash.slice(1)))tab=location.hash.slice(1);$("#ttl").textContent=d.title||"Беклог";$("#intro").textContent=d.intro||"";$("#upd").textContent=d.updated?"Оновлено: "+fmt(d.updated):"";render()}
+ if(TABS.includes(location.hash.slice(1)))tab=location.hash.slice(1);$("#ttl").textContent=d.title||"Беклог";$("#intro").textContent=d.intro||"";$("#intro").onclick=e=>e.currentTarget.classList.toggle("open");$("#upd").textContent=d.updated?"Оновлено: "+fmt(d.updated):"";render()}
 document.addEventListener("click",e=>{
  const c=e.target.closest(".chip");if(c){cat=c.dataset.cat;render();return}
  const t=e.target.closest(".tab");if(t){tab=t.dataset.tab;cat="all";history.replaceState(null,"","#"+tab);render();return}
